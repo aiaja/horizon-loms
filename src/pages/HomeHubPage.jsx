@@ -41,11 +41,18 @@ export function HomeHubPage({ onNavigate }) {
               <MiniTableIcon />
             </div>
             <div className="ua-hub-content">
-              <h2 className="ua-stroke-title ua-stroke-blue">Tabel Learning</h2>
-              <p className="ua-hub-desc">
-                Klik unsur untuk melihat wujud nyata, susunan atomnya, dan cerita di balik tabel periodik.
-              </p>
-              <TactileAmberButton onClick={() => handleGo('table')}>
+              <div className="ua-hub-meta">
+                <h2 className="ua-stroke-title ua-stroke-blue">Tabel Learning</h2>
+                <p className="ua-hub-desc">
+                  <span className="ua-desk-copy">
+                    Klik unsur untuk melihat wujud nyata, susunan atomnya, dan cerita di balik tabel periodik.
+                  </span>
+                  <span className="ua-mob-copy">
+                    Eksplorasi unsur &amp; wujud nyata
+                  </span>
+                </p>
+              </div>
+              <TactileAmberButton className="ua-hub-cta" onClick={() => handleGo('table')}>
                 Mulai
               </TactileAmberButton>
             </div>
@@ -62,11 +69,18 @@ export function HomeHubPage({ onNavigate }) {
               />
             </div>
             <div className="ua-hub-content">
-              <h2 className="ua-stroke-title ua-stroke-amber">Atom Lab</h2>
-              <p className="ua-hub-desc">
-                Rakit atommu secara langsung! Amati orbit elektron bergerak dan uji kestabilan inti atom.
-              </p>
-              <TactileAmberButton onClick={() => handleGo('lab')}>
+              <div className="ua-hub-meta">
+                <h2 className="ua-stroke-title ua-stroke-amber">Atom Lab</h2>
+                <p className="ua-hub-desc">
+                  <span className="ua-desk-copy">
+                    Rakit atommu secara langsung! Amati orbit elektron bergerak dan uji kestabilan inti atom.
+                  </span>
+                  <span className="ua-mob-copy">
+                    Rakit atom &amp; uji kestabilan
+                  </span>
+                </p>
+              </div>
+              <TactileAmberButton className="ua-hub-cta" onClick={() => handleGo('lab')}>
                 Mulai
               </TactileAmberButton>
             </div>
@@ -74,19 +88,11 @@ export function HomeHubPage({ onNavigate }) {
         </div>
       </section>
 
-      <div className="ua-mascot-center ua-stagger-2" style={{ flexDirection: 'column', gap: 8, paddingTop: 72 }}>
+      <div className="ua-mascot-center ua-stagger-2">
         <button
           type="button"
           onClick={handlePetMascot}
-          style={{
-            background: 'transparent',
-            border: 'none',
-            padding: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 0,
-          }}
+          className="ua-mascot-hero-btn"
           aria-label="Sapa maskot UtakAtik"
         >
           <img
@@ -94,25 +100,12 @@ export function HomeHubPage({ onNavigate }) {
             alt="UtakAtik"
             width={286}
             height={107}
-            style={{ display: 'block', marginBottom: -4, filter: 'drop-shadow(0 3px 4px rgba(0,0,0,0.06))' }}
+            className="ua-mascot-wordmark"
           />
           <MascotHead size={208} mood={hoverSide} trackCursor />
         </button>
 
-        <div
-          style={{
-            background: '#ffffff',
-            border: '2px solid #ffe7b0',
-            borderRadius: 16,
-            padding: '8px 14px',
-            fontSize: 12.5,
-            fontWeight: 600,
-            color: '#1b1a18',
-            textAlign: 'center',
-            maxWidth: 256,
-            boxShadow: '0 4px 10px rgba(0,0,0,0.05)',
-          }}
-        >
+        <div className="ua-mascot-quip">
           {hoverSide === 'left'
             ? 'Mulai dari mengenal unsur di Learning Mode!'
             : hoverSide === 'right'
@@ -140,15 +133,20 @@ export function HomeHubPage({ onNavigate }) {
               />
             </div>
             <div className="ua-hub-content">
-              <h2 className="ua-stroke-title ua-stroke-pink">
-                Combine
-                <br />
-                Challange
-              </h2>
-              <p className="ua-hub-desc">
-                Bangun dua atom dan lihat animasi reaksi saat keduanya bergabung menjadi Garam atau Air!
-              </p>
-              <TactileAmberButton onClick={() => handleGo('combine')}>
+              <div className="ua-hub-meta">
+                <h2 className="ua-stroke-title ua-stroke-pink">
+                  Combine Challenge
+                </h2>
+                <p className="ua-hub-desc">
+                  <span className="ua-desk-copy">
+                    Bangun dua atom dan lihat animasi reaksi saat keduanya bergabung menjadi Garam atau Air!
+                  </span>
+                  <span className="ua-mob-copy">
+                    Gabung 2 atom jadi senyawa
+                  </span>
+                </p>
+              </div>
+              <TactileAmberButton className="ua-hub-cta" onClick={() => handleGo('combine')}>
                 Mulai
               </TactileAmberButton>
             </div>
@@ -172,11 +170,18 @@ export function HomeHubPage({ onNavigate }) {
               />
             </div>
             <div className="ua-hub-content">
-              <h2 className="ua-stroke-title ua-stroke-coral">Atom Battle</h2>
-              <p className="ua-hub-desc">
-                Tantangan kuis berhadiah skor combo &amp; pencapaian topik seputar proton, isotop, dan ikatan.
-              </p>
-              <TactileAmberButton onClick={() => handleGo('battle')}>
+              <div className="ua-hub-meta">
+                <h2 className="ua-stroke-title ua-stroke-coral">Atom Battle</h2>
+                <p className="ua-hub-desc">
+                  <span className="ua-desk-copy">
+                    Tantangan kuis berhadiah skor combo &amp; pencapaian topik seputar proton, isotop, dan ikatan.
+                  </span>
+                  <span className="ua-mob-copy">
+                    Kuis cepat atom &amp; skor combo
+                  </span>
+                </p>
+              </div>
+              <TactileAmberButton className="ua-hub-cta" onClick={() => handleGo('battle')}>
                 Mulai
               </TactileAmberButton>
             </div>
