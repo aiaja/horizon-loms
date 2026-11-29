@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ELEMENTS_BY_Z, PERIODIC_TILES } from '../data/elements';
+import { LAB_MISSIONS, POPULAR_LAB_ZS } from '../data/labMissions';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
 import { AtomControlPanel } from '../components/AtomControlPanel';
 import { AtomCanvasCard } from '../components/AtomCanvasCard';
+import { DiceIcon } from '../components/DiceIcon';
 import { ElementFlashcard } from '../components/ElementFlashcard';
 import { MascotHead } from '../components/MascotHead';
 import { ParticleBurst } from '../components/ParticleBurst';
@@ -22,6 +24,7 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
     naIon: start.protons === 11 && start.electrons < 11,
   });
   const [burstKey, setBurstKey] = useState(0);
+  const [diceRollKey, setDiceRollKey] = useState(0);
 
   const curElement = ELEMENTS_BY_Z[atom.protons] || null;
   const mainMiniTiles = PERIODIC_TILES.filter((t) => t.row !== null && !t.isRange);
@@ -74,10 +77,12 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
   };
 
   const handleRandomElement = () => {
-    const popular = [1, 2, 3, 6, 8, 11, 12, 14, 17, 25, 29, 53, 79];
-    const pickZ = popular[Math.floor(Math.random() * popular.length)];
+    const candidates = POPULAR_LAB_ZS.filter((z) => z !== atom.protons);
+    const pool = candidates.length > 0 ? candidates : POPULAR_LAB_ZS;
+    const pickZ = pool[Math.floor(Math.random() * pool.length)];
     const targetEl = ELEMENTS_BY_Z[pickZ];
     SFX.pop(pickZ % 16);
+    setDiceRollKey((k) => k + 1);
     const next = { protons: targetEl.z, neutrons: targetEl.neutrons, electrons: targetEl.z };
     setAtom(next);
     checkMissions(next);
@@ -86,13 +91,6 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
   const handleReset = () => {
     setAtom(initialAtom || { protons: 12, neutrons: 12, electrons: 12 });
   };
-
-  const missionList = [
-    { key: 'liToBe', text: 'Ubah Litium (#3) menjadi Berilium (#4) dengan mengubah Proton.' },
-    { key: 'hydrogen', text: 'Bangun atom Hidrogen netral (1 Proton, 1 Elektron).' },
-    { key: 'isotope', text: 'Bandingkan dua isotop dari unsur yang sama (ubah Neutron).' },
-    { key: 'naIon', text: 'Buat ion positif Natrium (Na+) dengan elektron lebih sedikit.' },
-  ];
 
   const completedCount = Object.values(missions).filter(Boolean).length;
 
@@ -130,61 +128,44 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
               gap: 8,
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <span style={{ fontSize: 11.5, fontWeight: 700, color: '#707070' }}>Klik Unsur / Acak</span>
               <button
                 type="button"
                 onClick={handleRandomElement}
-                style={{
-                  border: '1.5px solid #feb300',
-                  background: '#fff7e6',
-                  color: '#6b4b00',
-                  borderRadius: 14,
-                  padding: '3px 10px',
-                  fontSize: 11,
-                  fontWeight: 700,
-                }}
+                className="ua-dice-btn"
               >
-                Acak Unsur
+                <span key={diceRollKey} className={diceRollKey > 0 ? 'ua-dice-spin' : ''} style={{ display: 'inline-flex' }}>
+                  <DiceIcon size={15} />
+                </span>
+                <span>Acak Unsur</span>
               </button>
             </div>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(18, minmax(0, 1fr))',
-                gap: 2,
-              }}
-              aria-label="Peta mini tabel periodik"
-            >
-              {mainMiniTiles.map((tile) => {
-                const isMatch = tile.z === atom.protons;
-                return (
-                  <button
-                    key={tile.z}
-                    type="button"
-                    onClick={() => handleSelectMiniTile(tile)}
-                    title={`${tile.nameId} (${tile.sym})`}
-                    style={{
-                      gridColumn: tile.col,
-                      gridRow: tile.row,
-                      aspectRatio: '1 / 1',
-                      border: 'none',
-                      borderRadius: 2,
-                      padding: 0,
-                      overflow: 'hidden',
-                      fontSize: 5.5,
-                      fontWeight: 700,
-                      color: '#fff',
-                      background: isMatch ? '#feb300' : tile.bg,
-                      opacity: isMatch ? 1 : 0.36,
-                      transform: isMatch ? 'scale(1.28)' : 'none',
-                      zIndex: isMatch ? 2 : 1,
-                    }}
-                  >
-                    {tile.sym}
-                  </button>
-                );
-              })}
+            <div className="ua-mini-ptable-scroll">
+              <div
+                className="ua-mini-ptable-grid"
+                aria-label="Peta mini tabel periodik"
+              >
+                {mainMiniTiles.map((tile) => {
+                  const isMatch = tile.z === atom.protons;
+                  return (
+                    <button
+                      key={tile.z}
+                      type="button"
+                      onClick={() => handleSelectMiniTile(tile)}
+                      title={`${tile.latinName} (${tile.sym})`}
+                      className={`ua-mini-ptile ${isMatch ? 'is-match' : ''}`}
+                      style={{
+                        gridColumn: tile.col,
+                        gridRow: tile.row,
+                        background: tile.bg,
+                      }}
+                    >
+                      {tile.sym}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -196,9 +177,9 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
           <MascotHead size={126} mood={completedCount === 4 ? 'happy' : 'idle'} />
           <div style={{ flex: 1, minWidth: 260, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#000' }}>
-              Challange! ({completedCount}/4)
+              Challenge! ({completedCount}/4)
             </h3>
-            {missionList.map((m) => {
+            {LAB_MISSIONS.map((m) => {
               const done = missions[m.key];
               return (
                 <div key={m.key} className={`ua-mission-row ${done ? 'is-done' : ''}`}>
@@ -226,7 +207,7 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
             </div>
           </div>
           <TactileAmberButton onClick={() => { SFX.click(); onGoChallenge(); }} fullWidth>
-            Lanjut ke Challange
+            Lanjut ke Challenge
           </TactileAmberButton>
         </div>
       </div>

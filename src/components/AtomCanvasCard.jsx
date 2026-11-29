@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
-import { getElectronShells } from '../data/elements';
+import { getElectronShells } from '../utils/chemistry';
 import { TactileAmberButton } from './TactileButton';
 import { BohrAtom } from './BohrAtom';
 import { SFX } from '../utils/sfx';
@@ -30,17 +30,18 @@ function getAtomPhysicsStatus(element, protons, neutrons, electrons) {
       : `dengan variasi isotop ${element.sym}-${protons + neutrons}`;
 
   const signStr = charge === 0 ? '' : charge > 0 ? (charge === 1 ? '⁺' : `${charge}⁺`) : charge === -1 ? '⁻' : `${Math.abs(charge)}⁻`;
+  const label = element.nameId !== element.latinName ? `${element.latinName} (${element.nameId})` : element.latinName;
   return {
     isUnstable,
     ionBadge: `${element.sym}${signStr}`,
-    observation: `Pengamatan: Atom ${element.nameId} ${chargeTxt} ${isotopeTxt}`,
+    observation: `Pengamatan: Atom ${label} ${chargeTxt} ${isotopeTxt}`,
   };
 }
 
 export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset, onPluckElectron }) {
   const [orbitPlaying, setOrbitPlaying] = useState(true);
   const physics = getAtomPhysicsStatus(element, protons, neutrons, electrons);
-  const shells = getElectronShells(electrons);
+  const shells = getElectronShells(electrons, protons);
   const valence = shells[shells.length - 1] || 0;
 
   return (
@@ -105,7 +106,7 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
         />
         {onPluckElectron && electrons > 0 && (
           <div style={{ fontSize: 11.5, color: '#707070', fontWeight: 600, marginTop: 4 }}>
-            Tips: Klik langsung elektron emas terluar untuk melepaskannya!
+            Tips: Klik langsung elektron di orbit terluar untuk melepaskannya!
           </div>
         )}
       </div>
