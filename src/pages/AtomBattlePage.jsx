@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BATTLE_PROGRESS_TRACKS, QUIZ_QUESTIONS } from '../data/challenges';
+import { BATTLE_PROGRESS_TRACKS, QUIZ_QUESTIONS } from '../data/quizQuestions';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
 import { MascotHead } from '../components/MascotHead';
 import { ParticleBurst } from '../components/ParticleBurst';
@@ -108,7 +108,7 @@ export function AtomBattlePage({ onGoHome }) {
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#000' }}>
-                    Challange!
+                    Challenge!
                   </h2>
                   {combo >= 2 && (
                     <span className="ua-combo-pill">
