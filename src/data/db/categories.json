@@ -1,0 +1,127 @@
+{
+  "order": [
+    "alkali",
+    "alkaline-earth",
+    "transition",
+    "post-transition",
+    "metalloid",
+    "nonmetal",
+    "halogen",
+    "noble",
+    "unknown",
+    "lanthanide",
+    "actinide"
+  ],
+  "themes": {
+    "alkali": {
+      "label": "Logam Alkali",
+      "bg": "#de3838",
+      "back": "#9e2828",
+      "pillBg": "#f5c1c1",
+      "dot": "#de3838",
+      "lightCardBg": "#fdf2f2",
+      "softBox": "#f0a3a3",
+      "boxText": "#ca3333"
+    },
+    "alkaline-earth": {
+      "label": "Logam Alkali Tanah",
+      "bg": "#fc6e48",
+      "back": "#c44524",
+      "pillBg": "#fed2c6",
+      "dot": "#fc6e48",
+      "lightCardBg": "#fff3ef",
+      "softBox": "#fecbb8",
+      "boxText": "#c44524"
+    },
+    "transition": {
+      "label": "Logam Transisi",
+      "bg": "#feb300",
+      "back": "#c28800",
+      "pillBg": "#ffe7b0",
+      "dot": "#feb300",
+      "lightCardBg": "#fff9eb",
+      "softBox": "#ffe7b0",
+      "boxText": "#9c6d00"
+    },
+    "post-transition": {
+      "label": "Logam Pasca-Transisi",
+      "bg": "#ffd400",
+      "back": "#bf9f00",
+      "pillBg": "#fff2b0",
+      "dot": "#ffd400",
+      "lightCardBg": "#fffbe6",
+      "softBox": "#fff2b0",
+      "boxText": "#947800"
+    },
+    "metalloid": {
+      "label": "Metaloid",
+      "bg": "#89cb3e",
+      "back": "#61902c",
+      "pillBg": "#daefc3",
+      "dot": "#89cb3e",
+      "lightCardBg": "#f3faec",
+      "softBox": "#c9e7a6",
+      "boxText": "#7db938"
+    },
+    "nonmetal": {
+      "label": "Nonlogam Poliatomik",
+      "bg": "#00936d",
+      "back": "#00694e",
+      "pillBg": "#b3e5d8",
+      "dot": "#00936d",
+      "lightCardBg": "#eefaf6",
+      "softBox": "#a5e1cf",
+      "boxText": "#00694e"
+    },
+    "halogen": {
+      "label": "Halogen & Nonlogam Diatomik",
+      "bg": "#4e75d0",
+      "back": "#37559c",
+      "pillBg": "#cae2f4",
+      "dot": "#4e75d0",
+      "lightCardBg": "#f0f6fc",
+      "softBox": "#cae2f4",
+      "boxText": "#476abd"
+    },
+    "noble": {
+      "label": "Gas Mulia",
+      "bg": "#4f467f",
+      "back": "#373059",
+      "pillBg": "#dad6ef",
+      "dot": "#4f467f",
+      "lightCardBg": "#f4f2fa",
+      "softBox": "#c8c2ea",
+      "boxText": "#373059"
+    },
+    "lanthanide": {
+      "label": "Lantanida",
+      "bg": "#ceaf81",
+      "back": "#9c8056",
+      "pillBg": "#f0e3cf",
+      "dot": "#ceaf81",
+      "lightCardBg": "#faf6ef",
+      "softBox": "#f0e3cf",
+      "boxText": "#785d35"
+    },
+    "actinide": {
+      "label": "Aktinida",
+      "bg": "#afb6ca",
+      "back": "#7b849e",
+      "pillBg": "#e6e8ef",
+      "dot": "#afb6ca",
+      "lightCardBg": "#f5f6f9",
+      "softBox": "#dfe3ec",
+      "boxText": "#5a637d"
+    },
+    "unknown": {
+      "label": "Sintetis / Belum Diketahui",
+      "bg": "#a3b0a0",
+      "back": "#758272",
+      "pillBg": "#e4eae3",
+      "dot": "#a3b0a0",
+      "lightCardBg": "#f5f7f5",
+      "softBox": "#dbe3da",
+      "boxText": "#566353"
+    }
+  }
+}

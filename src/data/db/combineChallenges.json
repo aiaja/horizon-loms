@@ -1,0 +1,117 @@
+[
+  {
+    "id": "nacl",
+    "formula": "NaCl",
+    "compoundName": "Natrium Klorida",
+    "everydayName": "Garam Dapur",
+    "iconKey": "salt",
+    "reactionType": "ionic",
+    "hint": "Natrium (Na) memiliki nomor atom 11 (11 Proton, 12 Neutron, 11 Elektron). Klorin (Cl) memiliki nomor atom 17 (17 Proton, 18 Neutron, 17 Elektron).",
+    "whyMixed": "Logam Natrium yang reaktif menyerahkan 1 elektron valensinya ke Klorin agar keduanya stabil membentuk kristal garam yang gurih!",
+    "slots": [
+      { "targetZ": 11, "allowNeutrons": [12], "chargeRequired": null },
+      { "targetZ": 17, "allowNeutrons": [18, 20], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "h2o",
+    "formula": "H2O",
+    "compoundName": "Hidrogen Monoksida",
+    "everydayName": "Air Minum",
+    "iconKey": "water",
+    "reactionType": "covalent",
+    "covalentKind": "bent",
+    "hint": "Hidrogen (H) adalah unsur paling ringan (#1: 1 Proton, 0 Neutron, 1 Elektron). Oksigen (O) bernomor atom 8 (8 Proton, 8 Neutron, 8 Elektron).",
+    "whyMixed": "Dua atom Hidrogen berbagi elektron dengan 1 atom Oksigen membentuk molekul berbentuk V bersudut 104,5° yang menjadi sumber air minum!",
+    "slots": [
+      { "targetZ": 1, "allowNeutrons": [0, 1], "chargeRequired": null },
+      { "targetZ": 8, "allowNeutrons": [8], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "mgo",
+    "formula": "MgO",
+    "compoundName": "Magnesium Oksida",
+    "everydayName": "Abu Pijar Kembang Api",
+    "iconKey": "firework",
+    "reactionType": "ionic",
+    "hint": "Magnesium (Mg) nomor atom 12 (12 Proton, 12 Neutron, 12 Elektron netral). Oksigen (O) bernomor atom 8 (8 Proton, 8 Neutron, 8 Elektron).",
+    "whyMixed": "Ketika pita Magnesium dibakar, ia melepaskan 2 elektron ke Oksigen udara, memancarkan cahaya putih terang dan menghasilkan MgO!",
+    "slots": [
+      { "targetZ": 12, "allowNeutrons": [12], "chargeRequired": null },
+      { "targetZ": 8, "allowNeutrons": [8], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "lif",
+    "formula": "LiF",
+    "compoundName": "Litium Fluorida",
+    "everydayName": "Baterai & Lensa Optik",
+    "iconKey": "battery",
+    "reactionType": "ionic",
+    "hint": "Litium (Li) nomor atom 3 (3 Proton, 4 Neutron, 3 Elektron). Fluorin (F) bernomor atom 9 (9 Proton, 10 Neutron, 9 Elektron).",
+    "whyMixed": "Litium memberikan 1 elektron terluarnya kepada Fluorin (unsur paling elektronegatif!), membentuk kristal ionik super kuat.",
+    "slots": [
+      { "targetZ": 3, "allowNeutrons": [4], "chargeRequired": null },
+      { "targetZ": 9, "allowNeutrons": [10], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "co2",
+    "formula": "CO2",
+    "compoundName": "Karbon Dioksida",
+    "everydayName": "Gas Fotosintesis & Soda",
+    "iconKey": "soda",
+    "reactionType": "covalent",
+    "covalentKind": "linear",
+    "hint": "Karbon (C) nomor atom 6 (6 Proton, 6 Neutron, 6 Elektron). Oksigen (O) nomor atom 8 (8 Proton, 8 Neutron, 8 Elektron).",
+    "whyMixed": "Satu atom Karbon berbagi dua pasang elektron dengan dua atom Oksigen dalam garis lurus 180°, menghasilkan CO2 untuk fotosintesis tumbuhan dan soda!",
+    "slots": [
+      { "targetZ": 6, "allowNeutrons": [6], "chargeRequired": null },
+      { "targetZ": 8, "allowNeutrons": [8], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "cao",
+    "formula": "CaO",
+    "compoundName": "Kalsium Oksida",
+    "everydayName": "Kapur Tohor & Semen",
+    "iconKey": "limestone",
+    "reactionType": "ionic",
+    "hint": "Kalsium (Ca) nomor atom 20 (20 Proton, 20 Neutron, 20 Elektron). Oksigen (O) nomor atom 8 (8 Proton, 8 Neutron, 8 Elektron).",
+    "whyMixed": "Kalsium melepas 2 elektron terluarnya ke Oksigen, membentuk senyawa kapur tohor padat bersuhu leleh sangat tinggi untuk bahan semen.",
+    "slots": [
+      { "targetZ": 20, "allowNeutrons": [20], "chargeRequired": null },
+      { "targetZ": 8, "allowNeutrons": [8], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "sio2",
+    "formula": "SiO2",
+    "compoundName": "Silikon Dioksida",
+    "everydayName": "Pasir Kuarsa & Kaca Chip",
+    "iconKey": "microchip",
+    "reactionType": "covalent",
+    "covalentKind": "linear",
+    "hint": "Silikon (Si) nomor atom 14 (14 Proton, 14 Neutron, 14 Elektron). Oksigen (O) nomor atom 8 (8 Proton, 8 Neutron, 8 Elektron).",
+    "whyMixed": "Silikon berikatan kovalen erat dengan Oksigen membentuk kristal kuarsa yang sangat keras—bahan dasar kaca jendela dan wafer semikonduktor!",
+    "slots": [
+      { "targetZ": 14, "allowNeutrons": [14], "chargeRequired": null },
+      { "targetZ": 8, "allowNeutrons": [8], "chargeRequired": null }
+    ]
+  },
+  {
+    "id": "ki",
+    "formula": "KI",
+    "compoundName": "Kalium Iodida",
+    "everydayName": "Garam Beryodium & Antiseptik",
+    "iconKey": "iodine",
+    "reactionType": "ionic",
+    "hint": "Kalium (K) nomor atom 19 (19 Proton, 20 Neutron, 19 Elektron). Iodin (I) nomor atom 53 (53 Proton, 74 Neutron, 53 Elektron).",
+    "whyMixed": "Kalium menyumbangkan 1 elektron valensi terluarnya ke Iodin agar stabil, membentuk garam yodium yang penting untuk kesehatan tiroid.",
+    "slots": [
+      { "targetZ": 19, "allowNeutrons": [20], "chargeRequired": null },
+      { "targetZ": 53, "allowNeutrons": [74], "chargeRequired": null }
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "trackId": "valence",
+    "elementZ": 12,
+    "prompt": "Berdasarkan konfigurasi elektron Magnesium (2, 8, 2), mengapa sifat kimianya demikian?",
+    "options": [
+      "Cenderung menangkap 6 elektron agar kulit ketiganya penuh menjadi 8.",
+      "Mudah melepaskan 2 elektron terluar agar kulit di bawahnya stabil (oktet).",
+      "Tidak bisa bereaksi sama sekali karena seluruh kulitnya sudah penuh.",
+      "Membentuk ion negatif Mg²⁻ saat bertemu dengan gas Oksigen."
+    ],
+    "correctIndex": 1,
+    "explanation": "Magnesium memiliki 2 elektron valensi. Melepas 2 elektron lebih mudah daripada menarik 6 elektron sehingga membentuk ion Mg²⁺."
+  },
+  {
+    "id": "q2",
+    "trackId": "proton",
+    "elementZ": 11,
+    "prompt": "Partikel manakah di dalam inti atom yang menentukan identitas suatu unsur (misalnya membedakan Natrium #11 dari Magnesium #12)?",
+    "options": [
+      "Jumlah Neutron di dalam inti atom",
+      "Jumlah Elektron pada kulit terdalam",
+      "Jumlah Proton bermuatan positif (+) di inti atom",
+      "Total seluruh partikel bermuatan negatif"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nomor atom sama dengan jumlah Proton. Mengubah jumlah Proton berarti mengubah unsur tersebut menjadi unsur yang berbeda."
+  },
+  {
+    "id": "q3",
+    "trackId": "neutron",
+    "elementZ": 6,
+    "prompt": "Karbon-12 (6 Proton, 6 Neutron) dan Karbon-14 (6 Proton, 8 Neutron) adalah dua isotop Karbon. Apa yang berubah di antara keduanya?",
+    "options": [
+      "Nomor atom dan nama unsurnya ikut berubah.",
+      "Massa atomnya berubah karena jumlah Neutron berbeda.",
+      "Muatan listrik totalnya menjadi positif.",
+      "Jumlah elektron valensinya bertambah 2 buah."
+    ],
+    "correctIndex": 1,
+    "explanation": "Isotop memiliki jumlah Proton yang sama (unsur tetap sama), tetapi jumlah Neutron berbeda sehingga massa atomnya berbeda."
+  },
+  {
+    "id": "q4",
+    "trackId": "charge",
+    "elementZ": 11,
+    "prompt": "Natrium (Na) memiliki 11 Proton dan melepaskan 1 Elektron ke Klorin agar stabil. Apa muatan ion Natrium sekarang?",
+    "options": [
+      "Ion positif Na⁺ (+1) karena tersisa 10 Elektron",
+      "Ion negatif Na⁻ (-1) karena menerima 1 Proton",
+      "Tetap netral (0) karena jumlah Neutron tidak berubah",
+      "Bermuatan +2 karena melepas kulit kedua"
+    ],
+    "correctIndex": 0,
+    "explanation": "11 Proton (+11) dikurangi 10 Elektron (-10) menghasilkan muatan bersih +1, ditulis sebagai kation Na⁺."
+  },
+  {
+    "id": "q5",
+    "trackId": "valence",
+    "elementZ": 2,
+    "prompt": "Mengapa Gas Helium (2 e⁻) dan Neon (2, 8 e⁻) aman digunakan di balon serta lampu karena sulit meledak atau bereaksi?",
+    "options": [
+      "Massa intinya jauh lebih berat daripada besi.",
+      "Tidak memiliki Proton di dalam intinya.",
+      "Kulit elektron terluarnya sudah terisi penuh sehingga stabil.",
+      "Seluruh elektronnya bergerak dengan kecepatan cahaya."
+    ],
+    "correctIndex": 2,
+    "explanation": "Gas mulia seperti Helium dan Neon memiliki kulit valensi penuh sehingga tidak perlu melepas atau menangkap elektron."
+  },
+  {
+    "id": "q6",
+    "trackId": "valence",
+    "elementZ": 19,
+    "prompt": "Kalium (K, nomor atom 19) memiliki konfigurasi kulit (2, 8, 8, 1). Berapa jumlah elektron valensinya dan di kulit mana ia berada?",
+    "options": [
+      "9 elektron valensi pada kulit ketiga.",
+      "1 elektron valensi pada kulit keempat sehingga sangat reaktif.",
+      "8 elektron valensi pada kulit keempat sehingga stabil.",
+      "2 elektron valensi pada kulit terluar seperti Kalsium."
+    ],
+    "correctIndex": 1,
+    "explanation": "Kulit ketiga hanya terisi 8 elektron sebelum mengisi kulit keempat (4s¹). Karena punya 1 elektron valensi di kulit ke-4, Kalium sangat mudah bereaksi seperti Natrium."
+  }
+]
