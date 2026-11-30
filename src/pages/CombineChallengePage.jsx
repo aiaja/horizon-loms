@@ -5,6 +5,7 @@ import { COMBINE_CHALLENGES } from '../data/combineChallenges';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
 import { AtomControlPanel } from '../components/AtomControlPanel';
 import { AtomCanvasCard } from '../components/AtomCanvasCard';
+import { AudioControls } from '../components/AudioControls';
 import { DiceIcon } from '../components/DiceIcon';
 import { ElementFlashcard } from '../components/ElementFlashcard';
 import { EverydayVisual } from '../components/EverydayVisual';
@@ -1085,6 +1086,7 @@ export function CombineChallengePage() {
           >
             ← Pilih Mystery Card
           </button>
+          <AudioControls className="ua-combine-mob-audio" />
         </div>
 
         <div className="ua-combine-eq">

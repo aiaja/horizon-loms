@@ -1,6 +1,7 @@
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
 import { SFX } from '../utils/sfx';
 import { AudioControls } from './AudioControls';
+import { MiniTableIcon } from './MascotHead';
 
 const TABS = [
   { id: 'table', label: 'Tabel Learning' },
@@ -8,6 +9,36 @@ const TABS = [
   { id: 'combine', label: 'Combine Challenge' },
   { id: 'battle', label: 'Atom Battle' },
 ];
+
+function renderTabIcon(id) {
+  if (id === 'table') {
+    return (
+      <span className="ua-nav-tab-icon is-table" aria-hidden="true">
+        <MiniTableIcon />
+      </span>
+    );
+  }
+  if (id === 'lab') {
+    return (
+      <span className="ua-nav-tab-icon is-lab" aria-hidden="true">
+        <img src={FIGMA_ASSETS.atomLabIcon} alt="" width={24} height={26} />
+      </span>
+    );
+  }
+  if (id === 'combine') {
+    return (
+      <span className="ua-nav-tab-icon is-combine" aria-hidden="true">
+        <img src={FIGMA_ASSETS.combineIcon} alt="" width={34} height={20} />
+      </span>
+    );
+  }
+  return (
+    <span className="ua-nav-tab-icon is-battle" aria-hidden="true">
+      <img src={FIGMA_ASSETS.battleLayer1} alt="" width={18} height={19} className="ua-nav-battle-back" />
+      <img src={FIGMA_ASSETS.battleLayer2} alt="" width={18} height={21} className="ua-nav-battle-front" />
+    </span>
+  );
+}
 
 export function TopNav({ page, onNavigate }) {
   if (page === 'home') return null;
@@ -43,7 +74,8 @@ export function TopNav({ page, onNavigate }) {
                 className={`ua-nav-tab ${isActive ? 'is-active' : ''}`}
                 aria-current={isActive ? 'page' : undefined}
               >
-                {t.label}
+                {renderTabIcon(t.id)}
+                <span className="ua-nav-tab-label">{t.label}</span>
               </button>
             );
           })}

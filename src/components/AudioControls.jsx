@@ -1,19 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { isBgmEnabled, isSfxMuted, SFX, toggleBgm, toggleSfxMute } from '../utils/sfx';
 
 export function AudioControls({ className = '' }) {
   const [muted, setMuted] = useState(() => isSfxMuted());
   const [bgmOn, setBgmOn] = useState(() => isBgmEnabled());
 
+  useEffect(() => {
+    const sync = () => {
+      setMuted(isSfxMuted());
+      setBgmOn(isBgmEnabled());
+    };
+    window.addEventListener('ua-audio-sync', sync);
+    return () => window.removeEventListener('ua-audio-sync', sync);
+  }, []);
+
   const handleToggleAudio = () => {
     const nextMuted = toggleSfxMute();
     setMuted(nextMuted);
+    window.dispatchEvent(new CustomEvent('ua-audio-sync'));
     if (!nextMuted) SFX.pop(4);
   };
 
   const handleToggleBgm = () => {
     const nextBgm = toggleBgm();
     setBgmOn(nextBgm);
+    window.dispatchEvent(new CustomEvent('ua-audio-sync'));
     SFX.click();
   };
 
