@@ -96,7 +96,7 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
 
   return (
     <div className="ua-view-enter">
-      <div className="ua-lab-grid">
+      <div className="ua-lab-grid is-atomlab">
         <AtomControlPanel
           title="Atom Lab"
           protons={atom.protons}
@@ -114,22 +114,12 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
           onPluckElectron={handlePluckElectron}
         />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+        <div className="ua-lab-right-col">
           <ElementFlashcard key={curElement ? curElement.z : 'none'} element={curElement} />
 
-          <div
-            style={{
-              width: '100%',
-              background: '#fff',
-              borderRadius: 16,
-              padding: 12,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 8,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 11.5, fontWeight: 700, color: '#707070' }}>Klik Unsur / Acak</span>
+          <div className="ua-mini-ptable-card">
+            <div className="ua-mini-ptable-header">
+              <span className="ua-mini-ptable-title">Klik Unsur / Acak</span>
               <button
                 type="button"
                 onClick={handleRandomElement}

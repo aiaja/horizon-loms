@@ -46,8 +46,8 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
 
   return (
     <div className="ua-canvas-card">
-      <div style={{ width: '100%', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+      <div className="ua-canvas-topbar" style={{ width: '100%', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+        <div className="ua-canvas-pills" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
           <span
             style={{
               background: '#f3f2f2',
@@ -75,11 +75,11 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="ua-canvas-actions" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             type="button"
             onClick={() => { SFX.click(); setOrbitPlaying((p) => !p); }}
-            className="ua-nav-tab"
+            className="ua-nav-tab ua-orbit-toggle-btn"
             style={{ minHeight: 40, padding: '6px 14px', fontSize: 13 }}
           >
             {orbitPlaying ? 'Jeda Orbit' : 'Putar Orbit'}
@@ -94,7 +94,7 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
         </div>
       </div>
 
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 280 }}>
+      <div className="ua-canvas-bohr-stage" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 280 }}>
         <BohrAtom
           protons={protons}
           neutrons={neutrons}
@@ -105,7 +105,7 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
           onElectronClick={onPluckElectron}
         />
         {onPluckElectron && electrons > 0 && (
-          <div style={{ fontSize: 11.5, color: '#707070', fontWeight: 600, marginTop: 4 }}>
+          <div className="ua-canvas-tip" style={{ fontSize: 11.5, color: '#707070', fontWeight: 600, marginTop: 4 }}>
             Tips: Klik langsung elektron di orbit terluar untuk melepaskannya!
           </div>
         )}

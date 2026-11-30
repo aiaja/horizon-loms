@@ -29,11 +29,11 @@ export function AtomControlPanel({
 
   return (
     <div className="ua-controls-card">
-      <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, lineHeight: '26px', color: '#000' }}>
+      <h2 className="ua-ctrl-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, lineHeight: '26px', color: '#000' }}>
         {title}
       </h2>
 
-      <div className="ua-counters-row" style={{ gap: 8 }}>
+      <div className="ua-counters-row ua-ctrl-counters" style={{ gap: 8 }}>
         <div className="ua-counter-box">
           <span className="lbl">Proton</span>
           <span className="val" style={{ color: '#fc6e48' }}>{protons}</span>
@@ -79,10 +79,10 @@ export function AtomControlPanel({
         </button>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div className="ua-ctrl-groups" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         {groups.map((g) => (
-          <div key={g.key} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ fontSize: 16, fontWeight: 600, color: '#000' }}>{g.label}</div>
+          <div key={g.key} className="ua-ctrl-group" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="ua-ctrl-group-lbl" style={{ fontSize: 16, fontWeight: 600, color: '#000' }}>{g.label}</div>
             <div className="ua-step-pills">
               {STEPS.map((amt) => (
                 <button

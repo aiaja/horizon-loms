@@ -34,7 +34,7 @@ export function ElementFlashcard({ element }) {
   }
 
   const theme = CATEGORY_THEMES[element.cat] || CATEGORY_THEMES.unknown;
-  const headerInk = isDarkSurface(theme.bg) ? '#ffffff' : '#1b1a18';
+  const headerInk = isDarkSurface(theme.bg) || element.cat === 'metalloid' ? '#ffffff' : '#1b1a18';
 
   const handleMouseMove = (e) => {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
