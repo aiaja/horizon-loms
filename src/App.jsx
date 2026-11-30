@@ -46,7 +46,7 @@ export function App() {
   };
 
   return (
-    <div className="ua-app-shell">
+    <div className={`ua-app-shell ${page === 'home' ? 'is-home' : ''}`}>
       <div className="ua-container">
         <TopNav page={page} onNavigate={handleNavigate} />
 

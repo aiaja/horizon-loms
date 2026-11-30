@@ -1,0 +1,16 @@
+{
+  "missions": [
+    { "key": "liToBe", "text": "Ubah Litium (#3) menjadi Berilium (#4) dengan mengubah Proton." },
+    { "key": "hydrogen", "text": "Bangun atom Hidrogen netral (1 Proton, 1 Elektron)." },
+    { "key": "isotope", "text": "Bandingkan dua isotop dari unsur yang sama (ubah Neutron)." },
+    { "key": "naIon", "text": "Buat ion positif Natrium (Na+) dengan elektron lebih sedikit." }
+  ],
+  "popularLabZs": [1, 2, 3, 6, 8, 11, 12, 14, 17, 19, 20, 25, 26, 29, 47, 53, 79, 82],
+  "tableSpotlights": [
+    { "z": 14, "tag": "Microchip" },
+    { "z": 11, "tag": "Garam" },
+    { "z": 19, "tag": "Pisang & Kalium" },
+    { "z": 79, "tag": "Emas (Aurum)" },
+    { "z": 53, "tag": "Antiseptik" }
+  ]
+}

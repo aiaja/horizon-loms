@@ -1,0 +1,6 @@
+[
+  { "id": "proton", "label": "Identitas Unsur (Proton)" },
+  { "id": "neutron", "label": "Massa & Isotop (Neutron)" },
+  { "id": "valence", "label": "Valensi, Awan Kuantum & Ikatan" },
+  { "id": "charge", "label": "Muatan Listrik (Elektron & Ion)" }
+]

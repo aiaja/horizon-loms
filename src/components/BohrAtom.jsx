@@ -1,5 +1,101 @@
-import { useEffect, useRef, useState } from 'react';
-import { getElectronShells } from '../data/elements';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { getElectronShells } from '../utils/chemistry';
+
+const GOLDEN_ANGLE = 2.39996323;
+const MAX_CORE_RADIUS = 22;
+
+function crescentShadowPath(r) {
+  const k = (r * 0.7071).toFixed(2);
+  const nk = (-r * 0.7071).toFixed(2);
+  const rf = r.toFixed(2);
+  const ri = (r * 1.05).toFixed(2);
+  return `M ${k} ${k} A ${rf} ${rf} 0 0 1 ${nk} ${nk} A ${ri} ${ri} 0 0 0 ${k} ${k} Z`;
+}
+
+function getNucleonCoords(idx, totalOfKind, isProton) {
+  const tierSize = 18;
+  const tier = Math.floor(idx / tierSize);
+  const slot = idx % tierSize;
+  const angleOffset = isProton ? 0.35 : Math.PI + 0.35;
+  const angle = slot * GOLDEN_ANGLE + angleOffset + tier * 0.9;
+  const radius =
+    totalOfKind === 1 && tier === 0
+      ? isProton
+        ? 0
+        : 4.5
+      : Math.min(MAX_CORE_RADIUS, 3.8 + Math.sqrt(slot + tier * 0.35) * 4.35);
+  const stackLift = tier * 0.85;
+  return {
+    x: Math.cos(angle) * radius,
+    y: Math.sin(angle) * radius - stackLift,
+  };
+}
+
+const NucleusCluster = memo(function NucleusCluster({ protons, neutrons, isUnstable, haloRadius }) {
+  const total = protons + neutrons;
+  const sphereR = total > 110 ? 4.6 : total > 40 ? 5.1 : 5.6;
+
+  const nucleons = useMemo(() => {
+    const items = [];
+    const maxLen = Math.max(protons, neutrons);
+
+    //urutannya diseling gini biar pas jumlah proton neutronnya udah numpuk banyak banget tetep keliatan rata merah sm birunya ga ketutup satu warna
+    for (let i = 0; i < maxLen; i++) {
+      if (i < protons) {
+        const pos = getNucleonCoords(i, protons, true);
+        items.push({
+          key: `p-${i}`,
+          kind: 'p',
+          depth: (i + 0.52) / protons,
+          x: pos.x,
+          y: pos.y,
+          fill: '#FC6E48',
+          shadow: '#E35B37',
+        });
+      }
+      if (i < neutrons) {
+        const pos = getNucleonCoords(i, neutrons, false);
+        items.push({
+          key: `n-${i}`,
+          kind: 'n',
+          depth: (i + 0.48) / neutrons,
+          x: pos.x,
+          y: pos.y,
+          fill: '#8BBFE7',
+          shadow: '#70A8D3',
+        });
+      }
+    }
+    items.sort((a, b) => a.depth - b.depth);
+    return items;
+  }, [protons, neutrons]);
+
+  const shadowD = useMemo(() => crescentShadowPath(sphereR), [sphereR]);
+
+  return (
+    <g className={isUnstable ? 'ua-nucleus-unstable' : ''}>
+      <circle
+        cx={0}
+        cy={0}
+        r={isUnstable ? haloRadius + 3 : haloRadius}
+        fill={isUnstable ? '#F5C1C1' : '#FFE7B0'}
+        stroke={isUnstable ? '#DE3838' : 'none'}
+        strokeWidth={isUnstable ? 2 : 0}
+      />
+
+      {nucleons.map((n) => (
+        <g
+          key={n.key}
+          data-nucleon={n.kind}
+          transform={`translate(${n.x.toFixed(2)}, ${n.y.toFixed(2)})`}
+        >
+          <circle cx={0} cy={0} r={sphereR} fill={n.fill} />
+          <path d={shadowD} fill={n.shadow} />
+        </g>
+      ))}
+    </g>
+  );
+});
 
 export function BohrAtom({
   protons = 12,
@@ -39,30 +135,39 @@ export function BohrAtom({
     return () => cancelAnimationFrame(raf);
   }, [animateOrbit]);
 
-  const shells = getElectronShells(electrons);
-  const maxShells = Math.max(shells.length, 3);
-  const maxRadius = 118;
-  const minRadius = 46;
+  const shells = useMemo(() => getElectronShells(electrons, protons), [electrons, protons]);
+  const totalNucleons = protons + neutrons;
+  const haloRadius = Math.min(35, 27 + Math.floor(Math.min(totalNucleons, 120) / 16));
 
-  // ini bagian buat nyebar proton sm neutron pake sudut spiral biar ngumpul rapi di tengah dan ga numpuk numpuk
-  const nucleonCount = Math.min(protons + neutrons, 20);
-  const nucleons = [];
-  for (let i = 0; i < nucleonCount; i++) {
-    const isProton = i % 2 === 0 ? i / 2 < protons : false;
-    const angle = i * 2.39996;
-    const dist = i === 0 ? 0 : 4.2 + Math.sqrt(i) * 4.0;
-    nucleons.push({
-      x: Math.cos(angle) * dist,
-      y: Math.sin(angle) * dist,
-      color: isProton ? '#FC6E48' : '#8BBFE7',
-    });
-  }
+  const electronR = shells.length <= 3 ? 7.0 : shells.length <= 5 ? 6.2 : 5.8;
+  const minRingGap = shells.length <= 3 ? 29 : shells.length <= 5 ? 23 : 21;
+  const arcStep = electronR * 2.55;
+
+  //ini buat ngatur jarak antar kulit biar kalo udah 6 atau 7 lapis yg elektronnya rame lingkaran luarnya otomatis agak dilebarin dikit jd ga dempet
+  const shellRadii = useMemo(() => {
+    const radii = [];
+    let prevR = Math.max(46, haloRadius + 16);
+    for (let i = 0; i < shells.length; i++) {
+      const minByCount = (shells[i] * arcStep) / (Math.PI * 2);
+      const r =
+        i === 0
+          ? Math.max(shells.length === 1 ? 68 : prevR, minByCount)
+          : Math.max(prevR + minRingGap, minByCount);
+      radii.push(r);
+      prevR = r;
+    }
+    return radii;
+  }, [shells, haloRadius, arcStep, minRingGap]);
+
+  const outerRadius = shellRadii.length ? shellRadii[shellRadii.length - 1] : 68;
+  const halfView = Math.max(142, Math.ceil(outerRadius + electronR + 12));
+  const electronShadowD = useMemo(() => crescentShadowPath(electronR), [electronR]);
 
   return (
     <svg
       width={size}
       height={size}
-      viewBox="-142 -142 284 284"
+      viewBox={`${-halfView} ${-halfView} ${halfView * 2} ${halfView * 2}`}
       role="img"
       aria-label={`Diagram atom Bohr aktif dengan ${protons} proton, ${neutrons} neutron, dan ${electrons} elektron`}
       style={{ maxWidth: '100%', height: 'auto', overflow: 'visible' }}
@@ -72,23 +177,19 @@ export function BohrAtom({
           key={rippleTick}
           cx={0}
           cy={0}
-          r={118}
+          r={outerRadius}
           fill="none"
           stroke="#8885D2"
           strokeWidth="2.5"
           opacity="0"
         >
-          <animate attributeName="r" from="38" to="134" dur="0.45s" begin="0s" fill="freeze" />
+          <animate attributeName="r" from="38" to={outerRadius + 16} dur="0.45s" begin="0s" fill="freeze" />
           <animate attributeName="opacity" values="0.75;0" dur="0.45s" begin="0s" fill="freeze" />
         </circle>
       )}
 
-      {shells.map((_, idx) => {
-        const radius =
-          maxShells === 1
-            ? 68
-            : minRadius + (idx / (maxShells - 1)) * (maxRadius - minRadius);
-        const isValenceShell = idx === shells.length - 1;
+      {shellRadii.map((radius, idx) => {
+        const isValenceShell = idx === shellRadii.length - 1;
         return (
           <circle
             key={`ring-${idx}`}
@@ -96,42 +197,17 @@ export function BohrAtom({
             cy={0}
             r={radius}
             fill="none"
-            stroke={isValenceShell ? '#FEB300' : '#C8C7EA'}
-            strokeWidth={isValenceShell ? '2.4' : '2'}
-            strokeDasharray={isValenceShell ? '6 4' : undefined}
-            opacity={isValenceShell ? 0.85 : 0.9}
+            stroke={isValenceShell ? '#C8C7EA' : '#E2E1DF'}
+            strokeWidth="2.2"
+            data-shell-radius={Math.round(radius)}
           />
         );
       })}
 
-      <g className={isUnstable ? 'ua-nucleus-unstable' : ''}>
-        <circle
-          cx={0}
-          cy={0}
-          r={isUnstable ? 34 : 30}
-          fill={isUnstable ? '#F5C1C1' : '#FFE7B0'}
-          stroke={isUnstable ? '#DE3838' : 'none'}
-          strokeWidth={isUnstable ? 2 : 0}
-        />
-
-        {nucleons.map((n, i) => (
-          <circle
-            key={`nuc-${i}`}
-            cx={n.x}
-            cy={n.y}
-            r={5.8}
-            fill={n.color}
-            stroke="#ffffff"
-            strokeWidth="1"
-          />
-        ))}
-      </g>
+      <NucleusCluster protons={protons} neutrons={neutrons} isUnstable={isUnstable} haloRadius={haloRadius} />
 
       {shells.map((count, sIdx) => {
-        const radius =
-          maxShells === 1
-            ? 68
-            : minRadius + (sIdx / (maxShells - 1)) * (maxRadius - minRadius);
+        const radius = shellRadii[sIdx];
         const angularSpeed = (sIdx % 2 === 0 ? 1 : -1) * (0.95 / (sIdx + 0.8));
         const startOffset = -Math.PI / 2 + anglePhase * angularSpeed + sIdx * 0.4;
         const isValenceShell = sIdx === shells.length - 1;
@@ -149,17 +225,9 @@ export function BohrAtom({
               onClick={clickable ? onElectronClick : undefined}
               style={{ cursor: clickable ? 'pointer' : 'default' }}
             >
-              {clickable && (
-                <circle cx={0} cy={0} r={13} fill="transparent" />
-              )}
-              <circle
-                cx={0}
-                cy={0}
-                r={isValenceShell ? 7.4 : 6.2}
-                fill={isValenceShell ? '#FEB300' : '#8885D2'}
-                stroke="#ffffff"
-                strokeWidth="1.6"
-              />
+              {clickable && <circle cx={0} cy={0} r={13} fill="transparent" />}
+              <circle cx={0} cy={0} r={electronR} fill="#8885D2" data-electron="true" />
+              <path d={electronShadowD} fill="#716EB8" />
             </g>
           );
         });
