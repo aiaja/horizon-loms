@@ -14,7 +14,9 @@ function isDarkSurface(hex) {
   return lum < 0.36;
 }
 
-export function ElementFlashcard({ element }) {
+const SHELL_NAMES = ['K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R'];
+
+export function ElementFlashcard({ element, shells = null }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   if (!element) {
@@ -90,10 +92,20 @@ export function ElementFlashcard({ element }) {
         </div>
 
         <div className="ua-flashcard-art" style={{ background: theme.softBox }}>
-          <EverydayVisual z={element.z} iconKey={element.iconKey} size={70} />
+          <EverydayVisual z={element.z} iconKey={element.iconKey} size={shells ? 54 : 70} />
           <div style={{ fontSize: 12.5, fontWeight: 600, color: '#1b1a18', textAlign: 'center' }}>
             {element.everydayItem}
           </div>
+          {Array.isArray(shells) && (
+            <div className="ua-flashcard-shells" aria-label="Susunan kulit elektron">
+              <span className="ua-flashcard-shells-lbl">Kulit</span>
+              <span className="ua-flashcard-shells-vals">
+                {shells.length > 0
+                  ? shells.map((count, idx) => `${SHELL_NAMES[idx] || idx + 1}:${count}`).join(' · ')
+                  : '0 e⁻'}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </div>

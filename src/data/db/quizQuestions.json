@@ -1,702 +1,702 @@
 [
   {
     "id": "q1",
-    "trackId": "valence",
-    "elementZ": 12,
-    "prompt": "Berdasarkan konfigurasi elektron Magnesium (2, 8, 2), mengapa sifat kimianya demikian?",
+    "trackId": "proton",
+    "prompt": "Identitas suatu unsur ditentukan oleh jumlah ...",
     "options": [
-      "Cenderung menangkap 6 elektron agar kulit ketiganya penuh menjadi 8.",
-      "Mudah melepaskan 2 elektron terluar agar kulit di bawahnya stabil (oktet).",
-      "Tidak bisa bereaksi sama sekali karena seluruh kulitnya sudah penuh.",
-      "Membentuk ion negatif Mg²⁻ saat bertemu dengan gas Oksigen."
+      "neutron",
+      "elektron",
+      "nukleon",
+      "proton",
+      "kulit atom"
     ],
-    "correctIndex": 1,
-    "explanation": "Magnesium memiliki 2 elektron valensi. Melepas 2 elektron lebih mudah daripada menarik 6 elektron sehingga membentuk ion Mg²⁺."
+    "correctIndex": 3,
+    "explanation": "Jumlah proton = nomor atom, dan itulah yang membedakan satu unsur dari unsur lain. Neutron menentukan isotop, elektron menentukan muatan."
   },
   {
     "id": "q2",
     "trackId": "proton",
-    "elementZ": 11,
-    "prompt": "Partikel manakah di dalam inti atom yang menentukan identitas suatu unsur (misalnya membedakan Natrium #11 dari Magnesium #12)?",
+    "prompt": "Nomor atom Na = 11. Jumlah proton dalam satu atom Na adalah ...",
     "options": [
-      "Jumlah Neutron di dalam inti atom",
-      "Jumlah Elektron pada kulit terdalam",
-      "Jumlah Proton bermuatan positif (+) di inti atom",
-      "Total seluruh partikel bermuatan negatif"
+      "9",
+      "10",
+      "11",
+      "12",
+      "22"
     ],
     "correctIndex": 2,
-    "explanation": "Nomor atom sama dengan jumlah Proton. Mengubah jumlah Proton berarti mengubah unsur tersebut menjadi unsur yang berbeda."
+    "explanation": "Nomor atom = jumlah proton, jadi 11."
   },
   {
     "id": "q3",
-    "trackId": "neutron",
-    "elementZ": 6,
-    "prompt": "Karbon-12 (6 Proton, 6 Neutron) dan Karbon-14 (6 Proton, 8 Neutron) adalah dua isotop Karbon. Apa yang berubah di antara keduanya?",
+    "trackId": "proton",
+    "prompt": "Atom netral yang memiliki 17 proton adalah unsur ...",
     "options": [
-      "Nomor atom dan nama unsurnya ikut berubah.",
-      "Massa atomnya berubah karena jumlah Neutron berbeda.",
-      "Muatan listrik totalnya menjadi positif.",
-      "Jumlah elektron valensinya bertambah 2 buah."
+      "Klor",
+      "Fluor",
+      "Argon",
+      "Belerang",
+      "Brom"
     ],
-    "correctIndex": 1,
-    "explanation": "Isotop memiliki jumlah Proton yang sama (unsur tetap sama), tetapi jumlah Neutron berbeda sehingga massa atomnya berbeda."
+    "correctIndex": 0,
+    "explanation": "Z = 17 adalah Klor (Cl)."
   },
   {
     "id": "q4",
-    "trackId": "charge",
-    "elementZ": 11,
-    "prompt": "Natrium (Na) memiliki 11 Proton dan melepaskan 1 Elektron ke Klorin agar stabil. Apa muatan ion Natrium sekarang?",
+    "trackId": "proton",
+    "prompt": "Pada notasi ²⁷₁₃Al, nomor atom dan nomor massa berturut-turut adalah ...",
     "options": [
-      "Ion positif Na⁺ (+1) karena tersisa 10 Elektron",
-      "Ion negatif Na⁻ (-1) karena menerima 1 Proton",
-      "Tetap netral (0) karena jumlah Neutron tidak berubah",
-      "Bermuatan +2 karena melepas kulit kedua"
+      "27 dan 13",
+      "14 dan 27",
+      "13 dan 14",
+      "27 dan 14",
+      "13 dan 27"
     ],
-    "correctIndex": 0,
-    "explanation": "11 Proton (+11) dikurangi 10 Elektron (-10) menghasilkan muatan bersih +1, ditulis sebagai kation Na⁺."
+    "correctIndex": 4,
+    "explanation": "Pada notasi ᴬ_Z X, angka bawah adalah nomor atom (13) dan angka atas adalah nomor massa (27)."
   },
   {
     "id": "q5",
-    "trackId": "valence",
-    "elementZ": 2,
-    "prompt": "Mengapa Gas Helium (2 e⁻) dan Neon (2, 8 e⁻) aman digunakan di balon serta lampu karena sulit meledak atau bereaksi?",
+    "trackId": "proton",
+    "prompt": "Unsur dengan nomor atom 6 adalah ...",
     "options": [
-      "Massa intinya jauh lebih berat daripada besi.",
-      "Tidak memiliki Proton di dalam intinya.",
-      "Kulit elektron terluarnya sudah terisi penuh sehingga stabil.",
-      "Seluruh elektronnya bergerak dengan kecepatan cahaya."
+      "Boron",
+      "Karbon",
+      "Nitrogen",
+      "Oksigen",
+      "Berilium"
     ],
-    "correctIndex": 2,
-    "explanation": "Gas mulia seperti Helium dan Neon memiliki kulit valensi penuh sehingga tidak perlu melepas atau menangkap elektron."
+    "correctIndex": 1,
+    "explanation": "Z = 6 adalah Karbon."
   },
   {
     "id": "q6",
-    "trackId": "valence",
-    "elementZ": 19,
-    "prompt": "Kalium (K, nomor atom 19) memiliki konfigurasi kulit (2, 8, 8, 1). Berapa jumlah elektron valensinya dan di kulit mana ia berada?",
+    "trackId": "proton",
+    "prompt": "Atom Ca memiliki 20 proton. Letak Ca dalam tabel periodik adalah ...",
     "options": [
-      "9 elektron valensi pada kulit ketiga.",
-      "1 elektron valensi pada kulit keempat sehingga sangat reaktif.",
-      "8 elektron valensi pada kulit keempat sehingga stabil.",
-      "2 elektron valensi pada kulit terluar seperti Kalsium."
+      "periode 3, golongan IIA",
+      "periode 4, golongan IIB",
+      "periode 4, golongan IIA",
+      "periode 3, golongan VIIIA",
+      "periode 4, golongan VIA"
     ],
-    "correctIndex": 1,
-    "explanation": "Kulit ketiga hanya terisi 8 elektron sebelum mengisi kulit keempat (4s¹). Karena punya 1 elektron valensi di kulit ke-4, Kalium sangat mudah bereaksi seperti Natrium."
+    "correctIndex": 2,
+    "explanation": "(1) Konfigurasi Ca (Z = 20): 2.8.8.2. (2) Jumlah kulit 4, jadi periode 4. (3) Elektron valensi 2, jadi golongan IIA."
   },
   {
     "id": "q7",
     "trackId": "proton",
-    "elementZ": 79,
-    "prompt": "Simbol unsur emas adalah 'Au'. Dari nama Latin apakah lambang tersebut berasal?",
+    "prompt": "Dua atom memiliki jumlah proton sama, tetapi jumlah neutronnya berbeda. Kedua atom tersebut adalah ...",
     "options": [
-      "Argentum",
-      "Aurum",
-      "Aluminium",
-      "Astatium"
+      "dua unsur yang berbeda",
+      "isobar",
+      "isoton",
+      "unsur yang sama (isotop)",
+      "isomer"
     ],
-    "correctIndex": 1,
-    "explanation": "Aurum berarti 'fajar bersinar' dalam bahasa Latin, itulah sebabnya emas dilambangkan sebagai Au (sedangkan Argentum adalah Ag untuk Perak)."
+    "correctIndex": 3,
+    "explanation": "Proton sama berarti unsur sama. Neutron berbeda berarti nomor massa berbeda, dan itu definisi isotop."
   },
   {
     "id": "q8",
     "trackId": "proton",
-    "elementZ": 26,
-    "prompt": "Mengapa besi dilambangkan dengan huruf 'Fe' di tabel periodik meskipun namanya Besi atau Iron?",
+    "prompt": "Atom netral memiliki nomor massa 40 dan 22 neutron. Atom tersebut adalah (Z: Cl=17, Ar=18, K=19, Ca=20, Sc=21) ...",
     "options": [
-      "Berasal dari bahasa Latin Ferrum.",
-      "Ditemukan pertama kali oleh ilmuwan Fermi.",
-      "Singkatan dari Ferro-Elektron.",
-      "Merujuk pada jumlah elektron valensi ke-26."
+      "Cl",
+      "Ar",
+      "K",
+      "Ca",
+      "Sc"
     ],
-    "correctIndex": 0,
-    "explanation": "Besi diambil dari bahasa Latinnya, Ferrum (#26), sehingga simbol resminya secara internasional adalah Fe."
+    "correctIndex": 1,
+    "explanation": "p = A − n = 40 − 22 = 18. Z = 18 adalah Ar."
   },
   {
     "id": "q9",
     "trackId": "proton",
-    "elementZ": 118,
-    "prompt": "Sejak 2016 IUPAC meresmikan nama unsur bernomor atom 118 yang sebelumnya disebut Ununoctium (Uuo). Apa nama resmi unsur penutup periode 7 tersebut?",
+    "prompt": "Tabel periodik modern disusun berdasarkan kenaikan ...",
     "options": [
-      "Nihonium (Nh)",
-      "Tennessine (Ts)",
-      "Oganesson (Og)",
-      "Moscovium (Mc)"
+      "nomor atom",
+      "massa atom",
+      "jumlah neutron",
+      "jari-jari atom",
+      "keelektronegatifan"
     ],
-    "correctIndex": 2,
-    "explanation": "Unsur #118 dinamai Oganesson (Og) untuk menghormati fisikawan Yuri Oganessian, sementara #113 Nh, #115 Mc, dan #117 Ts."
+    "correctIndex": 0,
+    "explanation": "Moseley menunjukkan bahwa nomor atom (jumlah proton) adalah dasar pengurutan yang tepat, bukan massa atom."
   },
   {
     "id": "q10",
     "trackId": "proton",
-    "elementZ": 7,
-    "prompt": "Jika sebuah atom Karbon (#6) tiba-tiba menerima tambahan 1 Proton di intinya melalui reaksi nuklir, apa yang terjadi?",
+    "prompt": "Ion X³⁺ memiliki jumlah elektron yang sama dengan atom Ne (Z = 10). Jumlah proton atom X adalah ...",
     "options": [
-      "Tetap menjadi atom Karbon tetapi bermuatan +1.",
-      "Berubah identitas menjadi atom Nitrogen (#7).",
-      "Berubah menjadi isotop Karbon yang lebih berat.",
-      "Kehilangan seluruh elektronnya di kulit luar."
+      "3",
+      "7",
+      "10",
+      "11",
+      "13"
     ],
-    "correctIndex": 1,
-    "explanation": "Jumlah Proton adalah tanda pengenal mutlak unsur. Bertambah dari 6 menjadi 7 Proton membuat atom tersebut menjadi Nitrogen (#7)."
+    "correctIndex": 4,
+    "explanation": "X³⁺ memiliki 10 elektron, artinya melepas 3 elektron. Atom netralnya memiliki 10 + 3 = 13 elektron, sehingga proton = 13 (Al)."
   },
   {
     "id": "q11",
     "trackId": "proton",
-    "elementZ": 47,
-    "prompt": "Lambang kimia 'Ag' (#47) dan 'Hg' (#80) sering tertukar. Pasangan nama Latin yang tepat secara berurutan adalah...",
+    "prompt": "Unsur P terletak pada periode 3 golongan VIIA. Unsur Q memiliki 3 proton lebih banyak daripada P. Unsur Q adalah (Z: Ar=18, K=19, Ca=20, Sc=21, Ti=22) ...",
     "options": [
-      "Argentum (Perak) dan Hydrargyrum (Raksa)",
-      "Aurum (Emas) dan Hydrogenium (Hidrogen)",
-      "Argon dan Helium",
-      "Arsenicum dan Hafnium"
+      "Ar",
+      "K",
+      "Ca",
+      "Sc",
+      "Ti"
     ],
-    "correctIndex": 0,
-    "explanation": "Ag berasal dari Argentum (perak) sedangkan Hg berasal dari Hydrargyrum ('perak cair', raksa)."
+    "correctIndex": 2,
+    "explanation": "(1) P di periode 3 golongan VIIA berkonfigurasi 2.8.7, jadi Z = 17 (Cl). (2) Q = 17 + 3 = 20, yaitu Ca."
   },
   {
     "id": "q12",
     "trackId": "proton",
-    "elementZ": 8,
-    "prompt": "Sebuah partikel memiliki 8 Proton, 10 Neutron, dan 10 Elektron. Unsur apakah partikel ini?",
+    "prompt": "Ion X²⁻ memiliki 18 elektron. Pernyataan yang benar tentang atom X netral adalah ...",
     "options": [
-      "Neon (Z = 10)",
-      "Fluorin (Z = 9)",
-      "Oksigen (Z = 8)",
-      "Karbon (Z = 6)"
+      "16 proton, periode 3, golongan VIA",
+      "18 proton, periode 3",
+      "20 proton, periode 4",
+      "16 proton, periode 2, golongan VIA",
+      "18 proton, golongan VIIIA"
     ],
-    "correctIndex": 2,
-    "explanation": "Identitas unsur selalu ditentukan oleh jumlah Proton (8), bukan Neutron atau Elektron. Jadi partikel itu adalah ion oksida O²⁻ dari unsur Oksigen."
+    "correctIndex": 0,
+    "explanation": "(1) X²⁻ berarti X menerima 2 elektron. (2) Elektron atom netral = 18 − 2 = 16, sehingga proton = 16. (3) Konfigurasi 2.8.6 berarti periode 3, golongan VIA (S)."
   },
   {
     "id": "q13",
-    "trackId": "proton",
-    "elementZ": 1,
-    "prompt": "Unsur paling melimpah di alam semesta sekaligus bahan bakar utama bintang seperti Matahari memiliki nomor atom 1. Unsur tersebut adalah...",
+    "trackId": "neutron",
+    "prompt": "Jumlah neutron dihitung dengan rumus (A = nomor massa, Z = nomor atom) ...",
     "options": [
-      "Helium",
-      "Litium",
-      "Hydrogenium (Hidrogen)",
-      "Nitrogenium"
+      "A + Z",
+      "Z − A",
+      "A × Z",
+      "A ÷ Z",
+      "A − Z"
     ],
-    "correctIndex": 2,
-    "explanation": "Hidrogen (Hydrogenium, H, Z = 1) adalah atom paling sederhana dengan 1 proton di intinya dan menjadi bahan bakar reaksi fusi bintang."
+    "correctIndex": 4,
+    "explanation": "Nomor massa adalah jumlah proton + neutron, sehingga neutron n = A − Z."
   },
   {
     "id": "q14",
-    "trackId": "proton",
-    "elementZ": 29,
-    "prompt": "Kabel listrik banyak memakai logam berkode 'Cu' (#29) karena daya hantarnya tinggi. Nama Latin unsur ini adalah...",
+    "trackId": "neutron",
+    "prompt": "Jumlah neutron pada ³⁵₁₇Cl adalah ...",
     "options": [
-      "Cobaltum",
-      "Cuprum (Tembaga)",
-      "Chromium",
-      "Calcium"
+      "17",
+      "18",
+      "19",
+      "35",
+      "52"
     ],
     "correctIndex": 1,
-    "explanation": "Tembaga berasal dari kata Latin Cuprum (#29), disingkat Cu."
+    "explanation": "n = A − Z = 35 − 17 = 18."
   },
   {
     "id": "q15",
-    "trackId": "proton",
-    "elementZ": 82,
-    "prompt": "Pelindung sinar-X di rumah sakit sering memakai logam berat bersimbol 'Pb' (#82) yang berasal dari kata Latin...",
+    "trackId": "neutron",
+    "prompt": "Isotop adalah atom-atom yang memiliki ...",
     "options": [
-      "Platinium",
-      "Plumbum (Timbal)",
-      "Palladium",
-      "Polonium"
+      "nomor massa sama, nomor atom berbeda",
+      "jumlah neutron sama",
+      "jumlah elektron berbeda",
+      "nomor atom sama, nomor massa berbeda",
+      "nomor atom dan nomor massa sama"
     ],
-    "correctIndex": 1,
-    "explanation": "Timbal dalam bahasa Latin disebut Plumbum (#82) sehingga lambangnya adalah Pb."
+    "correctIndex": 3,
+    "explanation": "Isotop: Z sama, A berbeda. Opsi pertama adalah isobar, opsi kedua adalah isoton."
   },
   {
     "id": "q16",
-    "trackId": "proton",
-    "elementZ": 115,
-    "prompt": "Nama resmi IUPAC untuk unsur superberat bernomor atom 115 yang menggantikan label sementara Ununpentium (Uup) adalah...",
+    "trackId": "neutron",
+    "prompt": "¹²₆C dan ¹⁴₆C berbeda dalam jumlah ...",
     "options": [
-      "Flerovium (Fl)",
-      "Livermorium (Lv)",
-      "Moscovium (Mc)",
-      "Darmstadtium (Ds)"
+      "proton",
+      "elektron",
+      "neutron",
+      "nomor atom",
+      "elektron valensi"
     ],
     "correctIndex": 2,
-    "explanation": "Unsur ke-115 resmi bernama Moscovium dengan simbol Mc sejak 2016."
+    "explanation": "Proton keduanya 6, sedangkan neutronnya 6 dan 8."
   },
   {
     "id": "q17",
-    "trackId": "proton",
-    "elementZ": 14,
-    "prompt": "Chip prosesor komputer dan panel surya dibuat dari unsur semi-konduktor bernomor atom 14 dengan 14 Proton di intinya, yaitu...",
+    "trackId": "neutron",
+    "prompt": "Pasangan atom yang merupakan isoton adalah ...",
     "options": [
-      "Sulfur (S)",
-      "Silicium (Si)",
-      "Scandium (Sc)",
-      "Selenium (Se)"
+      "³¹₁₅P dan ³²₁₆S",
+      "¹⁴₆C dan ¹⁴₇N",
+      "¹²₆C dan ¹⁴₆C",
+      "³⁵₁₇Cl dan ³⁷₁₇Cl",
+      "¹₁H dan ²₁H"
     ],
-    "correctIndex": 1,
-    "explanation": "Silikon atau Silicium (Si) memiliki nomor atom 14 (4 elektron valensi) dan menjadi tulang punggung industri elektronik."
+    "correctIndex": 0,
+    "explanation": "Isoton berarti neutron sama. ³¹P: 31 − 15 = 16 dan ³²S: 32 − 16 = 16, jadi sama. Pasangan C-12/C-14, Cl-35/Cl-37, dan H-1/H-2 adalah isotop (Z sama), sedangkan C-14/N-14 adalah isobar (A sama)."
   },
   {
     "id": "q18",
-    "trackId": "proton",
-    "elementZ": 50,
-    "prompt": "Kawat solder elektronik memadukan logam berjuluk Latin 'Stannum' (#50). Lambang kimianya adalah...",
+    "trackId": "neutron",
+    "prompt": "⁴⁰₁₉K dan ⁴⁰₂₀Ca merupakan pasangan ...",
     "options": [
-      "Sb",
-      "Sr",
-      "Sn",
-      "Sm"
+      "isotop",
+      "isoton",
+      "isomer",
+      "isobar",
+      "alotrop"
     ],
-    "correctIndex": 2,
-    "explanation": "Timah berasal dari kata Latin Stannum (#50) sehingga dilambangkan sebagai Sn (bukan Sb yang berarti Stibium/Antimon)."
+    "correctIndex": 3,
+    "explanation": "A sama (40) tetapi Z berbeda (19 dan 20), jadi isobar."
   },
   {
     "id": "q19",
     "trackId": "neutron",
-    "elementZ": 17,
-    "prompt": "Di alam terdapat isotop Klorin-35 dan Klorin-37 (nomor atom Cl = 17). Berapa banyak Neutron di dalam inti Klorin-37?",
+    "prompt": "Klor di alam terdiri atas ³⁵Cl (75%) dan ³⁷Cl (25%). Massa atom relatif (Ar) Cl adalah ...",
     "options": [
-      "17 Neutron",
-      "18 Neutron",
-      "20 Neutron",
-      "37 Neutron"
+      "35,0",
+      "35,5",
+      "36,0",
+      "36,5",
+      "37,0"
     ],
-    "correctIndex": 2,
-    "explanation": "Neutron = Nomor Massa (37) - Nomor Atom / Proton (17) = 20 Neutron."
+    "correctIndex": 1,
+    "explanation": "Ar = (75 × 35 + 25 × 37) / 100 = (2625 + 925) / 100 = 35,5."
   },
   {
     "id": "q20",
     "trackId": "neutron",
-    "elementZ": 1,
-    "prompt": "Isotop Hidrogen biasa (H-1, Protium) unik dibanding atom lainnya karena intinya memiliki...",
+    "prompt": "Atom X memiliki neutron 3 lebih banyak daripada proton, dan nomor massanya 27. Unsur X adalah (Z: Ne=10, Na=11, Mg=12, Al=13, Si=14) ...",
     "options": [
-      "1 Proton dan 0 Neutron",
-      "0 Proton dan 1 Neutron",
-      "1 Proton dan 2 Neutron",
-      "2 Proton dan 0 Neutron"
+      "Na",
+      "Si",
+      "Ne",
+      "Al",
+      "Mg"
     ],
-    "correctIndex": 0,
-    "explanation": "Hidrogen-1 hanya terdiri atas 1 Proton dan 1 Elektron tanpa Neutron (0 Neutron)."
+    "correctIndex": 4,
+    "explanation": "Misal p = x, maka n = x + 3. A = p + n = 2x + 3 = 27, sehingga x = 12 (Mg)."
   },
   {
     "id": "q21",
     "trackId": "neutron",
-    "elementZ": 1,
-    "prompt": "Deuterium (H-2) digunakan dalam reaktor nuklir dan riset air berat. Berapa susunan inti atom Deuterium?",
+    "prompt": "Magnesium terdiri atas ²⁴Mg (79%), ²⁵Mg (10%), dan ²⁶Mg (11%). Ar Mg adalah ...",
     "options": [
-      "2 Proton dan 0 Neutron",
-      "1 Proton dan 1 Neutron",
-      "1 Proton dan 2 Neutron",
-      "2 Proton dan 2 Neutron"
+      "24,0",
+      "24,1",
+      "24,3",
+      "24,5",
+      "25,0"
     ],
-    "correctIndex": 1,
-    "explanation": "Hidrogen selalu punya 1 Proton; karena nomor massanya 2, maka jumlah Neutronnya 2 - 1 = 1."
+    "correctIndex": 2,
+    "explanation": "Ar = (79×24 + 10×25 + 11×26) / 100 = (1896 + 250 + 286) / 100 = 24,32 ≈ 24,3."
   },
   {
     "id": "q22",
     "trackId": "neutron",
-    "elementZ": 8,
-    "prompt": "Jika sebuah atom Oksigen (#8) memiliki massa atom 16, maka jumlah partikel penyusun intinya adalah...",
+    "prompt": "Boron memiliki dua isotop, ¹⁰B dan ¹¹B, dengan Ar = 10,8. Kelimpahan ¹¹B di alam adalah ...",
     "options": [
-      "8 Proton dan 8 Neutron",
-      "8 Proton dan 16 Neutron",
-      "16 Proton dan 0 Neutron",
-      "4 Proton dan 12 Neutron"
+      "10%",
+      "20%",
+      "40%",
+      "80%",
+      "90%"
     ],
-    "correctIndex": 0,
-    "explanation": "Massa atom berasal dari total Proton + Neutron. Untuk O-16 (#8), terdapat 8 Proton dan 8 Neutron."
+    "correctIndex": 3,
+    "explanation": "Misal ¹¹B = x%, maka ¹⁰B = (100 − x)%. (10(100 − x) + 11x) / 100 = 10,8, maka 1000 + x = 1080, sehingga x = 80."
   },
   {
     "id": "q23",
     "trackId": "neutron",
-    "elementZ": 11,
-    "prompt": "Mengapa Neutron dibutuhkan di dalam inti atom yang memiliki lebih dari 1 Proton (misalnya Helium #2 sampai Oganesson #118)?",
+    "prompt": "Ion X³⁺ memiliki 10 elektron dan 14 neutron. Nomor massa X adalah ...",
     "options": [
-      "Membuat atom bermuatan listrik negatif.",
-      "Membantu mengikat Proton lewat gaya nuklir kuat agar inti tidak pecah karena tolak-menolak.",
-      "Menarik elektron valensi agar keluar dari orbit.",
-      "Mengubah warna cahaya nyala api logam."
+      "27",
+      "23",
+      "24",
+      "28",
+      "30"
     ],
-    "correctIndex": 1,
-    "explanation": "Proton sama-sama bermuatan positif sehingga saling tolak; Neutron bertindak sebagai penyeimbang gaya inti agar inti tetap stabil."
+    "correctIndex": 0,
+    "explanation": "(1) X³⁺ memiliki 10 elektron, jadi atom netral memiliki 13 elektron dan p = 13. (2) A = p + n = 13 + 14 = 27."
   },
   {
     "id": "q24",
     "trackId": "neutron",
-    "elementZ": 13,
-    "prompt": "Aluminium alami yang umum ditemukan adalah isotop Al-27 (Z = 13). Berapa jumlah Neutron di dalam setiap atom Al-27?",
+    "prompt": "Klor memiliki dua isotop, ³⁵Cl dan ³⁷Cl. Jumlah jenis molekul Cl₂ dengan massa berbeda yang mungkin terbentuk adalah ...",
     "options": [
-      "13 Neutron",
-      "14 Neutron",
-      "27 Neutron",
-      "40 Neutron"
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
     ],
     "correctIndex": 1,
-    "explanation": "Neutron = Massa (27) - Nomor atom (13) = 14 Neutron."
+    "explanation": "Kombinasi yang mungkin: ³⁵Cl–³⁵Cl (massa 70), ³⁵Cl–³⁷Cl (72), dan ³⁷Cl–³⁷Cl (74). Pasangan ³⁵Cl–³⁷Cl dan ³⁷Cl–³⁵Cl adalah molekul yang sama. Totalnya 3 jenis."
   },
   {
     "id": "q25",
     "trackId": "neutron",
-    "elementZ": 92,
-    "prompt": "Uranium-235 (#92) dan Uranium-238 (#92) sering digunakan untuk energi nuklir. Apa persamaan kedua isotop tersebut?",
+    "prompt": "Neon terdiri atas ²⁰Ne dan ²²Ne dengan perbandingan kelimpahan 9 : 1. Ar Ne adalah ...",
     "options": [
-      "Jumlah Neutronnya sama persis.",
-      "Nomor massa atomnya sama.",
-      "Jumlah Proton dan sifat reaksi kimianya sama (sama-sama Z = 92).",
-      "Keduanya memiliki 235 elektron."
+      "20,0",
+      "20,5",
+      "21,0",
+      "21,8",
+      "20,2"
     ],
-    "correctIndex": 2,
-    "explanation": "Semua isotop unsur yang sama punya jumlah Proton (dan elektron pada atom netral) yang identik sehingga sifat kimianya hampir sama."
+    "correctIndex": 4,
+    "explanation": "Ar = (9 × 20 + 1 × 22) / (9 + 1) = (180 + 22) / 10 = 20,2. Opsi 21,8 muncul jika bobotnya terbalik, dan 21,0 jika hanya merata-ratakan 20 dan 22."
   },
   {
     "id": "q26",
-    "trackId": "neutron",
-    "elementZ": 6,
-    "prompt": "Mengapa di Atom Lab inti atom terlihat bergetar hebat ketika kamu membuang semua Neutron dari atom karbon (6 Proton, 0 Neutron)?",
+    "trackId": "valence",
+    "prompt": "Elektron valensi adalah elektron yang berada pada ...",
     "options": [
-      "Elektron terluarnya lepas.",
-      "Inti kekurangan penstabil Neutron sehingga sangat tidak stabil (radioaktif).",
-      "Massa elektron menjadi lebih besar daripada proton.",
-      "Nomor atom berubah ke golongan gas mulia."
+      "kulit terdalam",
+      "semua kulit",
+      "kulit terluar",
+      "inti atom",
+      "subkulit s saja"
     ],
-    "correctIndex": 1,
-    "explanation": "Selain H-1, atom dengan beberapa proton tanpa jumlah neutron yang seimbang akan sangat tidak stabil karena gaya tolak antar-proton."
+    "correctIndex": 2,
+    "explanation": "Elektron valensi menempati kulit terluar dan menentukan sifat kimia serta ikatan."
   },
   {
     "id": "q27",
-    "trackId": "neutron",
-    "elementZ": 2,
-    "prompt": "Sebuah inti atom Helium paling umum (He-4) terdiri dari...",
+    "trackId": "valence",
+    "prompt": "Jumlah elektron valensi atom ₁₁Na adalah ...",
     "options": [
-      "2 Proton dan 2 Neutron",
-      "4 Proton dan 0 Neutron",
-      "2 Proton dan 4 Neutron",
-      "1 Proton dan 3 Neutron"
+      "1",
+      "2",
+      "3",
+      "8",
+      "11"
     ],
     "correctIndex": 0,
-    "explanation": "Nomor atom Helium adalah 2 (2 Proton) dan nomor massanya 4, jadi Neutronnya 4 - 2 = 2."
+    "explanation": "Na: 2.8.1, jadi elektron valensinya 1."
   },
   {
     "id": "q28",
-    "trackId": "neutron",
-    "elementZ": 15,
-    "prompt": "Fosfor (#15) memiliki isotop stabil tunggal P-31. Berapa banyak total Proton, Neutron, dan Elektron pada atom Fosfor netral?",
+    "trackId": "valence",
+    "prompt": "Ikatan yang terbentuk antara Na dan Cl adalah ikatan ...",
     "options": [
-      "15 Proton, 15 Neutron, 16 Elektron",
-      "15 Proton, 16 Neutron, 15 Elektron",
-      "16 Proton, 15 Neutron, 15 Elektron",
-      "31 Proton, 15 Neutron, 15 Elektron"
+      "kovalen nonpolar",
+      "kovalen polar",
+      "hidrogen",
+      "ionik",
+      "logam"
     ],
-    "correctIndex": 1,
-    "explanation": "Pada P-31 (#15) netral: Proton = 15, Elektron = 15, Neutron = 31 - 15 = 16."
+    "correctIndex": 3,
+    "explanation": "Na (logam) melepas 1 elektron dan Cl (nonlogam) menerimanya. Serah terima elektron menghasilkan ikatan ionik."
   },
   {
     "id": "q29",
-    "trackId": "neutron",
-    "elementZ": 3,
-    "prompt": "Jika sebuah atom Litium (#3) memiliki 3 Proton dan 4 Neutron, bagaimana penulisan notasi isotopnya?",
+    "trackId": "valence",
+    "prompt": "Bentuk awan elektron (orbital) subkulit s adalah ...",
     "options": [
-      "Li-3",
-      "Li-4",
-      "Li-7",
-      "Li-12"
+      "halter",
+      "bola",
+      "kubus",
+      "segitiga",
+      "cincin ganda"
     ],
-    "correctIndex": 2,
-    "explanation": "Angka di belakang lambang isotop adalah Nomor Massa = Proton + Neutron = 3 + 4 = 7 (Li-7)."
+    "correctIndex": 1,
+    "explanation": "Orbital s berbentuk bola, orbital p berbentuk balon/halter."
   },
   {
     "id": "q30",
-    "trackId": "neutron",
-    "elementZ": 20,
-    "prompt": "Kalsium-40 (#20) memiliki 20 Proton dan 20 Neutron. Berapa massa atom Kalsium-40 dibanding Kalsium-44 (#20)?",
+    "trackId": "valence",
+    "prompt": "Konfigurasi elektron atom ₁₆S pada keadaan dasar yang benar adalah ...",
     "options": [
-      "Sama berat karena protonnya sama-sama 20.",
-      "Ca-44 lebih berat karena punya 4 Neutron ekstra.",
-      "Ca-40 lebih berat karena elektronnya lebih banyak.",
-      "Ca-44 berubah menjadi Skandium."
+      "1s² 2s² 2p⁶ 3s² 3p⁶",
+      "1s² 2s² 2p⁶ 3s¹ 3p⁵",
+      "1s² 2s² 2p⁶ 3s² 3p⁵",
+      "1s² 2s² 2p⁴ 3s² 3p⁶",
+      "1s² 2s² 2p⁶ 3s² 3p⁴"
     ],
-    "correctIndex": 1,
-    "explanation": "Selisih massa antara Ca-44 (24 neutron) dan Ca-40 (20 neutron) berasal dari tambahan 4 neutron di inti."
+    "correctIndex": 4,
+    "explanation": "Isi mengikuti urutan 1s, 2s, 2p, 3s, 3p. Totalnya 2 + 2 + 6 + 2 + 4 = 16 elektron. Dua pengecoh juga berjumlah 16 elektron tetapi bukan keadaan dasar: 1s² 2s² 2p⁴ 3s² 3p⁶ salah urutan (2p belum penuh sudah mengisi 3p), dan 1s² 2s² 2p⁶ 3s¹ 3p⁵ adalah keadaan tereksitasi (satu elektron 3s naik ke 3p)."
   },
   {
     "id": "q31",
-    "trackId": "charge",
-    "elementZ": 17,
-    "prompt": "Atom Klorin netral (17 Proton, 17 Elektron) menarik 1 elektron tambahan saat membentuk garam dapur. Bagaimana muatan ion Klorida yang terbentuk?",
+    "trackId": "valence",
+    "prompt": "Jumlah orbital pada subkulit p adalah ...",
     "options": [
-      "Cl⁺ (+1)",
-      "Cl⁻ (-1)",
-      "Cl²⁻ (-2)",
-      "Netral (0)"
+      "1",
+      "2",
+      "3",
+      "5",
+      "6"
     ],
-    "correctIndex": 1,
-    "explanation": "17 Proton (+17) dan 18 Elektron (-18) menghasilkan muatan bersih -1, membentuk anion Cl⁻."
+    "correctIndex": 2,
+    "explanation": "Subkulit p memiliki l = 1, sehingga m = −1, 0, +1. Jadi ada 3 orbital."
   },
   {
     "id": "q32",
-    "trackId": "charge",
-    "elementZ": 12,
-    "prompt": "Magnesium (#12) melepas 2 elektron terluarnya saat bereaksi dengan oksigen. Berapa jumlah elektron yang tersisa pada ion Mg²⁺?",
+    "trackId": "valence",
+    "prompt": "Pada molekul H₂O (₈O dan ₁H), atom O memiliki ...",
     "options": [
-      "14 Elektron",
-      "12 Elektron",
-      "10 Elektron",
-      "8 Elektron"
+      "2 PEI dan 2 PEB",
+      "1 PEI dan 3 PEB",
+      "3 PEI dan 1 PEB",
+      "4 PEI dan 0 PEB",
+      "2 PEI dan 4 PEB"
     ],
-    "correctIndex": 2,
-    "explanation": "Magnesium netral punya 12 elektron; melepaskan 2 elektron menyisakan 10 elektron sehingga bermuatan +2."
+    "correctIndex": 0,
+    "explanation": "O memiliki 6 elektron valensi. Dua elektron dipakai berikatan dengan 2 H (2 PEI), sisa 4 elektron menjadi 2 PEB."
   },
   {
     "id": "q33",
-    "trackId": "charge",
-    "elementZ": 8,
-    "prompt": "Suatu ion oksida O²⁻ berasal dari atom Oksigen (#8). Berapa jumlah Proton dan Elektron di dalamnya?",
+    "trackId": "valence",
+    "prompt": "Unsur X (Z = 12) bersenyawa dengan unsur Y (Z = 17). Rumus dan jenis ikatannya adalah ...",
     "options": [
-      "10 Proton dan 8 Elektron",
-      "8 Proton dan 10 Elektron",
-      "6 Proton dan 8 Elektron",
-      "8 Proton dan 6 Elektron"
+      "XY, ionik",
+      "X₂Y, kovalen",
+      "XY₂, kovalen",
+      "XY₂, ionik",
+      "X₂Y₃, ionik"
     ],
-    "correctIndex": 1,
-    "explanation": "Muatan -2 berarti jumlah Elektron lebih banyak 2 buah daripada Proton: 8 Proton dan 10 Elektron."
+    "correctIndex": 3,
+    "explanation": "(1) X (2.8.2) melepas 2 elektron menjadi X²⁺. (2) Y (2.8.7) menerima 1 elektron menjadi Y⁻. (3) Penyetaraan muatan menghasilkan XY₂ (ionik, logam + nonlogam)."
   },
   {
     "id": "q34",
-    "trackId": "charge",
-    "elementZ": 13,
-    "prompt": "Sebuah atom Aluminium (#13) kehilangan 3 elektron valensi. Simbol ion yang benar adalah...",
+    "trackId": "valence",
+    "prompt": "Set bilangan kuantum yang TIDAK MUNGKIN adalah ...",
     "options": [
-      "Al³⁺",
-      "Al³⁻",
-      "Al⁺",
-      "Al-10"
+      "n = 1, l = 0, m = 0",
+      "n = 2, l = 2, m = 0",
+      "n = 2, l = 1, m = −1",
+      "n = 3, l = 2, m = +2",
+      "n = 4, l = 3, m = −3"
     ],
-    "correctIndex": 0,
-    "explanation": "13 Proton dikurangi 10 Elektron tersisa menghasilkan muatan +3, ditulis kation Al³⁺."
+    "correctIndex": 1,
+    "explanation": "Aturan: l = 0 sampai n − 1, dan m = −l sampai +l. Untuk n = 2, l maksimum 1, jadi l = 2 tidak mungkin. Opsi lainnya memenuhi aturan."
   },
   {
     "id": "q35",
-    "trackId": "charge",
-    "elementZ": 20,
-    "prompt": "Ion kalsium dalam susu penting bagi tulang dengan simbol Ca²⁺ (Z = 20). Apa artinya simbol 2+ tersebut?",
+    "trackId": "valence",
+    "prompt": "Gunakan konvensi berikut: orbital 3d diisi dari m terkecil (−2) ke terbesar (+2), dan elektron pertama pada tiap orbital berspin +½ (↑). Bilangan kuantum (n, l, m, s) elektron terakhir (menurut urutan pengisian subkulit/Aufbau) atom ₂₆Fe adalah ...",
     "options": [
-      "Mengikat 2 elektron tambahan.",
-      "Kekurangan 2 elektron dibanding jumlah Protonnya.",
-      "Memiliki 22 Proton di inti.",
-      "Memiliki 2 Neutron ekstra."
+      "3, 2, +2, −½",
+      "3, 2, −2, +½",
+      "3, 2, 0, +½",
+      "4, 0, 0, −½",
+      "3, 2, −2, −½"
     ],
-    "correctIndex": 1,
-    "explanation": "Ion positif (kation) 2+ terbentuk saat atom netral melepas 2 elektron (20p vs 18e)."
+    "correctIndex": 4,
+    "explanation": "(1) Fe: [Ar] 4s² 3d⁶. (2) Elektron terakhir berada di 3d, jadi n = 3 dan l = 2. (3) Sesuai konvensi soal, lima elektron pertama mengisi m = −2, −1, 0, +1, +2 dengan spin ↑ (+½). (4) Elektron keenam berpasangan di m = −2 dengan spin ↓ (−½). Jadi (3, 2, −2, −½)."
   },
   {
     "id": "q36",
-    "trackId": "charge",
-    "elementZ": 9,
-    "prompt": "Ion fluorida F⁻ (#9) pada pasta gigi membantu melindungi email gigi. Berapa total elektron pada F⁻?",
+    "trackId": "valence",
+    "prompt": "Jumlah elektron tidak berpasangan pada atom ₂₄Cr adalah ...",
     "options": [
-      "8 Elektron",
-      "9 Elektron",
-      "10 Elektron",
-      "18 Elektron"
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
     ],
     "correctIndex": 2,
-    "explanation": "Fluorin netral berjumlah 9 elektron; menerima 1 elektron untuk bermuatan -1 menjadi 10 elektron."
+    "explanation": "Cr adalah pengecualian: [Ar] 4s¹ 3d⁵, bukan 4s² 3d⁴. Keenam orbital (satu 4s dan lima 3d) masing-masing berisi 1 elektron, jadi ada 6 elektron tidak berpasangan."
   },
   {
     "id": "q37",
-    "trackId": "charge",
-    "elementZ": 26,
-    "prompt": "Mengapa suatu atom disebut 'netral' secara kelistrikan meskipun berisi proton positif dan elektron negatif?",
+    "trackId": "valence",
+    "prompt": "Pada pembentukan ion NH₄⁺ dari NH₃ dan H⁺, pasangan elektron ikatan baru berasal dari ...",
     "options": [
-      "Karena jumlah Proton sama persis dengan jumlah Elektron sehingga saling meniadakan.",
-      "Karena jumlah Neutron lebih besar daripada elektron.",
-      "Karena proton tidak bermuatan di dalam inti.",
-      "Karena kulit atom menahan semua muatan agar diam."
+      "atom N pada NH₃",
+      "atom H pada NH₃",
+      "ion H⁺",
+      "atom N dan H⁺ sama banyak",
+      "inti atom N"
     ],
     "correctIndex": 0,
-    "explanation": "Muatan positif 1 Proton (+1) dan negatif 1 Elektron (-1) tepat saling meniadakan bila jumlah keduanya sama."
+    "explanation": "H⁺ tidak punya elektron. Pasangan elektron bebas pada N dalam NH₃ dipakai bersama dengan H⁺. Ini ikatan kovalen koordinasi, dan kedua elektron ikatannya berasal dari N."
   },
   {
     "id": "q38",
-    "trackId": "charge",
-    "elementZ": 16,
-    "prompt": "Atom Sulfur (#16) menangkap 2 elektron hingga kulit luarnya penuh seperti Argon (#18). Berapa muatan ion sulfida yang terbentuk?",
+    "trackId": "valence",
+    "prompt": "Unsur X (konfigurasi 2.8.5) dan Y (2.8.7) membentuk senyawa XY₃. Jumlah pasangan elektron bebas pada atom pusat X adalah ...",
     "options": [
-      "+2 (S²⁺)",
-      "-2 (S²⁻)",
-      "-1 (S⁻)",
-      "+6 (S⁶⁺)"
+      "4",
+      "3",
+      "2",
+      "1",
+      "0"
     ],
-    "correctIndex": 1,
-    "explanation": "Dengan 16 Proton dan 18 Elektron, muatan totalnya 16 - 18 = -2 (S²⁻)."
+    "correctIndex": 3,
+    "explanation": "(1) X (2.8.5) memiliki 5 elektron valensi dan Y memiliki 7. (2) X berikatan dengan 3 Y, menggunakan 3 elektronnya (3 PEI). (3) Sisa elektron X = 5 − 3 = 2, yaitu 1 PEB. Bentuk molekulnya piramida trigonal, seperti PCl₃."
   },
   {
     "id": "q39",
     "trackId": "charge",
-    "elementZ": 19,
-    "prompt": "Pada pisang terdapat ion Kalium K⁺ (#19). Jumlah elektron yang mengorbit di ion K⁺ adalah...",
+    "prompt": "Atom netral memiliki jumlah proton yang sama dengan jumlah ...",
     "options": [
-      "18 Elektron",
-      "19 Elektron",
-      "20 Elektron",
-      "17 Elektron"
+      "neutron",
+      "elektron",
+      "nukleon",
+      "isotop",
+      "kulit"
     ],
-    "correctIndex": 0,
-    "explanation": "K⁺ kehilangan 1 dari 19 elektron aslinya, menyisakan 18 elektron dengan konfigurasi stabil (2, 8, 8)."
+    "correctIndex": 1,
+    "explanation": "Atom netral memiliki muatan total nol, jadi proton (+) sama dengan elektron (−)."
   },
   {
     "id": "q40",
     "trackId": "charge",
-    "elementZ": 3,
-    "prompt": "Di dalam baterai ponsel, atom Litium (#3) melepaskan 1 elektron dan menjadi ion Li⁺. Muatan total ion Li⁺ adalah...",
+    "prompt": "Ion positif (kation) terbentuk ketika atom ...",
     "options": [
-      "-1",
-      "0",
-      "+1",
-      "+3"
+      "menangkap elektron",
+      "melepas proton",
+      "menangkap neutron",
+      "melepas neutron",
+      "melepas elektron"
     ],
-    "correctIndex": 2,
-    "explanation": "3 Proton (+) dikurangi 2 Elektron (-) menghasilkan muatan bersih +1."
+    "correctIndex": 4,
+    "explanation": "Melepas elektron membuat proton lebih banyak daripada elektron, sehingga muatannya positif."
   },
   {
     "id": "q41",
     "trackId": "charge",
-    "elementZ": 30,
-    "prompt": "Jika sebuah atom memiliki 30 Proton, 35 Neutron, dan 28 Elektron, bagaimana simbol ionnya?",
+    "prompt": "Muatan proton, elektron, dan neutron berturut-turut adalah ...",
     "options": [
-      "Zn²⁺",
-      "Zn²⁻",
-      "Ni²⁺",
-      "Zn-65 netral"
+      "+1, −1, 0",
+      "−1, +1, 0",
+      "0, −1, +1",
+      "+1, 0, −1",
+      "+1, +1, 0"
     ],
     "correctIndex": 0,
-    "explanation": "30 Proton menandakan unsur Seng (Zn); selisih 30p - 28e = +2, sehingga menjadi ion Zn²⁺."
+    "explanation": "Proton +1, elektron −1, neutron 0."
   },
   {
     "id": "q42",
     "trackId": "charge",
-    "elementZ": 7,
-    "prompt": "Dalam reaksi kimia sehari-hari, partikel manakah yang berpindah atau dibagi antar atom untuk membentuk muatan ion?",
+    "prompt": "Jumlah elektron pada ion Na⁺ (Z = 11) adalah ...",
     "options": [
-      "Proton dari dalam inti",
-      "Neutron dari dalam inti",
-      "Elektron dari kulit terluar",
-      "Seluruh inti atom berpindah ke kulit luar"
+      "1",
+      "9",
+      "10",
+      "11",
+      "12"
     ],
     "correctIndex": 2,
-    "explanation": "Hanya elektron terluar (elektron valensi) yang terlibat dalam ikatan dan perpindahan muatan kimia, sementara inti atom tetap tidak berubah."
+    "explanation": "Na memiliki 11 elektron. Na⁺ melepas 1, sehingga sisa 10."
   },
   {
     "id": "q43",
-    "trackId": "valence",
-    "elementZ": 20,
-    "prompt": "Bagaimana susunan kulit elektron atom Kalsium netral (Z = 20) yang benar menurut prinsip Aufbau?",
+    "trackId": "charge",
+    "prompt": "Jumlah proton, neutron, dan elektron pada ³²₁₆S²⁻ berturut-turut adalah ...",
     "options": [
-      "2 · 8 · 10",
-      "2 · 8 · 8 · 2",
-      "2 · 8 · 9 · 1",
-      "2 · 10 · 8"
+      "16, 16, 16",
+      "16, 16, 14",
+      "14, 16, 16",
+      "16, 16, 18",
+      "18, 16, 16"
     ],
-    "correctIndex": 1,
-    "explanation": "Setelah kulit ke-3 berisi 8 elektron (3s²3p⁶), 2 elektron berikutnya mengisi subkulit 4s lebih dulu sebelum 3d, sehingga menjadi (2, 8, 8, 2)."
+    "correctIndex": 3,
+    "explanation": "Proton = Z = 16. Neutron = 32 − 16 = 16. Elektron = 16 + 2 = 18, karena S²⁻ menerima 2 elektron."
   },
   {
     "id": "q44",
-    "trackId": "valence",
-    "elementZ": 17,
-    "prompt": "Klorin (#17) mempunyai susunan kulit (2, 8, 7). Mengapa Klorin sangat reaktif menarik 1 elektron dari logam?",
+    "trackId": "charge",
+    "prompt": "Konfigurasi elektron ion Mg²⁺ (Z = 12) adalah ...",
     "options": [
-      "Karena kekurangan tepat 1 elektron untuk mencapai oktet (8 elektron valensi).",
-      "Karena kulit pertamanya belum penuh.",
-      "Karena ingin membuang seluruh 7 elektronnya.",
-      "Karena tidak memiliki kulit ketiga."
+      "2.8.2",
+      "2.8",
+      "2.8.4",
+      "2.8.1",
+      "2.6"
     ],
-    "correctIndex": 0,
-    "explanation": "Unsur golongan 17 (Halogen) punya 7 elektron valensi dan sangat kuat menarik 1 elektron tambahan agar kulit terluarnya genap 8."
+    "correctIndex": 1,
+    "explanation": "Mg: 2.8.2. Mg²⁺ melepas 2 elektron dari kulit terluar, sehingga menjadi 2.8 (1s² 2s² 2p⁶)."
   },
   {
     "id": "q45",
-    "trackId": "valence",
-    "elementZ": 6,
-    "prompt": "Karbon (#6) berkonfigurasi (2, 4). Berapa jumlah ikatan kovalen yang sanggup dibentuk atom Karbon dengan atom lain agar oktet?",
+    "trackId": "charge",
+    "prompt": "Ion yang isoelektron dengan atom Ar (Z = 18) adalah ...",
     "options": [
-      "1 ikatan",
-      "2 ikatan",
-      "4 ikatan",
-      "8 ikatan"
+      "Na⁺ (Z = 11)",
+      "F⁻ (Z = 9)",
+      "Mg²⁺ (Z = 12)",
+      "Al³⁺ (Z = 13)",
+      "Cl⁻ (Z = 17)"
     ],
-    "correctIndex": 2,
-    "explanation": "Dengan 4 elektron valensi, Karbon dapat berbagi 4 elektron sekaligus sehingga membentuk hingga 4 ikatan kovalen (seperti pada CO₂ dan intan)."
+    "correctIndex": 4,
+    "explanation": "Ar memiliki 18 elektron. Jumlah elektron tiap ion: Na⁺ 10, F⁻ 10, Mg²⁺ 10, Al³⁺ 10, Cl⁻ 18 (17 + 1). Hanya Cl⁻ yang sama."
   },
   {
     "id": "q46",
-    "trackId": "valence",
-    "elementZ": 1,
-    "prompt": "Saat 2 atom Hidrogen bergabung dengan 1 atom Oksigen membentuk molekul air (H₂O), jenis ikatan apa yang terjadi?",
+    "trackId": "charge",
+    "prompt": "Ion X⁻ memiliki konfigurasi elektron 2.8.8. Nomor atom X adalah ...",
     "options": [
-      "Ikatan ionik dengan transfer penuh proton",
-      "Ikatan kovalen dengan berbagi pasangan elektron membentuk sudut 104,5°",
-      "Ikatan logam berkilau",
-      "Ikatan nuklir berenergi tinggi"
+      "17",
+      "16",
+      "18",
+      "19",
+      "20"
     ],
-    "correctIndex": 1,
-    "explanation": "H dan O sama-sama nonlogam sehingga saling berbagi elektron secara kovalen dengan geometri huruf V (104,5°)."
+    "correctIndex": 0,
+    "explanation": "X⁻ memiliki 2 + 8 + 8 = 18 elektron. Atom netral X memiliki 17 elektron, jadi Z = 17."
   },
   {
     "id": "q47",
-    "trackId": "valence",
-    "elementZ": 11,
-    "prompt": "Natrium (#11, 1 e⁻ valensi) dan Fluorin (#9, 7 e⁻ valensi) sama-sama bereaksi hebat saat bertemu. Ikatan apakah yang membentuk garam kristal NaCl / NaF?",
+    "trackId": "charge",
+    "prompt": "Ion X³⁻ memiliki 18 elektron dan 16 neutron. Notasi atom X yang benar adalah ...",
     "options": [
-      "Ikatan ionik (tarikan antara kation positif & anion negatif)",
-      "Ikatan kovalen murni tanpa muatan",
-      "Ikatan van der Waals lemah",
-      "Campuran gas mulia"
+      "³⁴₁₈X",
+      "³⁴₁₆X",
+      "³¹₁₅X",
+      "³¹₁₈X",
+      "³³₁₅X"
     ],
-    "correctIndex": 0,
-    "explanation": "Logam alkali menyerahkan 1 elektron valensi kepada halogen nonlogam, membentuk ion positif dan negatif yang saling tarik membentuk ikatan ionik."
+    "correctIndex": 2,
+    "explanation": "(1) X³⁻ memiliki 18 elektron, jadi atom netral memiliki 15 elektron dan p = 15 (P). (2) A = 15 + 16 = 31. Notasinya ³¹₁₅X."
   },
   {
     "id": "q48",
-    "trackId": "valence",
-    "elementZ": 29,
-    "prompt": "Atom netral Tembaga (Cu, #29) merupakan salah satu pengecualian pengisian subkulit 3d agar penuh stabil. Susunan kulit resminya adalah...",
+    "trackId": "charge",
+    "prompt": "Jumlah elektron pada ion SO₄²⁻ (Z: S = 16, O = 8) adalah ...",
     "options": [
-      "2 · 8 · 17 · 2",
-      "2 · 8 · 18 · 1",
-      "2 · 8 · 8 · 11",
-      "2 · 18 · 9"
+      "46",
+      "48",
+      "49",
+      "50",
+      "64"
     ],
-    "correctIndex": 1,
-    "explanation": "Tembaga memindahkan 1 elektron dari 4s ke 3d agar subkulit 3d¹⁰ terisi penuh, sehingga konfigurasinya (2, 8, 18, 1)."
+    "correctIndex": 3,
+    "explanation": "Proton total = 16 + (4 × 8) = 48. Muatan 2⁻ berarti ada 2 elektron ekstra, sehingga elektron = 48 + 2 = 50. Opsi 48 adalah jebakan karena lupa menambah muatan."
   },
   {
     "id": "q49",
-    "trackId": "valence",
-    "elementZ": 14,
-    "prompt": "Silikon (#14) berada tepat di bawah Karbon di Golongan 14. Apa kesamaan utama keduanya?",
+    "trackId": "charge",
+    "prompt": "Unsur X (Z = 13) dan Y (Z = 8) membentuk senyawa ionik. Rumus senyawanya adalah ...",
     "options": [
-      "Sama-sama berbentuk gas pada suhu ruang.",
-      "Sama-sama memiliki 4 elektron valensi di kulit terluarnya.",
-      "Sama-sama tidak dapat membentuk ikatan dengan Oksigen.",
-      "Sama-sama bermassa atom 14."
+      "XY",
+      "X₂Y₃",
+      "X₃Y₂",
+      "XY₂",
+      "X₂Y"
     ],
     "correctIndex": 1,
-    "explanation": "Unsur dalam satu golongan utama memiliki jumlah elektron valensi sama (Karbon 2,4 dan Silikon 2,8,4)."
+    "explanation": "(1) X (Z = 13, 2.8.3) melepas 3 elektron menjadi X³⁺. (2) Y (Z = 8, 2.6) menerima 2 elektron menjadi Y²⁻. (3) Silang muatan: X₂Y₃ (2 × 3 = 3 × 2 = 6)."
   },
   {
     "id": "q50",
-    "trackId": "valence",
-    "elementZ": 6,
-    "prompt": "Berbeda dengan air (H₂O) yang membengkok, molekul gas Karbon Dioksida (O=C=O) berbentuk...",
+    "trackId": "charge",
+    "prompt": "Urutan jari-jari ion dari yang terbesar untuk O²⁻ (Z = 8), F⁻ (Z = 9), Na⁺ (Z = 11), Mg²⁺ (Z = 12) adalah ...",
     "options": [
-      "Linier lurus bersudut 180°",
-      "Segitiga sama sisi 60°",
-      "Huruf V bersudut 90°",
-      "Lingkaran tertutup"
+      "Mg²⁺ > Na⁺ > F⁻ > O²⁻",
+      "F⁻ > O²⁻ > Mg²⁺ > Na⁺",
+      "Na⁺ > Mg²⁺ > O²⁻ > F⁻",
+      "semuanya sama besar",
+      "O²⁻ > F⁻ > Na⁺ > Mg²⁺"
     ],
-    "correctIndex": 0,
-    "explanation": "Atom Karbon di tengah berbagi dua pasang elektron rangkap secara simetris ke kanan dan kiri sehingga membentuk molekul CO₂ yang linier (180°)."
+    "correctIndex": 4,
+    "explanation": "Keempat ion memiliki 10 elektron (isoelektron). Semakin besar jumlah proton, semakin kuat tarikan inti terhadap elektron, sehingga jari-jari makin kecil: O²⁻ (8p) > F⁻ (9p) > Na⁺ (11p) > Mg²⁺ (12p)."
   }
 ]

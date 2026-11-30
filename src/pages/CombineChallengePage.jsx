@@ -112,187 +112,208 @@ function MysteryCard({ index, isShuffling, onSelect }) {
 
 const TUTORIAL_STEPS = [
   {
-    tab: '1. Rumus 8',
-    title: 'Biar Stabil, Kulit Luar Harus Genap 8!',
+    tab: '1. Atom & Ikatan',
+    title: 'Atom Bersatu Karena Tarikan Muatan!',
     summary:
-      'Logam punya 1–3 elektron berlebih dan mudah melepasnya, sedangkan Nonlogam punya 5–7 elektron dan butuh tambahan biar genap 8 (atau 2 untuk Hidrogen). Saat 1 + 7 bertemu, elektron berpindah membentuk Ikatan Ionik!',
-    tags: ['Logam + Nonlogam = Ionik', 'Na (1 e⁻) + Cl (7 e⁻) → 8 (NaCl)'],
+      'Unsur (mis. C, H, O, N, P, S utama di makhluk hidup) dibedakan oleh jumlah protonnya (neutron tentukan isotop), sedangkan senyawa memadukan unsur dalam rasio tetap. Elektron (−) ikut tertarik ke inti (+) atom tetangga hingga kulit luar tumpang tindih menuju konfigurasi stabil (oktet).',
+    tags: ['Proton = Unsur · Rasio Tetap = Senyawa', 'Kulit Tumpang Tindih (Oktet 8 e⁻)'],
   },
   {
-    tab: '2. Ikatan & Tolak',
-    title: 'Sama Butuh = Patungan! Sama Buang = Tolak!',
+    tab: '2. Jenis Ikatan',
+    title: 'Beda Elektronegativitas, Beda Jenis Ikatan!',
     summary:
-      'Sesama Nonlogam saling berbagi elektron agar sama-sama 8 (Ikatan Kovalen seperti H₂O & CO₂). Tapi sesama Logam (sama ingin buang elektron) atau Gas Mulia (kulit luar sudah 8 penuh) tidak mau bergabung.',
-    tags: ['Nonlogam + Nonlogam = Kovalen', 'Sesama Logam / Gas Mulia = Tidak Bereaksi'],
+      'Tarikan elektron seimbang membentuk Kovalen Nonpolar (O₂, kuat), agak berat sebelah membentuk Kovalen Polar (H₂O, kuat). Bila beda tarikannya jauh, elektron ditarik ekstrem membentuk Ikatan Ionik (NaCl, sedang—antar ion ±); antar molekul polar ada Ikatan Hidrogen lemah (air & DNA).',
+    tags: ['Kovalen: Merata (O₂) · Polar (H₂O)', 'Ionik (NaCl) · Hidrogen Lemah (DNA)'],
   },
   {
     tab: '3. Cara Rakit',
-    title: 'Kocok Kartu, Atur Proton Target, Lalu Gabungkan!',
+    title: 'Kocok Kartu, Rakit Partikel Target, Lalu Gabungkan!',
     summary:
-      'Acak dek & pilih satu Mystery Card rahasia. Klik slot Atom 1 atau Atom 2 lalu atur tombol Proton (+) sampai cocok target (kartu kanan selalu menampilkan atom buatanmu), lalu tekan Gabungkan!',
-    tags: ['Acak Mystery Card', 'Atur Proton (+) Atom 1 & 2'],
+      'Acak dek & pilih Mystery Card. Pada slot Atom 1 & 2, samakan Proton (+), Neutron (0), dan Elektron (−) sesuai target (kartu kanan menampilkan atom rakitanmu, cek Clue? jika perlu), lalu tekan Gabungkan untuk memicu reaksinya!',
+    tags: ['Cocokkan Proton, Neutron & Elektron', 'Reaksi: Reaktan → Produk'],
   },
 ];
 
-//biar orang awam langsung kebayang kenapa atom bisa nyatu atau nolak pas dikombinasiin
+//biar kebayang ikatan muncul karena tarik-menarik muatan & tumpang tindih kulit elektron, bukan sekadar hitung tambah-tambahan
 function TutorialDiorama({ step, phase }) {
   if (step === 0) {
-    const flyT = easeInOutCubic(clamp01((phase - 0.22) / 0.34));
-    const bondT = easeOutCubic(clamp01((phase - 0.56) / 0.24));
-    const bonded = phase >= 0.56;
-    const naX = lerp(94, 134, bondT);
-    const clX = lerp(286, 246, bondT);
-    const ex = lerp(naX + 44, clX - 44, flyT);
-    const ey = 84 - Math.sin(flyT * Math.PI) * 52;
-    const clSevenIndices = [0, 1, 2, 3, 5, 6, 7];
+    const approachT = easeInOutCubic(clamp01(phase < 0.72 ? phase / 0.42 : (1 - phase) / 0.25));
+    const overlapped = phase >= 0.34 && phase <= 0.84;
+    const ax = lerp(92, 152, approachT);
+    const bx = lerp(288, 228, approachT);
 
     return (
-      <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Animasi serah terima elektron Logam Na ke Nonlogam Cl mencapai oktet 8">
-        <rect x="26" y="10" width="114" height="22" rx="11" fill="#fde8e8" />
-        <text x="83" y="24" textAnchor="middle" fill="#b91c1c" fontSize="10.5" fontWeight="700">
-          Logam · 1 e⁻ luar
+      <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Animasi tarik-menarik elektron ke proton inti tetangga hingga kulit elektron tumpang tindih membentuk ikatan">
+        <rect x="14" y="10" width="160" height="22" rx="11" fill="#fde8e8" />
+        <text x="94" y="24" textAnchor="middle" fill="#b91c1c" fontSize="10" fontWeight="700">
+          Inti: Proton (+) &amp; Neutron (0)
         </text>
-        <rect x="232" y="10" width="124" height="22" rx="11" fill="#e6f0fc" />
-        <text x="294" y="24" textAnchor="middle" fill="#2c4f9b" fontSize="10.5" fontWeight="700">
-          Nonlogam · 7 e⁻ luar
+        <rect x="206" y="10" width="160" height="22" rx="11" fill="#eef2ff" />
+        <text x="286" y="24" textAnchor="middle" fill="#4338ca" fontSize="10" fontWeight="700">
+          Kulit Luar: Elektron (−)
         </text>
 
-        {phase >= 0.14 && phase < 0.62 && (
-          <path
-            d={`M ${naX + 44} 84 Q 190 22 ${clX - 44} 84`}
-            fill="none"
-            stroke="#feb300"
-            strokeWidth="2.4"
-            strokeDasharray="5 4"
-            opacity={phase >= 0.22 ? 0.9 : 0.45}
-          />
-        )}
+        {/* garis putus nunjukin elektron tertarik ke inti positif atom seberangnya */}
+        <path
+          d={`M ${ax + 44} 78 Q 190 42 ${bx} 84`}
+          fill="none"
+          stroke="#feb300"
+          strokeWidth="2"
+          strokeDasharray="4 4"
+          opacity={overlapped ? 0.95 : 0.45}
+        />
+        <path
+          d={`M ${bx - 44} 90 Q 190 128 ${ax} 84`}
+          fill="none"
+          stroke="#8885d2"
+          strokeWidth="2"
+          strokeDasharray="4 4"
+          opacity={overlapped ? 0.95 : 0.45}
+        />
 
-        <g transform={`translate(${naX}, 84)`}>
-          <circle cx={0} cy={0} r={44} fill="none" stroke={bonded ? '#f3b7b7' : '#de3838'} strokeWidth="2.2" strokeDasharray={bonded ? '4 4' : 'none'} />
-          <circle cx={0} cy={0} r={20} fill="#de3838" />
-          <text x={0} y={5} textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="800">
-            {bonded ? 'Na⁺' : 'Na'}
-          </text>
-          {phase < 0.22 && (
-            <circle cx={44} cy={0} r={7.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
-          )}
+        <g transform={`translate(${ax}, 84)`}>
+          <circle cx={0} cy={0} r={46} fill={overlapped ? 'rgba(137,203,62,0.08)' : 'none'} stroke={overlapped ? '#89cb3e' : '#de3838'} strokeWidth="2.4" />
+          <circle cx={0} cy={0} r={18} fill="#de3838" />
+          <text x={0} y={4.5} textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">p⁺ n⁰</text>
+          <circle cx={-34} cy={-31} r={5} fill="#8885d2" stroke="#ffffff" strokeWidth="1.5" />
+          <circle cx={-34} cy={31} r={5} fill="#8885d2" stroke="#ffffff" strokeWidth="1.5" />
+          <circle cx={44} cy={-6} r={6.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
         </g>
 
-        <g transform={`translate(${clX}, 84)`}>
-          <circle cx={0} cy={0} r={44} fill="none" stroke={bonded ? '#89cb3e' : '#4e75d0'} strokeWidth={bonded ? '3.2' : '2.2'} />
-          <circle cx={0} cy={0} r={20} fill="#4e75d0" />
-          <text x={0} y={5} textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="800">
-            {bonded ? 'Cl⁻' : 'Cl'}
-          </text>
-          {clSevenIndices.map((slot) => {
-            const ang = (slot * 2 * Math.PI) / 8;
-            return (
-              <circle
-                key={slot}
-                cx={Math.cos(ang) * 44}
-                cy={Math.sin(ang) * 44}
-                r={5.5}
-                fill="#8885d2"
-                stroke="#ffffff"
-                strokeWidth="1.5"
-              />
-            );
-          })}
-          {!bonded ? (
-            <circle cx={-44} cy={0} r={7.5} fill="#ffffff" stroke="#feb300" strokeWidth="2.4" strokeDasharray="3 2.5" />
-          ) : (
-            <circle cx={-44} cy={0} r={7.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
-          )}
+        <g transform={`translate(${bx}, 84)`}>
+          <circle cx={0} cy={0} r={46} fill={overlapped ? 'rgba(137,203,62,0.08)' : 'none'} stroke={overlapped ? '#89cb3e' : '#4e75d0'} strokeWidth="2.4" />
+          <circle cx={0} cy={0} r={18} fill="#4e75d0" />
+          <text x={0} y={4.5} textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">p⁺ n⁰</text>
+          <circle cx={34} cy={-31} r={5} fill="#8885d2" stroke="#ffffff" strokeWidth="1.5" />
+          <circle cx={34} cy={31} r={5} fill="#8885d2" stroke="#ffffff" strokeWidth="1.5" />
+          <circle cx={-44} cy={6} r={6.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
         </g>
 
-        {phase >= 0.22 && phase < 0.56 && (
-          <circle cx={ex} cy={ey} r={7.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
+        {overlapped && (
+          <text x="190" y="54" textAnchor="middle" fill="#3e6e14" fontSize="9.5" fontWeight="800">
+            Overlap Kulit!
+          </text>
         )}
 
         <rect
-          x="48"
+          x="26"
           y="148"
-          width="284"
+          width="328"
           height="28"
           rx="14"
-          fill={bonded ? '#e8f7d9' : '#f1f0ee'}
-          stroke={bonded ? '#89cb3e' : '#dcdbd7'}
+          fill={overlapped ? '#e8f7d9' : '#f1f0ee'}
+          stroke={overlapped ? '#89cb3e' : '#dcdbd7'}
           strokeWidth="1.6"
         />
-        <text x="190" y="166" textAnchor="middle" fill={bonded ? '#3e6e14' : '#474643'} fontSize="11.5" fontWeight="800">
-          {bonded ? '1 + 7 = 8 (Oktet Penuh!) → Jadi Garam NaCl' : 'Na kasih 1 e⁻ ke kursi kosong Cl biar genap 8!'}
+        <text x="190" y="166" textAnchor="middle" fill={overlapped ? '#3e6e14' : '#474643'} fontSize="11" fontWeight="800">
+          {overlapped ? 'Kulit Tumpang Tindih (Oktet Stabil) → Senyawa Terbentuk!' : 'Elektron (−) tertarik ke proton (+) inti atom tetangga...'}
         </text>
       </svg>
     );
   }
 
   if (step === 1) {
-    const covT = easeInOutCubic(phase < 0.7 ? clamp01(phase / 0.42) : clamp01((1 - phase) / 0.26));
-    const hxL = lerp(42, 66, covT);
-    const hxR = lerp(148, 124, covT);
-    const hy = lerp(108, 99, covT);
-    const bounce = Math.sin(phase * Math.PI * 2);
-    const metalGap = 24 + (bounce > 0 ? bounce * 10 : 0);
+    const pulse = Math.sin(phase * Math.PI * 2);
+    const sharedXShift = pulse * 2.5;
+    const hOpacity = 0.45 + Math.abs(pulse) * 0.55;
 
     return (
-      <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Perbandingan ikatan kovalen berbagi elektron dan pasangan logam atau gas mulia yang tidak bergabung">
-        <rect x="6" y="8" width="180" height="170" rx="16" fill="#f3faec" stroke="#89cb3e" strokeWidth="1.8" />
-        <text x="96" y="26" textAnchor="middle" fill="#3b6b12" fontSize="10.5" fontWeight="800">
-          Nonlogam + Nonlogam
+      <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Perbandingan ikatan kovalen nonpolar dan polar, ikatan ionik, serta ikatan hidrogen lemah">
+        {/*kovalen nonpolar O2 sm polar H2O*/}
+        <rect x="6" y="8" width="120" height="170" rx="15" fill="#f3faec" stroke="#89cb3e" strokeWidth="1.7" />
+        <text x="66" y="25" textAnchor="middle" fill="#2f5e0c" fontSize="10" fontWeight="800">
+          Kovalen · Kuat
         </text>
 
-        <line x1={96} y1={70} x2={hxL} y2={hy} stroke="#74c236" strokeWidth="4.5" strokeLinecap="round" opacity={0.45 + covT * 0.55} />
-        <line x1={96} y1={70} x2={hxR} y2={hy} stroke="#74c236" strokeWidth="4.5" strokeLinecap="round" opacity={0.45 + covT * 0.55} />
-
-        <circle cx={(96 + hxL) / 2 - 3} cy={(70 + hy) / 2 - 2} r={4.2} fill="#feb300" stroke="#ffffff" strokeWidth="1.2" />
-        <circle cx={(96 + hxL) / 2 + 4} cy={(70 + hy) / 2 + 3} r={4.2} fill="#8885d2" stroke="#ffffff" strokeWidth="1.2" />
-        <circle cx={(96 + hxR) / 2 - 4} cy={(70 + hy) / 2 + 3} r={4.2} fill="#8885d2" stroke="#ffffff" strokeWidth="1.2" />
-        <circle cx={(96 + hxR) / 2 + 3} cy={(70 + hy) / 2 - 2} r={4.2} fill="#feb300" stroke="#ffffff" strokeWidth="1.2" />
-
-        <circle cx={96} cy={70} r={20} fill="#00936d" stroke="#ffffff" strokeWidth="2" />
-        <text x={96} y={75} textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="800">O</text>
-        <circle cx={hxL} cy={hy} r={14} fill="#18a883" stroke="#ffffff" strokeWidth="2" />
-        <text x={hxL} y={hy + 4} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">H</text>
-        <circle cx={hxR} cy={hy} r={14} fill="#18a883" stroke="#ffffff" strokeWidth="2" />
-        <text x={hxR} y={hy + 4} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">H</text>
-
-        <rect x="18" y="142" width="156" height="26" rx="13" fill="#ffffff" stroke="#89cb3e" strokeWidth="1.4" />
-        <text x="96" y="159" textAnchor="middle" fill="#2f5e0c" fontSize="10.5" fontWeight="800">
-          Patungan e⁻ ✓ (H₂O)
+        <line x1="42" y1="53" x2="90" y2="53" stroke="#74c236" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="42" cy="53" r="12" fill="#00936d" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="42" y="56.5" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">O</text>
+        <circle cx="90" cy="53" r="12" fill="#00936d" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="90" y="56.5" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">O</text>
+        <circle cx={66 + sharedXShift} cy="49" r="3.4" fill="#feb300" stroke="#ffffff" strokeWidth="1" />
+        <circle cx={66 - sharedXShift} cy="57" r="3.4" fill="#feb300" stroke="#ffffff" strokeWidth="1" />
+        <text x="66" y="75" textAnchor="middle" fill="#3b6b12" fontSize="8.5" fontWeight="700">
+          Nonpolar: merata (O₂)
         </text>
 
-        <rect x="194" y="8" width="180" height="170" rx="16" fill="#fdf2f2" stroke="#f0a3a3" strokeWidth="1.8" />
-        <text x="284" y="26" textAnchor="middle" fill="#b91c1c" fontSize="10.5" fontWeight="800">
-          Logam / Gas Mulia
+        <line x1="18" y1="83" x2="114" y2="83" stroke="#d5efc0" strokeWidth="1.2" />
+
+        <line x1="44" y1="106" x2="88" y2="106" stroke="#74c236" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="44" cy="106" r="10.5" fill="#18a883" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="44" y="109.5" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">H</text>
+        <circle cx="88" cy="106" r="13.5" fill="#00805f" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="88" y="110" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">O</text>
+        <circle cx={72 + sharedXShift * 0.6} cy="103" r="3.4" fill="#feb300" stroke="#ffffff" strokeWidth="1" />
+        <circle cx={74 - sharedXShift * 0.6} cy="110" r="3.4" fill="#feb300" stroke="#ffffff" strokeWidth="1" />
+        <text x="42" y="92" textAnchor="middle" fill="#2f5e0c" fontSize="8" fontWeight="800">δ⁺</text>
+        <text x="88" y="91" textAnchor="middle" fill="#2f5e0c" fontSize="8" fontWeight="800">δ⁻</text>
+        <text x="66" y="131" textAnchor="middle" fill="#3b6b12" fontSize="8.5" fontWeight="700">
+          Polar: tak merata (H₂O)
         </text>
 
-        <circle cx={284 - metalGap} cy={58} r={14} fill="#de3838" stroke="#ffffff" strokeWidth="1.8" />
-        <text x={284 - metalGap} y={62} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">Na</text>
-        <circle cx={284 + metalGap} cy={58} r={14} fill="#fc6e48" stroke="#ffffff" strokeWidth="1.8" />
-        <text x={284 + metalGap} y={62} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">K</text>
-        <text x={284} y={62} textAnchor="middle" fill="#b91c1c" fontSize="11" fontWeight="800">⇄</text>
-        <text x="284" y="84" textAnchor="middle" fill="#7f1d1d" fontSize="9.5" fontWeight="600">
-          Sesama logam saling tolak
+        <rect x="16" y="144" width="100" height="24" rx="12" fill="#ffffff" stroke="#89cb3e" strokeWidth="1.3" />
+        <text x="66" y="159.5" textAnchor="middle" fill="#2f5e0c" fontSize="9.5" fontWeight="800">
+          Berbagi e⁻ ✓
         </text>
 
-        <line x1="210" y1="92" x2="358" y2="92" stroke="#f4cccc" strokeWidth="1.2" />
+        {/*ikatan ionik NaCl*/}
+        <rect x="133" y="8" width="114" height="170" rx="15" fill="#fff9eb" stroke="#feb300" strokeWidth="1.7" />
+        <text x="190" y="25" textAnchor="middle" fill="#825b00" fontSize="10" fontWeight="800">
+          Ionik · Sedang
+        </text>
 
-        <g transform="translate(234, 117)">
-          <circle cx={0} cy={0} r={20} fill="none" stroke="#8885d2" strokeWidth="1.6" strokeDasharray="3 2.5" />
-          <circle cx={0} cy={0} r={12.5} fill="#4f467f" />
-          <text x={0} y={4} textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">Ne</text>
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-            const a = (i * Math.PI) / 4;
-            return <circle key={i} cx={Math.cos(a) * 20} cy={Math.sin(a) * 20} r={2.4} fill="#8885d2" />;
-          })}
-        </g>
-        <text x="263" y="114" fill="#373059" fontSize="10" fontWeight="800">Gas Mulia (Ne)</text>
-        <text x="263" y="127" fill="#5c5678" fontSize="9.2" fontWeight="600">Sudah 8 e⁻ penuh!</text>
+        <path d="M 164 56 Q 188 38 205 58" fill="none" stroke="#e09400" strokeWidth="2" strokeDasharray="3.5 3" />
+        <circle cx="162" cy="70" r="14" fill="#de3838" stroke="#ffffff" strokeWidth="1.8" />
+        <text x="162" y="74" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">Na⁺</text>
+        <circle cx="216" cy="70" r="16" fill="#4e75d0" stroke="#ffffff" strokeWidth="1.8" />
+        <text x="216" y="74" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">Cl⁻</text>
+        <circle cx={202 + sharedXShift * 0.5} cy="64" r="4.2" fill="#feb300" stroke="#ffffff" strokeWidth="1.2" />
 
-        <rect x="206" y="142" width="156" height="26" rx="13" fill="#ffffff" stroke="#e58c8c" strokeWidth="1.4" />
-        <text x="284" y="159" textAnchor="middle" fill="#b91c1c" fontSize="10.5" fontWeight="800">
-          Menolak Gabung ✕
+        <text x="190" y="106" textAnchor="middle" fill="#6b4b00" fontSize="9" fontWeight="700">
+          Elektron ditarik jauh
+        </text>
+        <text x="190" y="120" textAnchor="middle" fill="#6b4b00" fontSize="8.8" fontWeight="600">
+          jadi tarik ion + &amp; −
+        </text>
+        <text x="190" y="133" textAnchor="middle" fill="#9a6e00" fontSize="8" fontWeight="600">
+          (lebih lemah di air)
+        </text>
+
+        <rect x="143" y="144" width="94" height="24" rx="12" fill="#ffffff" stroke="#feb300" strokeWidth="1.3" />
+        <text x="190" y="159.5" textAnchor="middle" fill="#825b00" fontSize="9.5" fontWeight="800">
+          Tarik Ion ± (NaCl)
+        </text>
+
+        {/*ikatan hidrogen antar molekul*/}
+        <rect x="254" y="8" width="120" height="170" rx="15" fill="#eef7fd" stroke="#8bbfe7" strokeWidth="1.7" />
+        <text x="314" y="25" textAnchor="middle" fill="#245b86" fontSize="10" fontWeight="800">
+          Hidrogen · Lemah
+        </text>
+
+        <line x1="278" y1="56" x2="306" y2="56" stroke="#4e75d0" strokeWidth="2.8" strokeLinecap="round" />
+        <circle cx="278" cy="56" r="11" fill="#00936d" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="278" y="59.5" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">O</text>
+        <circle cx="306" cy="56" r="9" fill="#18a883" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="306" y="59" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="800">H</text>
+
+        <line x1="316" y1="62" x2="328" y2="86" stroke="#3b82f6" strokeWidth="2.4" strokeDasharray="3.5 3" opacity={hOpacity} />
+
+        <line x1="332" y1="96" x2="354" y2="96" stroke="#4e75d0" strokeWidth="2.8" strokeLinecap="round" />
+        <circle cx="332" cy="96" r="11" fill="#00936d" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="332" y="99.5" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">O</text>
+        <circle cx="354" cy="96" r="9" fill="#18a883" stroke="#ffffff" strokeWidth="1.5" />
+        <text x="354" y="99" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="800">H</text>
+
+        <text x="314" y="121" textAnchor="middle" fill="#245b86" fontSize="8.8" fontWeight="700">
+          Tarik H dengan atom
+        </text>
+        <text x="314" y="133" textAnchor="middle" fill="#245b86" fontSize="8.5" fontWeight="600">
+          elektronegatif (Air &amp; DNA)
+        </text>
+
+        <rect x="264" y="144" width="100" height="24" rx="12" fill="#ffffff" stroke="#8bbfe7" strokeWidth="1.3" />
+        <text x="314" y="159.5" textAnchor="middle" fill="#245b86" fontSize="9.5" fontWeight="800">
+          Antar Molekul
         </text>
       </svg>
     );
@@ -338,10 +359,14 @@ function TutorialDiorama({ step, phase }) {
       <rect x="194" y="28" width="38" height="28" rx="7" fill="#00936d" />
       <text x="213" y="47" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="800">O #8</text>
       <g transform={`translate(0, ${tapDown ? 2 : 0})`}>
-        <rect x="152" y="68" width="76" height="26" rx="13" fill="#fc6e48" />
-        <text x="190" y="85" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">+1x Proton</text>
+        <rect x="148" y="65" width="26" height="22" rx="11" fill="#fc6e48" />
+        <text x="161" y="79.5" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">+p⁺</text>
+        <rect x="177" y="65" width="26" height="22" rx="11" fill="#8bbfe7" />
+        <text x="190" y="79.5" textAnchor="middle" fill="#1b1a18" fontSize="9.5" fontWeight="800">+n⁰</text>
+        <rect x="206" y="65" width="26" height="22" rx="11" fill="#8885d2" />
+        <text x="219" y="79.5" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">+e⁻</text>
       </g>
-      <text x="190" y="118" textAnchor="middle" fill="#1b1a18" fontSize="11" fontWeight="800">2. Rakit Proton</text>
+      <text x="190" y="118" textAnchor="middle" fill="#1b1a18" fontSize="11" fontWeight="800">2. Rakit Partikel</text>
       <text x="190" y="133" textAnchor="middle" fill="#707070" fontSize="9.5" fontWeight="600">Cocokkan Atom 1 &amp; 2</text>
 
       <text x="253" y="84" textAnchor="middle" fill="#9c9b97" fontSize="16" fontWeight="800">→</text>
@@ -1020,11 +1045,31 @@ export function CombineChallengePage() {
   const curAtom = slots[activeSlot];
   const curElement = ELEMENTS_BY_Z[curAtom.protons] || null;
 
-  const isSlotSolved = (slotIdx) => {
+  const getSlotStatus = (slotIdx) => {
     const built = slots[slotIdx];
     const target = challenge.slots[slotIdx];
-    return built.protons === target.targetZ;
+    const targetEl = ELEMENTS_BY_Z[target.targetZ];
+    const validNeutrons = Array.isArray(target.allowNeutrons) && target.allowNeutrons.length > 0
+      ? target.allowNeutrons
+      : [targetEl.neutrons];
+    const expectedElectrons = target.targetZ - (target.chargeRequired || 0);
+
+    const protonOk = built.protons === target.targetZ;
+    const neutronOk = validNeutrons.includes(built.neutrons);
+    const electronOk = built.electrons === expectedElectrons;
+    return {
+      solved: protonOk && neutronOk && electronOk,
+      protonOk,
+      neutronOk,
+      electronOk,
+      built,
+      target,
+      validNeutrons,
+      expectedElectrons,
+    };
   };
+
+  const isSlotSolved = (slotIdx) => getSlotStatus(slotIdx).solved;
 
   const bothSolved = isSlotSolved(0) && isSlotSolved(1);
 
@@ -1059,12 +1104,24 @@ export function CombineChallengePage() {
       return;
     }
     SFX.wrong();
-    const need0 = !isSlotSolved(0) ? `${challenge.slots[0].latinName} (#${challenge.slots[0].targetZ})` : null;
-    const need1 = !isSlotSolved(1) ? `${challenge.slots[1].latinName} (#${challenge.slots[1].targetZ})` : null;
-    const missing = [need0, need1].filter(Boolean).join(' dan ');
-    setFeedbackMsg(`Belum cocok. Sesuaikan jumlah Proton untuk: ${missing}.`);
-    if (!isSlotSolved(0)) setActiveSlot(0);
-    else if (!isSlotSolved(1)) setActiveSlot(1);
+    const s0 = getSlotStatus(0);
+    const s1 = getSlotStatus(1);
+    const formatMissing = (st) => {
+      if (st.solved) return null;
+      const parts = [];
+      if (!st.protonOk) parts.push(`Proton (${st.built.protons < st.target.targetZ ? 'kurang' : 'berlebih'})`);
+      if (!st.neutronOk) {
+        const minN = Math.min(...st.validNeutrons);
+        const maxN = Math.max(...st.validNeutrons);
+        parts.push(`Neutron (${st.built.neutrons < minN ? 'kurang' : st.built.neutrons > maxN ? 'berlebih' : 'belum pas'})`);
+      }
+      if (!st.electronOk) parts.push(`Elektron (${st.built.electrons < st.expectedElectrons ? 'kurang' : 'berlebih'})`);
+      return `${st.target.latinName} (${st.target.sym}): ${parts.join(', ')}`;
+    };
+    const missing = [formatMissing(s0), formatMissing(s1)].filter(Boolean).join(' · ');
+    setFeedbackMsg(`Belum cocok. Sesuaikan ${missing}.`);
+    if (!s0.solved) setActiveSlot(0);
+    else if (!s1.solved) setActiveSlot(1);
   };
 
   const handleModalNext = () => {
@@ -1122,7 +1179,7 @@ export function CombineChallengePage() {
                   </div>
 
                   <div className="ua-slot-title" style={{ fontSize: 20, fontWeight: 700, color: '#000', lineHeight: '26px' }}>
-                    {slotTarget.latinName} ({slotTarget.sym}) — #{slotTarget.targetZ}
+                    {slotTarget.latinName} ({slotTarget.sym})
                   </div>
                 </button>
 
