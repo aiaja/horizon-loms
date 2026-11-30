@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ELEMENTS_BY_Z, PERIODIC_TILES } from '../data/elements';
 import { LAB_MISSIONS, POPULAR_LAB_ZS } from '../data/labMissions';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
+import { getElectronShells } from '../utils/chemistry';
 import { AtomControlPanel } from '../components/AtomControlPanel';
 import { AtomCanvasCard } from '../components/AtomCanvasCard';
 import { DiceIcon } from '../components/DiceIcon';
@@ -27,6 +28,9 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
   const [diceRollKey, setDiceRollKey] = useState(0);
 
   const curElement = ELEMENTS_BY_Z[atom.protons] || null;
+  const shells = getElectronShells(atom.electrons, atom.protons);
+  const valence = shells[shells.length - 1] || 0;
+  const SHELL_LETTERS = ['K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R'];
   const mainMiniTiles = PERIODIC_TILES.filter((t) => t.row !== null && !t.isRange);
 
   const checkMissions = (next) => {
@@ -115,7 +119,36 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
         />
 
         <div className="ua-lab-right-col">
-          <ElementFlashcard key={curElement ? curElement.z : 'none'} element={curElement} />
+          <div className="ua-lab-flash-col">
+            <ElementFlashcard
+              key={curElement ? curElement.z : 'none'}
+              element={curElement}
+              shells={shells}
+            />
+
+            {/* di hp info kulit ditaruh bawah flashcard supaya sejajar tingginya sama panel Atom Lab */}
+            <div className="ua-atomlab-shell-card" aria-label="Informasi konfigurasi kulit elektron">
+              <div className="ua-atomlab-shell-hdr">
+                <span className="ua-atomlab-shell-title">Info Kulit</span>
+                <span className="ua-atomlab-shell-badge">{shells.length} Kulit</span>
+              </div>
+              {shells.length > 0 ? (
+                <div className="ua-atomlab-shell-grid">
+                  {shells.map((count, idx) => (
+                    <div key={SHELL_LETTERS[idx] || idx} className="ua-atomlab-shell-item">
+                      <span className="ua-atomlab-shell-name">{SHELL_LETTERS[idx] || idx + 1}</span>
+                      <span className="ua-atomlab-shell-cnt">{count} e⁻</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="ua-atomlab-shell-empty">Belum ada elektron</div>
+              )}
+              <div className="ua-atomlab-shell-foot">
+                Valensi: <strong>{valence} e⁻</strong>
+              </div>
+            </div>
+          </div>
 
           <div className="ua-mini-ptable-card">
             <div className="ua-mini-ptable-header">

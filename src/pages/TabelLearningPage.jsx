@@ -43,6 +43,28 @@ export function TabelLearningPage({ onOpenInLab }) {
     };
   }, [dropdownOpen]);
 
+  //kalo user lagi milih kategori terus ngeklik area luar tombol unsur yg aktif, balikin lagi ke semua kategori
+  useEffect(() => {
+    if (!activeCat || drawerOpen) return undefined;
+    const onPointerDown = (e) => {
+      const t = e.target;
+      if (
+        t.closest('.ua-ptile:not(:disabled)') ||
+        t.closest('.ua-legend-pill') ||
+        t.closest('.ua-cat-dropdown') ||
+        t.closest('.ua-search-input-wrap') ||
+        t.closest('.ua-topnav') ||
+        t.closest('.ua-sfx-pill')
+      ) {
+        return;
+      }
+      setActiveCat(null);
+      setHoveredCat(null);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [activeCat, drawerOpen]);
+
   const element = ELEMENTS_BY_Z[selectedZ] || ELEMENTS_BY_Z[14];
   const [dispCounts, setDispCounts] = useState({ p: element.z, n: element.neutrons, e: element.z });
   const dispRef = useRef({ p: element.z, n: element.neutrons });
@@ -94,6 +116,7 @@ export function TabelLearningPage({ onOpenInLab }) {
   };
 
   const handleTileClick = (tile) => {
+    if (!matchesFilter(tile)) return;
     const targetZ = tile.isRange ? (tile.label === '57-71' ? 57 : 89) : tile.z;
     SFX.pop((targetZ % 12) + 1);
     setSelectedZ(targetZ);
@@ -108,6 +131,7 @@ export function TabelLearningPage({ onOpenInLab }) {
         <button
           key={tile.isRange ? `range-${idx}` : tile.z}
           type="button"
+          disabled={isDimmed}
           onClick={() => handleTileClick(tile)}
           className={`ua-ptile ${tile.isRange ? 'is-range' : ''} ${isSelected ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
           style={{
@@ -319,7 +343,7 @@ export function TabelLearningPage({ onOpenInLab }) {
                   </div>
 
                   <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700, lineHeight: '28px', color: '#000' }}>
-                    {element.nameId || element.latinName} ({element.sym}) — #{element.z}
+                    {element.nameId || element.latinName} ({element.sym})
                   </h2>
                   <div style={{ fontSize: 12, color: '#1b1a18', lineHeight: '16px' }}>
                     Periode {element.period} · Golongan {element.group} · Massa Atom ≈ {element.mass}
