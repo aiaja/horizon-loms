@@ -43,7 +43,7 @@ export function HomeHubPage({ onNavigate }) {
             </div>
             <div className="ua-hub-content">
               <div className="ua-hub-meta">
-                <h2 className="ua-stroke-title ua-stroke-blue">Tabel Learning</h2>
+                <h2 className="ua-stroke-title ua-stroke-blue">Table Learning</h2>
                 <p className="ua-hub-desc">
                   <span className="ua-desk-copy">
                     Klik unsur untuk melihat wujud nyata, susunan atomnya, dan cerita di balik tabel periodik.

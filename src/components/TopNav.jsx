@@ -4,7 +4,7 @@ import { AudioControls } from './AudioControls';
 import { MiniTableIcon } from './MascotHead';
 
 const TABS = [
-  { id: 'table', label: 'Tabel Learning' },
+  { id: 'table', label: 'Table Learning' },
   { id: 'lab', label: 'Atom Lab' },
   { id: 'combine', label: 'Combine Challenge' },
   { id: 'battle', label: 'Atom Battle' },

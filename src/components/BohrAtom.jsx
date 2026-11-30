@@ -12,6 +12,33 @@ function crescentShadowPath(r) {
   return `M ${k} ${k} A ${rf} ${rf} 0 0 1 ${nk} ${nk} A ${ri} ${ri} 0 0 0 ${k} ${k} Z`;
 }
 
+export function ShadedOrb({
+  cx = 0,
+  cy = 0,
+  r,
+  fill,
+  shadow = 'rgba(0, 0, 0, 0.16)',
+  stroke,
+  strokeWidth,
+  haloFill,
+  label,
+  labelColor = '#ffffff',
+  labelSize = 10,
+}) {
+  return (
+    <g transform={`translate(${cx}, ${cy})`}>
+      {haloFill && <circle cx={0} cy={0} r={r + 4} fill={haloFill} />}
+      <circle cx={0} cy={0} r={r} fill={fill} stroke={stroke} strokeWidth={strokeWidth} />
+      <path d={crescentShadowPath(r)} fill={shadow} />
+      {label && (
+        <text x={0} y={labelSize * 0.36} textAnchor="middle" fill={labelColor} fontSize={labelSize} fontWeight="800">
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
 function getNucleonCoords(idx, totalOfKind, isProton) {
   const tierSize = 18;
   const tier = Math.floor(idx / tierSize);
