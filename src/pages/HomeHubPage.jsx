@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
+import { AudioControls } from '../components/AudioControls';
 import { TactileAmberButton } from '../components/TactileButton';
 import { MascotHead, MiniTableIcon } from '../components/MascotHead';
 import { SFX } from '../utils/sfx';
@@ -48,7 +49,7 @@ export function HomeHubPage({ onNavigate }) {
                     Klik unsur untuk melihat wujud nyata, susunan atomnya, dan cerita di balik tabel periodik.
                   </span>
                   <span className="ua-mob-copy">
-                    Eksplorasi unsur &amp; wujud nyata
+                    Eksplorasi unsur &amp; wujud
                   </span>
                 </p>
               </div>
@@ -76,7 +77,7 @@ export function HomeHubPage({ onNavigate }) {
                     Rakit atommu secara langsung! Amati orbit elektron bergerak dan uji kestabilan inti atom.
                   </span>
                   <span className="ua-mob-copy">
-                    Rakit atom &amp; uji kestabilan
+                    Rakit atom &amp; uji inti
                   </span>
                 </p>
               </div>
@@ -112,6 +113,8 @@ export function HomeHubPage({ onNavigate }) {
             ? 'Uji ketangkasanmu di Challenge Mode!'
             : QUIPS[quipIdx]}
         </div>
+
+        <AudioControls className="ua-home-audio" />
       </div>
 
       <section
@@ -142,7 +145,7 @@ export function HomeHubPage({ onNavigate }) {
                     Bangun dua atom dan lihat animasi reaksi saat keduanya bergabung menjadi Garam atau Air!
                   </span>
                   <span className="ua-mob-copy">
-                    Gabung 2 atom jadi senyawa
+                    Gabung 2 atom senyawa
                   </span>
                 </p>
               </div>
@@ -177,7 +180,7 @@ export function HomeHubPage({ onNavigate }) {
                     Tantangan kuis berhadiah skor combo &amp; pencapaian topik seputar proton, isotop, dan ikatan.
                   </span>
                   <span className="ua-mob-copy">
-                    Kuis cepat atom &amp; skor combo
+                    Kuis cepat &amp; combo
                   </span>
                 </p>
               </div>
