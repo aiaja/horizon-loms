@@ -124,6 +124,7 @@ export function AtomLabPage({ initialAtom, onGoChallenge }) {
               key={curElement ? curElement.z : 'none'}
               element={curElement}
               shells={shells}
+              flippable
             />
 
             {/* di hp info kulit ditaruh bawah flashcard supaya sejajar tingginya sama panel Atom Lab */}

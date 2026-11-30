@@ -206,9 +206,6 @@ export function AtomBattlePage({ onGoHome }) {
                   <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#000' }}>
                     Challenge!
                   </h2>
-                  <span className="ua-mystery-progress-pill">
-                    Acak · {QUIZ_QUESTIONS.length} Bank Soal
-                  </span>
                   {combo >= 2 && (
                     <span className="ua-combo-pill">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="#e7a300" aria-hidden="true">
@@ -353,7 +350,7 @@ export function AtomBattlePage({ onGoHome }) {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <TactileAmberButton onClick={handleRestart}>Main Lagi (Soal Baru)</TactileAmberButton>
+              <TactileAmberButton onClick={handleRestart}>Main Lagi</TactileAmberButton>
               <button
                 type="button"
                 onClick={() => { SFX.click(); onGoHome(); }}
