@@ -6,7 +6,101 @@ import { ParticleBurst } from '../components/ParticleBurst';
 import { TactileAmberButton } from '../components/TactileButton';
 import { SFX } from '../utils/sfx';
 
+const ROUND_SIZE = 6;
+const SEEN_STORAGE_KEY = 'ua_battle_seen_ids_v1';
+
+function randomInt(maxExclusive) {
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    const buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    return buf[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
+function shuffleItems(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = randomInt(i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadSeenIds() {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(SEEN_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSeenIds(ids) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(ids));
+  } catch {
+    //abaikan aja kalo storage penuh atau private mode
+  }
+}
+
+function shuffleQuestionOptions(q) {
+  const tagged = q.options.map((text, origIdx) => ({ text, isRight: origIdx === q.correctIndex }));
+  const mixed = shuffleItems(tagged);
+  return {
+    ...q,
+    options: mixed.map((item) => item.text),
+    correctIndex: mixed.findIndex((item) => item.isRight),
+  };
+}
+
+//ambil 6 soal acak dr bank 50 soal per user/ronde biar beda-beda walau ga login
+function pickBattleRound(prevIds = []) {
+  const seenSet = new Set(loadSeenIds());
+  const prevSet = new Set(prevIds);
+  const trackQuotas = shuffleItems([2, 2, 1, 1]);
+  const chosen = [];
+  const chosenIdSet = new Set();
+
+  BATTLE_PROGRESS_TRACKS.forEach((tr, idx) => {
+    const quota = trackQuotas[idx] ?? 2;
+    const inTrack = QUIZ_QUESTIONS.filter((q) => q.trackId === tr.id);
+    const unseen = shuffleItems(inTrack.filter((q) => !seenSet.has(q.id) && !prevSet.has(q.id)));
+    const fallbackNotPrev = shuffleItems(inTrack.filter((q) => seenSet.has(q.id) && !prevSet.has(q.id)));
+    const fallbackAny = shuffleItems(inTrack.filter((q) => prevSet.has(q.id)));
+
+    const ranked = [...unseen, ...fallbackNotPrev, ...fallbackAny];
+    for (let i = 0; i < ranked.length && chosen.filter((c) => c.trackId === tr.id).length < quota; i += 1) {
+      chosen.push(ranked[i]);
+      chosenIdSet.add(ranked[i].id);
+    }
+  });
+
+  if (chosen.length < ROUND_SIZE) {
+    const leftovers = shuffleItems(QUIZ_QUESTIONS.filter((q) => !chosenIdSet.has(q.id)));
+    while (chosen.length < ROUND_SIZE && leftovers.length > 0) {
+      chosen.push(leftovers.shift());
+    }
+  }
+
+  const finalRound = shuffleItems(chosen).map(shuffleQuestionOptions);
+  const newIds = finalRound.map((q) => q.id);
+
+  //ini nyimpen soal yg udah keluar ke localStorage jd kalo direfresh ga langsung dapet soal itu-itu lagi, kalo stok 50 udah abis baru direset
+  let nextSeen = [...new Set([...seenSet, ...newIds])];
+  if (nextSeen.length >= QUIZ_QUESTIONS.length) {
+    nextSeen = newIds;
+  }
+  saveSeenIds(nextSeen);
+
+  return finalRound;
+}
+
 export function AtomBattlePage({ onGoHome }) {
+  const [roundQuestions, setRoundQuestions] = useState(() => pickBattleRound([]));
   const [qIdx, setQIdx] = useState(0);
   const [hearts, setHearts] = useState(3);
   const [selectedOpt, setSelectedOpt] = useState(null);
@@ -19,7 +113,7 @@ export function AtomBattlePage({ onGoHome }) {
   const [burstKey, setBurstKey] = useState(0);
   const [floatingPts, setFloatingPts] = useState(null);
 
-  const q = QUIZ_QUESTIONS[qIdx];
+  const q = roundQuestions[qIdx] || roundQuestions[0];
   const hasAnswered = selectedOpt !== null;
   const isCorrect = selectedOpt === q.correctIndex;
 
@@ -60,7 +154,7 @@ export function AtomBattlePage({ onGoHome }) {
 
   const handleNextQuestion = () => {
     SFX.click();
-    if (hearts === 0 || qIdx >= QUIZ_QUESTIONS.length - 1) {
+    if (hearts === 0 || qIdx >= roundQuestions.length - 1) {
       setFinished(true);
       setFloatingPts(null);
       if (hearts > 0) {
@@ -76,6 +170,8 @@ export function AtomBattlePage({ onGoHome }) {
 
   const handleRestart = () => {
     SFX.click();
+    const prevIds = roundQuestions.map((item) => item.id);
+    setRoundQuestions(pickBattleRound(prevIds));
     setQIdx(0);
     setHearts(3);
     setSelectedOpt(null);
@@ -88,8 +184,8 @@ export function AtomBattlePage({ onGoHome }) {
     setFloatingPts(null);
   };
 
-  const accuracyPct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
-  const progressBarPct = finished ? 100 : Math.round(((qIdx + (hasAnswered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100);
+  const accuracyPct = Math.round((correctCount / roundQuestions.length) * 100);
+  const progressBarPct = finished ? 100 : Math.round(((qIdx + (hasAnswered ? 1 : 0)) / roundQuestions.length) * 100);
   const circ = 2 * Math.PI * 44;
 
   return (
@@ -105,11 +201,14 @@ export function AtomBattlePage({ onGoHome }) {
         {!finished ? (
           <>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="ua-battle-header" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                <div className="ua-battle-title-group" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
                   <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#000' }}>
                     Challenge!
                   </h2>
+                  <span className="ua-mystery-progress-pill">
+                    Acak · {QUIZ_QUESTIONS.length} Bank Soal
+                  </span>
                   {combo >= 2 && (
                     <span className="ua-combo-pill">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="#e7a300" aria-hidden="true">
@@ -120,7 +219,7 @@ export function AtomBattlePage({ onGoHome }) {
                   )}
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div className="ua-battle-status-group" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5 }} aria-label={`Nyawa tersisa: ${hearts} dari 3`}>
                     {[0, 1, 2].map((i) => (
                       <img
@@ -137,7 +236,7 @@ export function AtomBattlePage({ onGoHome }) {
                     ))}
                   </div>
                   <div style={{ background: '#e9e8e7', borderRadius: 44, padding: '5px 12px', fontSize: 14, fontWeight: 700, color: '#1b1a18' }}>
-                    {qIdx + 1}/{QUIZ_QUESTIONS.length}
+                    {qIdx + 1}/{roundQuestions.length}
                   </div>
                 </div>
               </div>
@@ -199,7 +298,7 @@ export function AtomBattlePage({ onGoHome }) {
             <TactileAmberButton onClick={handleNextQuestion} disabled={!hasAnswered} fullWidth>
               {hearts === 0
                 ? 'Lihat Hasil'
-                : qIdx >= QUIZ_QUESTIONS.length - 1
+                : qIdx >= roundQuestions.length - 1
                 ? 'Selesai & Lihat Skor'
                 : 'Soal Selanjutnya'}
             </TactileAmberButton>
@@ -247,14 +346,14 @@ export function AtomBattlePage({ onGoHome }) {
                     {points} Poin
                   </div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: '#474643', marginTop: 4 }}>
-                    {correctCount} dari {QUIZ_QUESTIONS.length} Benar · Combo Tertinggi x{Math.max(1, bestCombo)}
+                    {correctCount} dari {roundQuestions.length} Benar · Combo Tertinggi x{Math.max(1, bestCombo)}
                   </div>
                 </div>
               </div>
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <TactileAmberButton onClick={handleRestart}>Main Lagi</TactileAmberButton>
+              <TactileAmberButton onClick={handleRestart}>Main Lagi (Soal Baru)</TactileAmberButton>
               <button
                 type="button"
                 onClick={() => { SFX.click(); onGoHome(); }}
