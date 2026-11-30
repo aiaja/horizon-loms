@@ -87,7 +87,7 @@ function MysteryQuestionBadge() {
   );
 }
 
-function MysteryCard({ index, isShuffling, isPreviouslySolved, onSelect }) {
+function MysteryCard({ index, isShuffling, onSelect }) {
   return (
     <button
       type="button"
@@ -99,9 +99,6 @@ function MysteryCard({ index, isShuffling, isPreviouslySolved, onSelect }) {
       <span className="ua-mystery-card-back" aria-hidden="true" />
       <span className="ua-mystery-card-front">
         <span className="ua-mystery-card-inner">
-          {isPreviouslySolved && (
-            <span className="ua-mystery-solved-chip">✓ Pernah Selesai</span>
-          )}
           <span className="ua-mystery-emblem">
             <MascotHead size={88} mood="idle" trackCursor />
             <MysteryQuestionBadge />
@@ -109,6 +106,508 @@ function MysteryCard({ index, isShuffling, isPreviouslySolved, onSelect }) {
         </span>
       </span>
     </button>
+  );
+}
+
+const TUTORIAL_STEPS = [
+  {
+    tab: '1. Rumus 8',
+    title: 'Biar Stabil, Kulit Luar Harus Genap 8!',
+    summary:
+      'Logam punya 1–3 elektron berlebih dan mudah melepasnya, sedangkan Nonlogam punya 5–7 elektron dan butuh tambahan biar genap 8 (atau 2 untuk Hidrogen). Saat 1 + 7 bertemu, elektron berpindah membentuk Ikatan Ionik!',
+    tags: ['Logam + Nonlogam = Ionik', 'Na (1 e⁻) + Cl (7 e⁻) → 8 (NaCl)'],
+  },
+  {
+    tab: '2. Ikatan & Tolak',
+    title: 'Sama Butuh = Patungan! Sama Buang = Tolak!',
+    summary:
+      'Sesama Nonlogam saling berbagi elektron agar sama-sama 8 (Ikatan Kovalen seperti H₂O & CO₂). Tapi sesama Logam (sama ingin buang elektron) atau Gas Mulia (kulit luar sudah 8 penuh) tidak mau bergabung.',
+    tags: ['Nonlogam + Nonlogam = Kovalen', 'Sesama Logam / Gas Mulia = Tidak Bereaksi'],
+  },
+  {
+    tab: '3. Cara Rakit',
+    title: 'Kocok Kartu, Atur Proton Target, Lalu Gabungkan!',
+    summary:
+      'Acak dek & pilih satu Mystery Card rahasia. Klik slot Atom 1 atau Atom 2 lalu atur tombol Proton (+) sampai cocok target (kartu kanan selalu menampilkan atom buatanmu), lalu tekan Gabungkan!',
+    tags: ['Acak Mystery Card', 'Atur Proton (+) Atom 1 & 2'],
+  },
+];
+
+//biar orang awam langsung kebayang kenapa atom bisa nyatu atau nolak pas dikombinasiin
+function TutorialDiorama({ step, phase }) {
+  if (step === 0) {
+    const flyT = easeInOutCubic(clamp01((phase - 0.22) / 0.34));
+    const bondT = easeOutCubic(clamp01((phase - 0.56) / 0.24));
+    const bonded = phase >= 0.56;
+    const naX = lerp(94, 134, bondT);
+    const clX = lerp(286, 246, bondT);
+    const ex = lerp(naX + 44, clX - 44, flyT);
+    const ey = 84 - Math.sin(flyT * Math.PI) * 52;
+    const clSevenIndices = [0, 1, 2, 3, 5, 6, 7];
+
+    return (
+      <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Animasi serah terima elektron Logam Na ke Nonlogam Cl mencapai oktet 8">
+        <rect x="26" y="10" width="114" height="22" rx="11" fill="#fde8e8" />
+        <text x="83" y="24" textAnchor="middle" fill="#b91c1c" fontSize="10.5" fontWeight="700">
+          Logam · 1 e⁻ luar
+        </text>
+        <rect x="232" y="10" width="124" height="22" rx="11" fill="#e6f0fc" />
+        <text x="294" y="24" textAnchor="middle" fill="#2c4f9b" fontSize="10.5" fontWeight="700">
+          Nonlogam · 7 e⁻ luar
+        </text>
+
+        {phase >= 0.14 && phase < 0.62 && (
+          <path
+            d={`M ${naX + 44} 84 Q 190 22 ${clX - 44} 84`}
+            fill="none"
+            stroke="#feb300"
+            strokeWidth="2.4"
+            strokeDasharray="5 4"
+            opacity={phase >= 0.22 ? 0.9 : 0.45}
+          />
+        )}
+
+        <g transform={`translate(${naX}, 84)`}>
+          <circle cx={0} cy={0} r={44} fill="none" stroke={bonded ? '#f3b7b7' : '#de3838'} strokeWidth="2.2" strokeDasharray={bonded ? '4 4' : 'none'} />
+          <circle cx={0} cy={0} r={20} fill="#de3838" />
+          <text x={0} y={5} textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="800">
+            {bonded ? 'Na⁺' : 'Na'}
+          </text>
+          {phase < 0.22 && (
+            <circle cx={44} cy={0} r={7.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
+          )}
+        </g>
+
+        <g transform={`translate(${clX}, 84)`}>
+          <circle cx={0} cy={0} r={44} fill="none" stroke={bonded ? '#89cb3e' : '#4e75d0'} strokeWidth={bonded ? '3.2' : '2.2'} />
+          <circle cx={0} cy={0} r={20} fill="#4e75d0" />
+          <text x={0} y={5} textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="800">
+            {bonded ? 'Cl⁻' : 'Cl'}
+          </text>
+          {clSevenIndices.map((slot) => {
+            const ang = (slot * 2 * Math.PI) / 8;
+            return (
+              <circle
+                key={slot}
+                cx={Math.cos(ang) * 44}
+                cy={Math.sin(ang) * 44}
+                r={5.5}
+                fill="#8885d2"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+              />
+            );
+          })}
+          {!bonded ? (
+            <circle cx={-44} cy={0} r={7.5} fill="#ffffff" stroke="#feb300" strokeWidth="2.4" strokeDasharray="3 2.5" />
+          ) : (
+            <circle cx={-44} cy={0} r={7.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
+          )}
+        </g>
+
+        {phase >= 0.22 && phase < 0.56 && (
+          <circle cx={ex} cy={ey} r={7.5} fill="#feb300" stroke="#ffffff" strokeWidth="2" />
+        )}
+
+        <rect
+          x="48"
+          y="148"
+          width="284"
+          height="28"
+          rx="14"
+          fill={bonded ? '#e8f7d9' : '#f1f0ee'}
+          stroke={bonded ? '#89cb3e' : '#dcdbd7'}
+          strokeWidth="1.6"
+        />
+        <text x="190" y="166" textAnchor="middle" fill={bonded ? '#3e6e14' : '#474643'} fontSize="11.5" fontWeight="800">
+          {bonded ? '1 + 7 = 8 (Oktet Penuh!) → Jadi Garam NaCl' : 'Na kasih 1 e⁻ ke kursi kosong Cl biar genap 8!'}
+        </text>
+      </svg>
+    );
+  }
+
+  if (step === 1) {
+    const covT = easeInOutCubic(phase < 0.7 ? clamp01(phase / 0.42) : clamp01((1 - phase) / 0.26));
+    const hxL = lerp(42, 66, covT);
+    const hxR = lerp(148, 124, covT);
+    const hy = lerp(108, 99, covT);
+    const bounce = Math.sin(phase * Math.PI * 2);
+    const metalGap = 24 + (bounce > 0 ? bounce * 10 : 0);
+
+    return (
+      <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Perbandingan ikatan kovalen berbagi elektron dan pasangan logam atau gas mulia yang tidak bergabung">
+        <rect x="6" y="8" width="180" height="170" rx="16" fill="#f3faec" stroke="#89cb3e" strokeWidth="1.8" />
+        <text x="96" y="26" textAnchor="middle" fill="#3b6b12" fontSize="10.5" fontWeight="800">
+          Nonlogam + Nonlogam
+        </text>
+
+        <line x1={96} y1={70} x2={hxL} y2={hy} stroke="#74c236" strokeWidth="4.5" strokeLinecap="round" opacity={0.45 + covT * 0.55} />
+        <line x1={96} y1={70} x2={hxR} y2={hy} stroke="#74c236" strokeWidth="4.5" strokeLinecap="round" opacity={0.45 + covT * 0.55} />
+
+        <circle cx={(96 + hxL) / 2 - 3} cy={(70 + hy) / 2 - 2} r={4.2} fill="#feb300" stroke="#ffffff" strokeWidth="1.2" />
+        <circle cx={(96 + hxL) / 2 + 4} cy={(70 + hy) / 2 + 3} r={4.2} fill="#8885d2" stroke="#ffffff" strokeWidth="1.2" />
+        <circle cx={(96 + hxR) / 2 - 4} cy={(70 + hy) / 2 + 3} r={4.2} fill="#8885d2" stroke="#ffffff" strokeWidth="1.2" />
+        <circle cx={(96 + hxR) / 2 + 3} cy={(70 + hy) / 2 - 2} r={4.2} fill="#feb300" stroke="#ffffff" strokeWidth="1.2" />
+
+        <circle cx={96} cy={70} r={20} fill="#00936d" stroke="#ffffff" strokeWidth="2" />
+        <text x={96} y={75} textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="800">O</text>
+        <circle cx={hxL} cy={hy} r={14} fill="#18a883" stroke="#ffffff" strokeWidth="2" />
+        <text x={hxL} y={hy + 4} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">H</text>
+        <circle cx={hxR} cy={hy} r={14} fill="#18a883" stroke="#ffffff" strokeWidth="2" />
+        <text x={hxR} y={hy + 4} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">H</text>
+
+        <rect x="18" y="142" width="156" height="26" rx="13" fill="#ffffff" stroke="#89cb3e" strokeWidth="1.4" />
+        <text x="96" y="159" textAnchor="middle" fill="#2f5e0c" fontSize="10.5" fontWeight="800">
+          Patungan e⁻ ✓ (H₂O)
+        </text>
+
+        <rect x="194" y="8" width="180" height="170" rx="16" fill="#fdf2f2" stroke="#f0a3a3" strokeWidth="1.8" />
+        <text x="284" y="26" textAnchor="middle" fill="#b91c1c" fontSize="10.5" fontWeight="800">
+          Logam / Gas Mulia
+        </text>
+
+        <circle cx={284 - metalGap} cy={58} r={14} fill="#de3838" stroke="#ffffff" strokeWidth="1.8" />
+        <text x={284 - metalGap} y={62} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">Na</text>
+        <circle cx={284 + metalGap} cy={58} r={14} fill="#fc6e48" stroke="#ffffff" strokeWidth="1.8" />
+        <text x={284 + metalGap} y={62} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">K</text>
+        <text x={284} y={62} textAnchor="middle" fill="#b91c1c" fontSize="11" fontWeight="800">⇄</text>
+        <text x="284" y="84" textAnchor="middle" fill="#7f1d1d" fontSize="9.5" fontWeight="600">
+          Sesama logam saling tolak
+        </text>
+
+        <line x1="210" y1="92" x2="358" y2="92" stroke="#f4cccc" strokeWidth="1.2" />
+
+        <g transform="translate(234, 117)">
+          <circle cx={0} cy={0} r={20} fill="none" stroke="#8885d2" strokeWidth="1.6" strokeDasharray="3 2.5" />
+          <circle cx={0} cy={0} r={12.5} fill="#4f467f" />
+          <text x={0} y={4} textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">Ne</text>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+            const a = (i * Math.PI) / 4;
+            return <circle key={i} cx={Math.cos(a) * 20} cy={Math.sin(a) * 20} r={2.4} fill="#8885d2" />;
+          })}
+        </g>
+        <text x="263" y="114" fill="#373059" fontSize="10" fontWeight="800">Gas Mulia (Ne)</text>
+        <text x="263" y="127" fill="#5c5678" fontSize="9.2" fontWeight="600">Sudah 8 e⁻ penuh!</text>
+
+        <rect x="206" y="142" width="156" height="26" rx="13" fill="#ffffff" stroke="#e58c8c" strokeWidth="1.4" />
+        <text x="284" y="159" textAnchor="middle" fill="#b91c1c" fontSize="10.5" fontWeight="800">
+          Menolak Gabung ✕
+        </text>
+      </svg>
+    );
+  }
+
+  const beat = phase < 0.34 ? 0 : phase < 0.7 ? 1 : 2;
+  const tapDown = beat === 1 && phase > 0.44 && phase < 0.62;
+  const resultPop = beat === 2;
+
+  return (
+    <svg viewBox="0 0 380 186" style={{ width: '100%', height: 'auto', display: 'block', fontFamily: 'inherit' }} role="img" aria-label="Tiga langkah bermain Combine Challenge: kocok kartu, atur proton, lalu gabungkan">
+      <rect
+        x="8"
+        y="14"
+        width="108"
+        height="134"
+        rx="16"
+        fill="#ffffff"
+        stroke={beat === 0 ? '#feb300' : '#e4e3df'}
+        strokeWidth={beat === 0 ? '2.6' : '1.6'}
+      />
+      <rect x="38" y="34" width="48" height="62" rx="10" fill={beat === 0 ? '#e8f4fd' : '#f1f0ee'} stroke="#8bbfe7" strokeWidth="2" />
+      <text x="62" y="72" textAnchor="middle" fill="#245b86" fontSize="24" fontWeight="800">
+        {beat === 0 && phase > 0.18 ? 'H₂O' : '?'}
+      </text>
+      <text x="62" y="118" textAnchor="middle" fill="#1b1a18" fontSize="11" fontWeight="800">1. Kocok Kartu</text>
+      <text x="62" y="133" textAnchor="middle" fill="#707070" fontSize="9.5" fontWeight="600">Pilih target rahasia</text>
+
+      <text x="125" y="84" textAnchor="middle" fill="#9c9b97" fontSize="16" fontWeight="800">→</text>
+
+      <rect
+        x="136"
+        y="14"
+        width="108"
+        height="134"
+        rx="16"
+        fill="#ffffff"
+        stroke={beat === 1 ? '#feb300' : '#e4e3df'}
+        strokeWidth={beat === 1 ? '2.6' : '1.6'}
+      />
+      <rect x="148" y="28" width="38" height="28" rx="7" fill="#00936d" />
+      <text x="167" y="47" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="800">H #1</text>
+      <rect x="194" y="28" width="38" height="28" rx="7" fill="#00936d" />
+      <text x="213" y="47" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="800">O #8</text>
+      <g transform={`translate(0, ${tapDown ? 2 : 0})`}>
+        <rect x="152" y="68" width="76" height="26" rx="13" fill="#fc6e48" />
+        <text x="190" y="85" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800">+1x Proton</text>
+      </g>
+      <text x="190" y="118" textAnchor="middle" fill="#1b1a18" fontSize="11" fontWeight="800">2. Rakit Proton</text>
+      <text x="190" y="133" textAnchor="middle" fill="#707070" fontSize="9.5" fontWeight="600">Cocokkan Atom 1 &amp; 2</text>
+
+      <text x="253" y="84" textAnchor="middle" fill="#9c9b97" fontSize="16" fontWeight="800">→</text>
+
+      <rect
+        x="264"
+        y="14"
+        width="108"
+        height="134"
+        rx="16"
+        fill={resultPop ? '#f3faec' : '#ffffff'}
+        stroke={beat === 2 ? '#89cb3e' : '#e4e3df'}
+        strokeWidth={beat === 2 ? '2.6' : '1.6'}
+      />
+      <rect x="284" y="30" width="68" height="36" rx="10" fill="#ffffff" stroke="#8bbfe7" strokeWidth="2.2" />
+      <text x="318" y="53" textAnchor="middle" fill="#141414" fontSize="15" fontWeight="800">H₂O</text>
+      <rect x="278" y="74" width="80" height="24" rx="12" fill="#feb300" stroke="#c88d00" strokeWidth="1.5" />
+      <text x="318" y="90" textAnchor="middle" fill="#1b1a18" fontSize="10" fontWeight="800">Gabungkan!</text>
+      <text x="318" y="118" textAnchor="middle" fill="#1b1a18" fontSize="11" fontWeight="800">3. Gabungkan!</text>
+      <text x="318" y="133" textAnchor="middle" fill="#707070" fontSize="9.5" fontWeight="600">Lihat animasi ikatan</text>
+
+      <rect x="10" y="156" width="360" height="22" rx="11" fill="#fff7e2" />
+      <text x="190" y="170" textAnchor="middle" fill="#825b00" fontSize="9.4" fontWeight="700">
+        Tips: Kartu di kanan selalu menampilkan unsur yang sedang kamu rakit!
+      </text>
+    </svg>
+  );
+}
+
+function TutorialCombineModal({ onClose }) {
+  const [step, setStep] = useState(0);
+  const [phase, setPhase] = useState(0);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  //tiap pindah step animasinya diputer ulang pelan dari awal biar newbie enak ngikutinnya
+  useEffect(() => {
+    if (prefersReduced) return undefined;
+    let raf;
+    const t0 = performance.now();
+    const cycleMs = 4200;
+    const tick = (now) => {
+      setPhase(((now - t0) % cycleMs) / cycleMs);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [step, prefersReduced]);
+
+  const effectivePhase = prefersReduced ? 0.72 : phase;
+  const current = TUTORIAL_STEPS[step];
+
+  return (
+    <div
+      className="ua-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Cara bermain Combine Challenge"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <div className="ua-compound-modal ua-tutorial-modal">
+        <div className="ua-tutorial-card">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <MascotHead size={48} mood="happy" />
+              <div>
+                <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: '#1b1a18' }}>
+                  Cara Main Combine
+                </h2>
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#707070' }}>
+                  Langkah {step + 1} dari {TUTORIAL_STEPS.length} · Panduan Singkat
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => { SFX.click(); onClose(); }}
+              className="ua-modal-close-btn"
+              aria-label="Tutup panduan"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div className="ua-tutorial-tabs" role="tablist" aria-label="Tahapan panduan Combine">
+            {TUTORIAL_STEPS.map((item, idx) => (
+              <button
+                key={item.tab}
+                type="button"
+                role="tab"
+                aria-selected={step === idx}
+                onClick={() => { SFX.click(); setStep(idx); }}
+                className={`ua-tutorial-tab ${step === idx ? 'is-active' : ''}`}
+              >
+                {item.tab}
+              </button>
+            ))}
+          </div>
+
+          <div className="ua-tut-stage">
+            <TutorialDiorama step={step} phase={effectivePhase} />
+            <div className="ua-tut-progress-track" aria-hidden="true">
+              <div className="ua-tut-progress-bar" style={{ width: `${Math.round(effectivePhase * 100)}%` }} />
+            </div>
+          </div>
+
+          <div className="ua-tut-copy">
+            <h3>{current.title}</h3>
+            <p>{current.summary}</p>
+            <div className="ua-tut-tags">
+              {current.tags.map((t) => (
+                <span key={t} className="ua-tut-tag">{t}</span>
+              ))}
+            </div>
+          </div>
+
+          {step === 0 ? (
+            <TactileAmberButton onClick={() => { SFX.click(); setStep(1); }} fullWidth>
+              Lanjut
+            </TactileAmberButton>
+          ) : (
+            <div className="ua-modal-footer-row">
+              <button
+                type="button"
+                onClick={() => { SFX.click(); setStep((s) => Math.max(0, s - 1)); }}
+                className="ua-modal-ghost-btn"
+              >
+                <span className="ua-modal-ghost-inner">Kembali</span>
+              </button>
+              <TactileAmberButton
+                onClick={() => {
+                  SFX.click();
+                  if (step < TUTORIAL_STEPS.length - 1) setStep((s) => s + 1);
+                  else onClose();
+                }}
+                fullWidth
+              >
+                {step < TUTORIAL_STEPS.length - 1 ? 'Lanjut' : 'Mulai Pilih Kartu'}
+              </TactileAmberButton>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MysteryRevealModal({ challenge, onStart, onClose }) {
+  const el0 = ELEMENTS_BY_Z[challenge.slots[0].targetZ];
+  const el1 = ELEMENTS_BY_Z[challenge.slots[1].targetZ];
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="ua-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Kartu soal didapat: ${challenge.compoundName}`}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <div className="ua-compound-modal" style={{ position: 'relative' }}>
+        <div
+          style={{
+            background: '#ffffff',
+            borderRadius: 32,
+            padding: '24px',
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 20,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+            {[el0, el1].map((el, idx) => {
+              const th = CATEGORY_THEMES[el.cat];
+              return (
+                <div key={el.sym} style={{ display: 'contents' }}>
+                  <div className="ua-element-square" style={{ width: 84, height: 84, background: th.bg, padding: '8px 10px' }}>
+                    <span style={{ fontSize: 9 }}>{el.z}</span>
+                    <span style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05 }}>{el.sym}</span>
+                    <span style={{ fontSize: 8.5 }}>{el.latinName}</span>
+                  </div>
+                  {idx === 0 && <img src={FIGMA_ASSETS.plusBigIcon} alt="+" width={30} height={30} />}
+                </div>
+              );
+            })}
+            <span style={{ fontSize: 30, fontWeight: 800 }}>=</span>
+          </div>
+
+          <div style={{ transform: 'rotate(2.2deg)', width: '100%', maxWidth: 315 }}>
+            <div
+              style={{
+                background: '#ffffff',
+                border: '2px solid #8bbfe7',
+                borderBottomWidth: 8,
+                borderRadius: 18,
+                padding: 16,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 14,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div
+                  style={{
+                    background: '#f3f2f2',
+                    borderRadius: 10,
+                    minWidth: 76,
+                    minHeight: 74,
+                    padding: '10px 14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 22,
+                    fontWeight: 800,
+                    color: '#141414',
+                    flexShrink: 0,
+                  }}
+                >
+                  {challenge.formula}
+                </div>
+                <div style={{ fontSize: 20, fontWeight: 700, lineHeight: '25px', color: '#141414' }}>
+                  {challenge.compoundName}
+                </div>
+              </div>
+              <div
+                style={{
+                  background: '#f3f2f2',
+                  borderRadius: 10,
+                  padding: '22px 16px 16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
+                <EverydayVisual iconKey={challenge.iconKey} size={68} />
+                <span style={{ fontSize: 13, fontWeight: 500, color: '#1b1a18' }}>
+                  {challenge.everydayName}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <TactileAmberButton onClick={() => { SFX.click(); onStart(); }}>
+          Next
+        </TactileAmberButton>
+      </div>
+    </div>
   );
 }
 
@@ -196,7 +695,7 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 18,
+            gap: 16,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
@@ -302,30 +801,55 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
               </svg>
             </div>
           ) : (
-            <div style={{ transform: 'rotate(-2.5deg)', width: '100%', maxWidth: 320, opacity: resultOpacity, transition: 'opacity 0.25s ease' }}>
+            <div style={{ transform: 'rotate(2.2deg)', width: '100%', maxWidth: 315, opacity: resultOpacity, transition: 'opacity 0.25s ease' }}>
               <div
                 style={{
                   background: '#ffffff',
                   border: '2px solid #8bbfe7',
                   borderBottomWidth: 8,
-                  borderRadius: 16,
+                  borderRadius: 18,
                   padding: 16,
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 14,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <div style={{ background: '#f3f2f2', borderRadius: 8, padding: '18px 16px', fontSize: 24, fontWeight: 800, color: '#141414' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <div
+                    style={{
+                      background: '#f3f2f2',
+                      borderRadius: 10,
+                      minWidth: 76,
+                      minHeight: 74,
+                      padding: '10px 14px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 22,
+                      fontWeight: 800,
+                      color: '#141414',
+                      flexShrink: 0,
+                    }}
+                  >
                     {challenge.formula}
                   </div>
-                  <div style={{ fontSize: 19, fontWeight: 700, lineHeight: '25px', color: '#1b1a18' }}>
+                  <div style={{ fontSize: 20, fontWeight: 700, lineHeight: '25px', color: '#141414' }}>
                     {challenge.compoundName}
                   </div>
                 </div>
-                <div style={{ background: '#f3f2f2', borderRadius: 8, padding: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                  <EverydayVisual iconKey={challenge.iconKey} size={72} />
-                  <span style={{ fontSize: 12.5, fontWeight: 700, color: '#1b1a18' }}>
+                <div
+                  style={{
+                    background: '#f3f2f2',
+                    borderRadius: 10,
+                    padding: '22px 16px 16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 10,
+                  }}
+                >
+                  <EverydayVisual iconKey={challenge.iconKey} size={68} />
+                  <span style={{ fontSize: 13, fontWeight: 500, color: '#1b1a18' }}>
                     {challenge.everydayName}
                   </span>
                 </div>
@@ -333,40 +857,44 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
             </div>
           )}
 
-          <p style={{ margin: 0, fontSize: 13, lineHeight: '20px', color: '#474643', textAlign: 'center' }}>
-            {challenge.whyMixed}
-          </p>
+          <button
+            type="button"
+            onClick={() => { SFX.click(); setReplayNonce((r) => r + 1); }}
+            className="ua-replay-pill-btn"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <polyline points="3 3 3 8 8 8" />
+            </svg>
+            <span>Putar ulang</span>
+          </button>
 
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button
-              type="button"
-              onClick={() => { SFX.click(); setReplayNonce((r) => r + 1); }}
-              className="ua-nav-tab"
-              style={{ minHeight: 40, fontSize: 13, padding: '6px 14px' }}
-            >
-              Putar Ulang Proses
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="ua-nav-tab"
-              style={{ minHeight: 40, fontSize: 13, padding: '6px 14px' }}
-            >
-              Tutup
-            </button>
+          <div style={{ width: '100%', fontSize: 13.5, lineHeight: '21px', color: '#1b1a18', textAlign: 'left' }}>
+            {challenge.whyMixed}
           </div>
         </div>
 
-        <TactileAmberButton onClick={() => { SFX.click(); onNext(); }}>
-          Pilih Mystery Card Berikutnya
-        </TactileAmberButton>
+        <div className="ua-modal-footer-row">
+          <button
+            type="button"
+            onClick={() => { SFX.click(); onClose(); }}
+            className="ua-modal-ghost-btn"
+          >
+            <span className="ua-modal-ghost-inner">Tutup</span>
+          </button>
+          <TactileAmberButton onClick={() => { SFX.click(); onNext(); }} fullWidth>
+            Next
+          </TactileAmberButton>
+        </div>
       </div>
     </div>
   );
 }
 
-export function CombineChallengePage({ onGoBattle }) {
+export function CombineChallengePage() {
+  const [showTutorial, setShowTutorial] = useState(true);
   const [deckIndices, setDeckIndices] = useState(() => dealMysteryDeck({}));
+  const [revealChallengeIdx, setRevealChallengeIdx] = useState(null);
   const [challengeIdx, setChallengeIdx] = useState(null);
   const [activeSlot, setActiveSlot] = useState(0);
   const [slots, setSlots] = useState(() => makeInitialSlots(0));
@@ -386,16 +914,20 @@ export function CombineChallengePage({ onGoBattle }) {
     };
   }, []);
 
-  const solvedCount = Object.keys(solvedMap).length;
-
-  const openChallenge = (idx) => {
+  const enterChallengeWorkspace = (idx) => {
     SFX.pop((idx % 6) + 5);
+    setRevealChallengeIdx(null);
     setChallengeIdx(idx);
     setActiveSlot(0);
     setSlots(makeInitialSlots(idx));
     setClueOpen(false);
     setFeedbackMsg('');
     setShowSolvedModal(false);
+  };
+
+  const handlePickMysteryCard = (idx) => {
+    SFX.pop((idx % 6) + 5);
+    setRevealChallengeIdx(idx);
   };
 
   const handleShuffleDeck = () => {
@@ -420,70 +952,66 @@ export function CombineChallengePage({ onGoBattle }) {
     }, 960);
   };
 
-  const handleQuickRandomChallenge = () => {
-    const unsolved = COMBINE_CHALLENGES
-      .map((_, idx) => idx)
-      .filter((idx) => idx !== challengeIdx && !solvedMap[COMBINE_CHALLENGES[idx].id]);
-    const fallback = COMBINE_CHALLENGES.map((_, idx) => idx).filter((idx) => idx !== challengeIdx);
-    const pool = unsolved.length > 0 ? unsolved : fallback;
-    const nextIdx = pool[Math.floor(Math.random() * pool.length)] ?? 0;
-    setDiceRollKey((k) => k + 1);
-    openChallenge(nextIdx);
-  };
-
   if (challengeIdx === null) {
     return (
-      <div className="ua-view-enter ua-mystery-stage">
-        <div className="ua-mystery-header ua-card">
-          <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-              <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
+      <>
+        <div className="ua-view-enter ua-mystery-stage">
+          <div className="ua-mystery-header ua-card">
+            <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+              <h2 style={{ margin: '0 0 6px', fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
                 Pilih Mystery Card Kombinasi
               </h2>
-              <span className="ua-mystery-progress-pill">
-                Terpecahkan: {solvedCount}/{COMBINE_CHALLENGES.length}
-              </span>
+              <p style={{ margin: 0, fontSize: 13.5, lineHeight: '20px', color: '#474643' }}>
+                Kocok dek untuk mengacak kombinasi dua unsur, lalu pilih salah satu Mystery Card untuk membuka tantangan senyawanya!
+              </p>
             </div>
-            <p style={{ margin: 0, fontSize: 13.5, lineHeight: '20px', color: '#474643' }}>
-              Kocok dek untuk mengacak kombinasi dua unsur, lalu pilih salah satu Mystery Card untuk memulai misi merakit senyawanya!
-            </p>
+
+            <div className="ua-mystery-actions">
+              <button
+                type="button"
+                onClick={() => { SFX.click(); setShowTutorial(true); }}
+                className="ua-sfx-pill"
+              >
+                Cara Main?
+              </button>
+              <button
+                type="button"
+                onClick={handleShuffleDeck}
+                disabled={isShuffling}
+                className="ua-dice-btn ua-dice-btn-lg"
+              >
+                <span key={diceRollKey} className={diceRollKey > 0 ? 'ua-dice-spin' : ''} style={{ display: 'inline-flex' }}>
+                  <DiceIcon size={17} />
+                </span>
+                <span>{isShuffling ? 'Mengocok...' : 'Kocok Kartu'}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="ua-mystery-actions">
-            <button
-              type="button"
-              onClick={handleShuffleDeck}
-              disabled={isShuffling}
-              className="ua-dice-btn ua-dice-btn-lg"
-            >
-              <span key={diceRollKey} className={diceRollKey > 0 ? 'ua-dice-spin' : ''} style={{ display: 'inline-flex' }}>
-                <DiceIcon size={17} />
-              </span>
-              <span>{isShuffling ? 'Mengocok...' : 'Kocok Kartu'}</span>
-            </button>
-            {solvedCount > 0 && (
-              <TactileAmberButton onClick={() => { SFX.click(); onGoBattle(); }}>
-                Lanjut Atom Battle
-              </TactileAmberButton>
-            )}
-          </div>
-        </div>
-
-        <div className="ua-mystery-grid" role="group" aria-label="Pilihan Mystery Card kombinasi unsur">
-          {deckIndices.map((targetIdx, cardSlot) => {
-            const ch = COMBINE_CHALLENGES[targetIdx];
-            return (
+          <div className="ua-mystery-grid" role="group" aria-label="Pilihan Mystery Card kombinasi unsur">
+            {deckIndices.map((targetIdx, cardSlot) => (
               <MysteryCard
                 key={cardSlot}
                 index={cardSlot}
                 isShuffling={isShuffling}
-                isPreviouslySolved={Boolean(solvedMap[ch.id])}
-                onSelect={() => openChallenge(targetIdx)}
+                onSelect={() => handlePickMysteryCard(targetIdx)}
               />
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </div>
+
+        {showTutorial && (
+          <TutorialCombineModal onClose={() => setShowTutorial(false)} />
+        )}
+
+        {revealChallengeIdx !== null && (
+          <MysteryRevealModal
+            challenge={COMBINE_CHALLENGES[revealChallengeIdx]}
+            onStart={() => enterChallengeWorkspace(revealChallengeIdx)}
+            onClose={() => setRevealChallengeIdx(null)}
+          />
+        )}
+      </>
     );
   }
 
@@ -522,20 +1050,6 @@ export function CombineChallengePage({ onGoBattle }) {
     setSlots((prev) => prev.map((it, idx) => (idx === activeSlot ? fresh[idx] : it)));
   };
 
-  const handleAutoBuildHintedSlot = () => {
-    SFX.pop(8);
-    const target = challenge.slots[activeSlot];
-    const targetEl = ELEMENTS_BY_Z[target.targetZ];
-    setSlots((prev) =>
-      prev.map((it, idx) =>
-        idx === activeSlot
-          ? { protons: target.targetZ, neutrons: targetEl.neutrons, electrons: target.targetZ }
-          : it
-      )
-    );
-    setFeedbackMsg('');
-  };
-
   const handleCheckOrNext = () => {
     if (bothSolved) {
       setSolvedMap((m) => ({ ...m, [challenge.id]: true }));
@@ -571,31 +1085,15 @@ export function CombineChallengePage({ onGoBattle }) {
           >
             ← Pilih Mystery Card
           </button>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-            <span className="ua-mystery-progress-pill">
-              Terpecahkan: {solvedCount}/{COMBINE_CHALLENGES.length}
-            </span>
-            <button
-              type="button"
-              onClick={handleQuickRandomChallenge}
-              className="ua-dice-btn ua-dice-btn-lg"
-            >
-              <span key={diceRollKey} className={diceRollKey > 0 ? 'ua-dice-spin' : ''} style={{ display: 'inline-flex' }}>
-                <DiceIcon size={16} />
-              </span>
-              <span>Acak Kombinasi</span>
-            </button>
-          </div>
         </div>
 
         <div className="ua-combine-eq">
           {[0, 1].map((idx) => {
             const slotTarget = challenge.slots[idx];
-            const builtEl = ELEMENTS_BY_Z[slots[idx].protons];
+            const targetEl = ELEMENTS_BY_Z[slotTarget.targetZ];
+            const targetTheme = CATEGORY_THEMES[targetEl.cat] || CATEGORY_THEMES.unknown;
             const solved = isSlotSolved(idx);
             const isEditing = activeSlot === idx;
-            const badgeTheme = builtEl ? CATEGORY_THEMES[builtEl.cat] : CATEGORY_THEMES.unknown;
 
             return (
               <div key={slotTarget.sym} style={{ display: 'contents' }}>
@@ -606,28 +1104,28 @@ export function CombineChallengePage({ onGoBattle }) {
                   aria-label={`Edit Atom ${idx + 1}: target ${slotTarget.latinName}`}
                 >
                   <div
-                    className="ua-element-square"
-                    style={{ width: 92, height: 92, background: badgeTheme.bg, padding: '8px 10px' }}
+                    className="ua-element-square ua-slot-sq"
+                    style={{
+                      width: 92,
+                      height: 92,
+                      padding: '8px 10px',
+                      background: targetTheme.bg,
+                    }}
                   >
-                    <span style={{ fontSize: 9, fontWeight: 600 }}>{builtEl ? builtEl.z : '?'}</span>
-                    <span style={{ fontSize: 32, fontWeight: 800, lineHeight: '36px' }}>
-                      {builtEl ? builtEl.sym : '?'}
+                    <span className="ua-slot-sq-num" style={{ fontSize: 9, fontWeight: 600 }}>{slotTarget.targetZ}</span>
+                    <span className="ua-slot-sq-sym" style={{ fontSize: 32, fontWeight: 800, lineHeight: '36px' }}>
+                      {slotTarget.sym}
                     </span>
-                    <span style={{ fontSize: 9, fontWeight: 600 }}>{builtEl ? builtEl.latinName : 'Atur Proton'}</span>
+                    <span className="ua-slot-sq-name" style={{ fontSize: 9, fontWeight: 600 }}>{slotTarget.latinName}</span>
                   </div>
 
-                  <div>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: solved ? '#61902c' : '#707070', marginBottom: 2 }}>
-                      {solved ? 'Cocok' : `Target: ${slotTarget.latinName} (#${slotTarget.targetZ})`}
-                    </div>
-                    <div style={{ fontSize: 20, fontWeight: 700, color: '#000', lineHeight: '26px' }}>
-                      {builtEl ? `${builtEl.latinName} (${builtEl.sym}) (#${builtEl.z})` : `Proton ${slots[idx].protons}`}
-                    </div>
+                  <div className="ua-slot-title" style={{ fontSize: 20, fontWeight: 700, color: '#000', lineHeight: '26px' }}>
+                    {slotTarget.latinName} ({slotTarget.sym}) — #{slotTarget.targetZ}
                   </div>
                 </button>
 
                 {idx === 0 && (
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div className="ua-eq-plus" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <img src={FIGMA_ASSETS.plusBigIcon} alt="+" width={36} height={36} />
                   </div>
                 )}
@@ -635,12 +1133,13 @@ export function CombineChallengePage({ onGoBattle }) {
             );
           })}
 
-          <div style={{ display: 'flex', alignItems: 'center', fontSize: 34, fontWeight: 800, padding: '0 4px' }}>
+          <div className="ua-eq-equals" style={{ display: 'flex', alignItems: 'center', fontSize: 34, fontWeight: 800, padding: '0 4px' }}>
             =
           </div>
 
           <div key={challenge.id} className="ua-target-pill-card ua-reveal-pop">
             <div
+              className="ua-target-icon-box"
               style={{
                 background: '#f3f2f2',
                 borderRadius: 14,
@@ -652,15 +1151,15 @@ export function CombineChallengePage({ onGoBattle }) {
               }}
             >
               <EverydayVisual iconKey={challenge.iconKey} size={40} />
-              <span style={{ fontSize: 20, fontWeight: 800, color: '#141414' }}>{challenge.formula}</span>
+              <span className="ua-target-formula" style={{ fontSize: 20, fontWeight: 800, color: '#141414' }}>{challenge.formula}</span>
             </div>
-            <div style={{ fontSize: 22, fontWeight: 800, lineHeight: '28px', color: '#1b1a18' }}>
+            <div className="ua-target-title" style={{ fontSize: 22, fontWeight: 800, lineHeight: '28px', color: '#1b1a18' }}>
               {challenge.compoundName}
             </div>
           </div>
         </div>
 
-        <div className="ua-lab-grid">
+        <div className="ua-lab-grid is-combine">
           <AtomControlPanel
             title={`Combine: Atom ${activeSlot + 1}`}
             protons={curAtom.protons}
@@ -677,7 +1176,7 @@ export function CombineChallengePage({ onGoBattle }) {
             onReset={handleResetSlot}
           />
 
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
+          <div className="ua-combine-right-col" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <ElementFlashcard key={curElement ? curElement.z : 'none'} element={curElement} />
 
@@ -699,22 +1198,7 @@ export function CombineChallengePage({ onGoBattle }) {
                 </button>
                 {clueOpen && (
                   <div className="ua-clue-body">
-                    <p style={{ margin: '0 0 10px' }}>{challenge.hint}</p>
-                    <button
-                      type="button"
-                      onClick={handleAutoBuildHintedSlot}
-                      style={{
-                        background: '#fff',
-                        border: '1px solid #e7a300',
-                        borderRadius: 20,
-                        padding: '4px 12px',
-                        fontSize: 12,
-                        fontWeight: 700,
-                        color: '#6b4b00',
-                      }}
-                    >
-                      Terapkan target {challenge.slots[activeSlot].sym} ke Atom {activeSlot + 1}
-                    </button>
+                    <p style={{ margin: 0 }}>{challenge.hint}</p>
                   </div>
                 )}
               </div>
