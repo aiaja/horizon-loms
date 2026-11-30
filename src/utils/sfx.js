@@ -1,4 +1,6 @@
 let audioCtx = null;
+let bgmBus = null;
+let sfxBus = null;
 let sfxMuted = false;
 let bgmEnabled = true;
 let bgmTimer = null;
@@ -14,12 +16,22 @@ const BGM_BASS = [53, 55, 52, 57];
 
 const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
+const isMobileSpeaker = () => (
+  typeof window !== 'undefined'
+  && window.matchMedia
+  && (window.matchMedia('(max-width: 767px)').matches || window.matchMedia('(pointer: coarse)').matches)
+);
+
 export function isSfxMuted() {
   return sfxMuted;
 }
 
 export function isBgmEnabled() {
   return bgmEnabled;
+}
+
+export function isAudioUnlocked() {
+  return Boolean(audioCtx && audioCtx.state === 'running');
 }
 
 function ensureCtx() {
@@ -29,9 +41,27 @@ function ensureCtx() {
   if (!audioCtx) {
     try {
       audioCtx = new Ctx();
+      //speaker hp sm laptop roll-off frekuensinya beda, jd bgm dilewatin compressor & dikasi boost seimbang biar jelas di dua-duanya
+      const limiter = audioCtx.createDynamicsCompressor();
+      limiter.threshold.setValueAtTime(-12, audioCtx.currentTime);
+      limiter.knee.setValueAtTime(12, audioCtx.currentTime);
+      limiter.ratio.setValueAtTime(3.5, audioCtx.currentTime);
+      limiter.attack.setValueAtTime(0.005, audioCtx.currentTime);
+      limiter.release.setValueAtTime(0.16, audioCtx.currentTime);
+      limiter.connect(audioCtx.destination);
+
+      bgmBus = audioCtx.createGain();
+      sfxBus = audioCtx.createGain();
+      bgmBus.connect(limiter);
+      sfxBus.connect(limiter);
     } catch {
       return null;
     }
+  }
+  if (bgmBus && sfxBus) {
+    const mobile = isMobileSpeaker();
+    bgmBus.gain.setValueAtTime(mobile ? 1.45 : 1.05, audioCtx.currentTime);
+    sfxBus.gain.setValueAtTime(mobile ? 1.45 : 1.25, audioCtx.currentTime);
   }
   if (audioCtx.state === 'suspended') {
     audioCtx.resume().catch(() => {});
@@ -39,7 +69,7 @@ function ensureCtx() {
   return audioCtx;
 }
 
-function playBgmPluck(freq, gainPeak = 0.022, dur = 0.42) {
+function playBgmPluck(freq, gainPeak = 0.115, dur = 0.42, cutoffStart = 2600, cutoffEnd = 960) {
   const ctx = ensureCtx();
   if (!ctx || !bgmEnabled) return;
   try {
@@ -52,8 +82,8 @@ function playBgmPluck(freq, gainPeak = 0.022, dur = 0.42) {
     osc.frequency.setValueAtTime(freq, now);
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1150, now);
-    filter.frequency.exponentialRampToValueAtTime(340, now + dur);
+    filter.frequency.setValueAtTime(cutoffStart, now);
+    filter.frequency.exponentialRampToValueAtTime(cutoffEnd, now + dur);
 
     gain.gain.setValueAtTime(0.0001, now);
     gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.018);
@@ -61,7 +91,7 @@ function playBgmPluck(freq, gainPeak = 0.022, dur = 0.42) {
 
     osc.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(bgmBus || ctx.destination);
     osc.start(now);
     osc.stop(now + dur + 0.03);
   } catch {
@@ -76,11 +106,11 @@ export function startBgmLoop() {
   const tick = () => {
     if (!bgmEnabled) return;
     const note = BGM_MELODY[bgmStep % BGM_MELODY.length];
-    playBgmPluck(midiToFreq(note), 0.02, 0.36);
+    playBgmPluck(midiToFreq(note), 0.115, 0.36, 2600, 960);
 
     if (bgmStep % 8 === 0) {
       const bassNote = BGM_BASS[Math.floor(bgmStep / 8) % BGM_BASS.length];
-      playBgmPluck(midiToFreq(bassNote), 0.024, 0.95);
+      playBgmPluck(midiToFreq(bassNote), 0.125, 0.95, 1350, 520);
     }
     bgmStep = (bgmStep + 1) % BGM_MELODY.length;
   };
@@ -110,6 +140,8 @@ export function toggleSfxMute() {
 export function ensureBgmStarted() {
   if (bgmEnabled && bgmTimer === null) {
     startBgmLoop();
+  } else {
+    ensureCtx();
   }
 }
 
@@ -127,7 +159,7 @@ function tone(freq, duration = 0.08, type = 'sine', gainVal = 0.06, delay = 0) {
     gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sfxBus || ctx.destination);
     osc.start(now);
     osc.stop(now + duration + 0.02);
   } catch {

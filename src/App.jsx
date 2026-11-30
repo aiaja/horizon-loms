@@ -5,24 +5,24 @@ import { TabelLearningPage } from './pages/TabelLearningPage';
 import { AtomLabPage } from './pages/AtomLabPage';
 import { CombineChallengePage } from './pages/CombineChallengePage';
 import { AtomBattlePage } from './pages/AtomBattlePage';
-import { ensureBgmStarted, stopBgmLoop } from './utils/sfx';
+import { ensureBgmStarted, isAudioUnlocked, stopBgmLoop } from './utils/sfx';
 
 export function App() {
   const [page, setPage] = useState('home');
   const [labSeed, setLabSeed] = useState(null);
 
-  //bgm baru jalan pas user klik atau pencet keyboard pertama kali biar ga kena blokir autoplay browser
+  //bgm baru jalan pas user tap atau pencet keyboard biar audio context beneran kebuka di hp
   useEffect(() => {
+    const events = ['pointerdown', 'touchend', 'click', 'keydown'];
     const unlock = () => {
       ensureBgmStarted();
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+      if (isAudioUnlocked()) {
+        events.forEach((ev) => window.removeEventListener(ev, unlock));
+      }
     };
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('keydown', unlock, { passive: true });
+    events.forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
     return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+      events.forEach((ev) => window.removeEventListener(ev, unlock));
       stopBgmLoop();
     };
   }, []);
