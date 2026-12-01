@@ -1,16 +1,69 @@
-# React + Vite
+# UTAK-ATIK
+### Platform Pembelajaran Interaktif Struktur Atom
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<img src="src/assets/utak-atik-tumbnail.png" alt="UTAK-ATIK Thumbnail"/>
 
-Currently, two official plugins are available:
+UTAK-ATIK adalah platform pembelajaran berbasis web yang membantu siswa SMA kelas X memahami konsep dasar struktur atom melalui eksplorasi visual dan aktivitas interaktif.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Gambaran Umum
 
-## React Compiler
+Struktur atom merupakan konsep dasar kimia yang melibatkan partikel dan proses yang tidak dapat diamati secara langsung. UTAK-ATIK menghadirkan empat fitur untuk membantu siswa mengeksplorasi dan menerapkan konsep tersebut:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Table Learning** — Mengeksplorasi unsur dan informasi atomiknya melalui tabel periodik interaktif.
+- **Atom Lab** — Memanipulasi proton, neutron, dan elektron untuk memahami komposisi atom.
+- **Combine Challenge** — Menguji penerapan konsep struktur atom melalui tantangan interaktif.
+- **Atom Battle** — Memperkuat pemahaman melalui latihan soal berbasis permainan.
 
-## Expanding the ESLint configuration
+## Latar Belakang
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Struktur atom menjadi salah satu materi awal yang penting dalam pembelajaran kimia. Namun, konsepnya bersifat abstrak karena siswa perlu memahami partikel penyusun atom yang tidak dapat diamati secara langsung, sekaligus menghubungkan representasi visual, simbol unsur, dan informasi numerik.
+
+Penelitian menunjukkan bahwa siswa dapat memiliki model mental yang tidak konsisten ketika memahami struktur atom ([Zarkadis et al., 2017](https://doi.org/10.1039/C7RP00135E)). Dalam pembelajaran kimia, kemampuan menghubungkan representasi makroskopik, submikroskopik, dan simbolik juga menjadi aspek penting dalam membangun pemahaman konsep ([Taber, 2013](https://doi.org/10.1039/C3RP00012E)).
+
+Berangkat dari kebutuhan tersebut, UTAK-ATIK dikembangkan sebagai media pembelajaran interaktif yang memungkinkan siswa tidak hanya membaca informasi, tetapi juga mengeksplorasi dan berlatih memahami struktur atom.
+
+## Tujuan Pengembangan
+
+UTAK-ATIK bertujuan untuk:
+
+1. Menyediakan media pembelajaran interaktif untuk mengenalkan konsep dasar struktur atom.
+2. Membantu siswa memahami hubungan antara proton, neutron, elektron, nomor atom, dan nomor massa.
+3. Memfasilitasi eksplorasi konsep unsur, isotop, dan ion melalui aktivitas interaktif.
+4. Memberikan ruang latihan untuk menerapkan dan meninjau kembali konsep struktur atom.
+
+## Fitur Utama
+
+### Table Learning
+
+Menyajikan tabel periodik interaktif dengan fitur pencarian, kategori unsur, informasi atomik, dan representasi atom. Siswa dapat mengeksplorasi unsur dan membuka unsur yang dipilih di Atom Lab.
+
+### Atom Lab
+
+Memungkinkan siswa mengubah jumlah proton, neutron, dan elektron untuk mengamati perubahan komposisi serta representasi atom. Misi terbimbing memperkenalkan konsep identitas unsur, isotop, dan ion.
+
+### Combine Challenge
+
+Menghadirkan tantangan interaktif mengenai komposisi atom serta kombinasi unsur atau senyawa. Siswa menyelesaikan tantangan dan memperoleh umpan balik atas jawabannya.
+
+### Atom Battle
+
+Menyediakan latihan soal struktur atom dalam ronde singkat. Siswa memperoleh umpan balik, poin, dan indikator progres untuk membantu meninjau kembali materi.
+
+## Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| React 19 | Membangun antarmuka dan komponen interaktif |
+| React DOM 19 | Merender aplikasi React di browser |
+| JavaScript (ES Modules) dan JSX | Mengelola logika aplikasi dan komponen |
+| Vite 8 | Menyediakan lingkungan pengembangan dan proses build |
+| CSS | Mengatur tampilan dan tata letak |
+| JSON | Menyimpan data unsur, kategori, misi, tantangan, dan soal secara lokal |
+| Plus Jakarta Sans | Tipografi antarmuka melalui Google Fonts |
+
+Aplikasi berjalan di sisi klien (*client-side*) dengan data lokal berbasis JSON dan pengelolaan state pada aplikasi. Implementasi yang didokumentasikan belum menggunakan backend atau API eksternal.
+
+## Referensi
+
+1. N. Zarkadis, G. Papageorgiou, and D. Stamovlasis, “Studying the consistency between and within the student mental models for atomic structure,” *Chemistry Education Research and Practice*, vol. 18, pp. 893–902, 2017. [https://doi.org/10.1039/C7RP00135E](https://doi.org/10.1039/C7RP00135E).
+2. K. S. Taber, “Revisiting the chemistry triplet: Drawing upon the nature of chemical knowledge and the psychology of learning to inform chemistry education,” *Chemistry Education Research and Practice*, vol. 14, no. 2, pp. 156–168, 2013. [https://doi.org/10.1039/C3RP00012E](https://doi.org/10.1039/C3RP00012E).
