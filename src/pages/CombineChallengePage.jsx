@@ -845,8 +845,6 @@ export function CombineChallengePage({
     setChallengeIdx(null);
   };
 
-  const slot0Target = challenge.slots[0];
-  const slot1Target = challenge.slots[1];
   const ctaLabel = bothSolved
     ? isIonic && ionicPhase === 'neutral'
       ? 'Lanjut ke Transfer Ion →'
@@ -868,24 +866,6 @@ export function CombineChallengePage({
           </button>
 
           <AudioControls className="ua-combine-mob-audio" />
-        </div>
-
-        <div className={`ua-phase-strip ${isIonic ? (ionicPhase === 'ion' ? 'is-stage2' : 'is-stage1') : 'is-covalent'}`}>
-          {isIonic ? (
-            <>
-              <span className={`ua-phase-step ${ionicPhase === 'neutral' ? 'is-current' : 'is-done'}`}>
-                1. Atom Netral ({slot0Target.sym} &amp; {slot1Target.sym})
-              </span>
-              <span aria-hidden="true">→</span>
-              <span className={`ua-phase-step ${ionicPhase === 'ion' ? 'is-current' : ''}`}>
-                2. Bentuk Ion ({formatIonBadge(slot0Target.sym, slot0Target.chargeRequired)} + {formatIonBadge(slot1Target.sym, slot1Target.chargeRequired)})
-              </span>
-            </>
-          ) : (
-            <span className="ua-phase-step is-current">
-              Ikatan Kovalen · Sesuaikan jumlah atom ({slot0Target.count}× {slot0Target.sym} + {slot1Target.count}× {slot1Target.sym}) untuk membentuk {challenge.displayFormula}
-            </span>
-          )}
         </div>
 
         <div className="ua-combine-eq">
