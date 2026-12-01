@@ -34,32 +34,32 @@ UTAK-ATIK bertujuan untuk:
 ## Fitur Utama
 
 ### Table Learning
-
+<img src="src/assets/Table-Periodic.png" alt="Table Learning"/>
 Menyajikan tabel periodik interaktif dengan fitur pencarian, kategori unsur, informasi atomik, dan representasi atom. Siswa dapat mengeksplorasi unsur dan membuka unsur yang dipilih di Atom Lab.
 
 ### Atom Lab
-
+<img src="src/assets/Atom-Lab.png" alt="Atom Lab"/>
 Memungkinkan siswa mengubah jumlah proton, neutron, dan elektron untuk mengamati perubahan komposisi serta representasi atom. Misi terbimbing memperkenalkan konsep identitas unsur, isotop, dan ion.
 
 ### Combine Challenge
-
+<img src="src/assets/Combine-Challenge.png" alt="Combine Challenge"/>
 Menghadirkan tantangan interaktif mengenai komposisi atom serta kombinasi unsur atau senyawa. Siswa menyelesaikan tantangan dan memperoleh umpan balik atas jawabannya.
 
 ### Atom Battle
-
+<img src="src/assets/Atom-Battle.png" alt="Atom Battle"/>
 Menyediakan latihan soal struktur atom dalam ronde singkat. Siswa memperoleh umpan balik, poin, dan indikator progres untuk membantu meninjau kembali materi.
 
 ## Teknologi yang Digunakan
 
-| Teknologi | Kegunaan |
-|---|---|
-| React 19 | Membangun antarmuka dan komponen interaktif |
-| React DOM 19 | Merender aplikasi React di browser |
-| JavaScript (ES Modules) dan JSX | Mengelola logika aplikasi dan komponen |
-| Vite 8 | Menyediakan lingkungan pengembangan dan proses build |
-| CSS | Mengatur tampilan dan tata letak |
-| JSON | Menyimpan data unsur, kategori, misi, tantangan, dan soal secara lokal |
-| Plus Jakarta Sans | Tipografi antarmuka melalui Google Fonts |
+| Logo | Teknologi | Kegunaan |
+| :---: |---|---|
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="48" height="48" alt="React" /> | React 19 | Membangun antarmuka dan komponen interaktif |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" width="48" height="48" alt="React DOM" /> | React DOM 19 | Merender aplikasi React di browser |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="48" height="48" alt="JavaScript" /> | JavaScript (ES Modules) dan JSX | Mengelola logika aplikasi dan komponen |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" width="48" height="48" alt="Vite" /> | Vite 8 | Menyediakan lingkungan pengembangan dan proses build |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" width="48" height="48" alt="CSS" /> | CSS | Mengatur tampilan dan tata letak |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/json/json-original.svg" width="48" height="48" alt="JSON" /> | JSON | Menyimpan data unsur, kategori, misi, tantangan, dan soal secara lokal |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" width="48" height="48" alt="Google Fonts" /> | Plus Jakarta Sans | Tipografi antarmuka melalui Google Fonts |
 
 Aplikasi berjalan di sisi klien (*client-side*) dengan data lokal berbasis JSON dan pengelolaan state pada aplikasi. Implementasi yang didokumentasikan belum menggunakan backend atau API eksternal.
 
