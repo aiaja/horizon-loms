@@ -285,7 +285,7 @@ export function AtomBattlePage({
   return (
     <div className="ua-battle-grid ua-view-enter">
       <div className="ua-card" style={{ position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
-        <ParticleBurst burstKey={burstKey} />
+        {finished && <ParticleBurst burstKey={burstKey} />}
         {floatingPts && (
           <div key={floatingPts.id} className="ua-float-score">
             {floatingPts.val} pts
