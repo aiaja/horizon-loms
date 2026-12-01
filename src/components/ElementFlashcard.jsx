@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CATEGORY_THEMES } from '../data/categories';
-import { getElectronShells } from '../utils/chemistry';
+import { getReferenceIsotopeInfo, getValenceInfo } from '../utils/chemistry';
 import { EverydayVisual } from './EverydayVisual';
 import { SFX } from '../utils/sfx';
 
@@ -38,8 +38,12 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
 
   const theme = CATEGORY_THEMES[element.cat] || CATEGORY_THEMES.unknown;
   const headerInk = isDarkSurface(theme.bg) || element.cat === 'metalloid' ? '#ffffff' : '#1b1a18';
-  const activeShells = Array.isArray(shells) ? shells : getElectronShells(element.z, element.z);
-  const valence = activeShells[activeShells.length - 1] || 0;
+  const activeElectrons = Array.isArray(shells)
+    ? shells.reduce((acc, n) => acc + n, 0)
+    : element.z;
+  const valenceInfo = getValenceInfo(element.z, activeElectrons, element);
+  const activeShells = Array.isArray(shells) ? shells : valenceInfo.shells;
+  const refIso = getReferenceIsotopeInfo(element);
 
   const handleMouseMove = (e) => {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -105,9 +109,15 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
         <div>
           <strong>Konfigurasi Kulit:</strong> {activeShells.length > 0 ? `(${activeShells.join(', ')})` : '0 e⁻'}
         </div>
-        <div><strong>Elektron Valensi:</strong> {valence} e⁻ terluar</div>
-        <div><strong>Massa Atom:</strong> ≈ {element.mass} u</div>
-        <div><strong>Posisi:</strong> Periode {element.period}, Gol. {element.group}</div>
+        <div>
+          <strong>Elektron Valensi:</strong> {valenceInfo.detailValue}
+        </div>
+        <div>
+          <strong>Massa Atom:</strong> ≈ {refIso.massNumber} u ({refIso.labelId})
+        </div>
+        <div>
+          <strong>Posisi:</strong> Periode {element.period}, Gol. {element.group} (blok-{valenceInfo.block})
+        </div>
       </div>
 
       <div className="ua-flashcard-back-hint" style={{ color: headerInk }}>

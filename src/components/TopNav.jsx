@@ -1,4 +1,5 @@
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
+import { useLearningState } from '../context/useLearningState';
 import { SFX } from '../utils/sfx';
 import { AudioControls } from './AudioControls';
 import { MiniTableIcon } from './MascotHead';
@@ -8,6 +9,12 @@ const TABS = [
   { id: 'lab', label: 'Atom Lab' },
   { id: 'combine', label: 'Combine Challenge' },
   { id: 'battle', label: 'Atom Battle' },
+];
+
+const GRADE_PILLS = [
+  { id: 'all', label: 'Semua' },
+  { id: '9', label: 'IX' },
+  { id: '10', label: 'X' },
 ];
 
 function renderTabIcon(id) {
@@ -41,6 +48,8 @@ function renderTabIcon(id) {
 }
 
 export function TopNav({ page, onNavigate }) {
+  const ls = useLearningState();
+
   if (page === 'home') return null;
 
   const handleNav = (id) => {
@@ -81,6 +90,27 @@ export function TopNav({ page, onNavigate }) {
           })}
         </div>
       </nav>
+
+      {ls && (
+        <div className="ua-topnav-study">
+          <div className="ua-grade-seg" role="group" aria-label="Pilih fokus jenjang belajar">
+            {GRADE_PILLS.map((g) => {
+              const active = ls.gradeMode === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => { SFX.click(); ls.setGradeMode(g.id); }}
+                  className={`ua-grade-seg-btn ${active ? 'is-active' : ''}`}
+                  aria-pressed={active}
+                >
+                  {g.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <AudioControls />
     </div>
