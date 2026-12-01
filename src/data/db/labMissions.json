@@ -1,9 +1,49 @@
 {
   "missions": [
-    { "key": "liToBe", "text": "Ubah Litium (#3) menjadi Berilium (#4) dengan mengubah Proton." },
-    { "key": "hydrogen", "text": "Bangun atom Hidrogen netral (1 Proton, 1 Elektron)." },
-    { "key": "isotope", "text": "Bandingkan dua isotop dari unsur yang sama (ubah Neutron)." },
-    { "key": "naIon", "text": "Buat ion positif Natrium (Na+) dengan elektron lebih sedikit." }
+    {
+      "key": "liToBe",
+      "grade": "9",
+      "text": "Ubah Litium (#3) menjadi Berilium (#4) dengan mengubah Proton.",
+      "instruction": "Mulai dari Litium (3 Proton), lalu ubah Proton menjadi 4 untuk membentuk unsur Berilium.",
+      "hints": [
+        "Identitas suatu unsur ditentukan oleh jumlah Proton, bukan Neutron maupun Elektron.",
+        "Pilih Litium (Li) di mini tabel periodik, lalu tekan +1x pada kontrol Proton.",
+        "Untuk Berilium stabil (Be-9): 4 Proton, 5 Neutron (Be-8 dengan 4n juga dikenal tapi tidak stabil), dan 4 Elektron."
+      ]
+    },
+    {
+      "key": "hydrogen",
+      "grade": "9",
+      "text": "Bangun atom Hidrogen netral (1 Proton, 1 Elektron).",
+      "instruction": "Atur Proton = 1, Elektron = 1, dan jumlah Neutron yang dikenal di alam (0, 1, atau 2).",
+      "hints": [
+        "Atom netral memiliki jumlah Proton (+) sama dengan jumlah Elektron (−).",
+        "Gunakan mode Kurang atau pilih H di mini tabel periodik agar cepat menuju Z = 1.",
+        "Konfigurasi standar Hidrogen (¹H): 1 Proton, 0 Neutron, dan 1 Elektron."
+      ]
+    },
+    {
+      "key": "isotope",
+      "grade": "9",
+      "text": "Bandingkan dua isotop valid dari unsur yang sama (ubah Neutron).",
+      "instruction": "Pertahankan Proton pada satu unsur, lalu ubah Neutron ke isotop lain yang dikenal/stabil.",
+      "hints": [
+        "Isotop adalah atom unsur yang sama (Proton sama) tetapi jumlah Neutronnya berbeda.",
+        "Ubah Neutron (+1x atau −1x) pada unsur pilihanmu ke angka isotop nyata—neutron ekstrem tidak dianggap isotop valid.",
+        "Contoh valid: Magnesium (12n ↔ 13n atau 14n), Karbon (6n ↔ 7n), atau Klorin (18n ↔ 20n)."
+      ]
+    },
+    {
+      "key": "naIon",
+      "grade": "10",
+      "text": "Buat ion positif Natrium (Na⁺) dengan tepat 10 Elektron.",
+      "instruction": "Pilih Natrium (11 Proton) dan lepaskan tepat 1 elektron hingga menjadi Na⁺ (10 Elektron).",
+      "hints": [
+        "Ion Na⁺ bermuatan +1 karena kehilangan tepat 1 elektron dari Natrium netral (11 e⁻ → 10 e⁻).",
+        "Pilih Natrium (Na, #11) di mini tabel, lalu klik −1x pada Elektron atau klik elektron terluar di orbit!",
+        "Konfigurasi valid Na⁺: 11 Proton, 12 Neutron, dan tepat 10 Elektron (9 Elektron adalah Na²⁺, bukan Na⁺)."
+      ]
+    }
   ],
   "popularLabZs": [1, 2, 3, 6, 8, 11, 12, 14, 17, 19, 20, 25, 26, 29, 47, 53, 79, 82],
   "tableSpotlights": [

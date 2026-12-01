@@ -2,6 +2,9 @@
   {
     "id": "q1",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Identitas Unsur",
     "prompt": "Identitas suatu unsur ditentukan oleh jumlah ...",
     "options": [
       "neutron",
@@ -11,11 +14,21 @@
       "kulit atom"
     ],
     "correctIndex": 3,
-    "explanation": "Jumlah proton = nomor atom, dan itulah yang membedakan satu unsur dari unsur lain. Neutron menentukan isotop, elektron menentukan muatan."
+    "explanation": "Jumlah proton = nomor atom, dan itulah yang membedakan satu unsur dari unsur lain. Neutron menentukan isotop, elektron menentukan muatan.",
+    "optionFeedback": [
+      "Neutron menentukan variasi isotop dari unsur yang sama, bukan jenis unsurnya.",
+      "Elektron dapat lepas/ditangkap membentuk ion tanpa mengubah jenis unsurnya.",
+      "Nukleon adalah jumlah total proton + neutron (nomor massa), bukan identitas unsur tunggal.",
+      null,
+      "Jumlah kulit menunjukkan periode, bukan penentu tunggal identitas unsur."
+    ]
   },
   {
     "id": "q2",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Identitas Unsur",
     "prompt": "Nomor atom Na = 11. Jumlah proton dalam satu atom Na adalah ...",
     "options": [
       "9",
@@ -25,11 +38,21 @@
       "22"
     ],
     "correctIndex": 2,
-    "explanation": "Nomor atom = jumlah proton, jadi 11."
+    "explanation": "Nomor atom = jumlah proton, jadi 11.",
+    "optionFeedback": [
+      "9 adalah nomor atom Fluorin, bukan Natrium.",
+      "10 adalah jumlah elektron ion Na⁺, bukan jumlah protonnya.",
+      null,
+      "12 adalah jumlah neutron rata-rata/referensi pada ²³Na, bukan jumlah proton.",
+      "22 adalah kira-kira dua kali nomor atom, bukan nomor atom Na."
+    ]
   },
   {
     "id": "q3",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Identitas Unsur",
     "prompt": "Atom netral yang memiliki 17 proton adalah unsur ...",
     "options": [
       "Klor",
@@ -39,11 +62,21 @@
       "Brom"
     ],
     "correctIndex": 0,
-    "explanation": "Z = 17 adalah Klor (Cl)."
+    "explanation": "Z = 17 adalah Klor (Cl).",
+    "optionFeedback": [
+      null,
+      "Fluor memiliki nomor atom Z = 9 (9 proton).",
+      "Argon memiliki nomor atom Z = 18 (18 proton).",
+      "Belerang (S) memiliki nomor atom Z = 16.",
+      "Brom (Br) memiliki nomor atom Z = 35."
+    ]
   },
   {
     "id": "q4",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Notasi Nuklida",
     "prompt": "Pada notasi ²⁷₁₃Al, nomor atom dan nomor massa berturut-turut adalah ...",
     "options": [
       "27 dan 13",
@@ -53,11 +86,21 @@
       "13 dan 27"
     ],
     "correctIndex": 4,
-    "explanation": "Pada notasi ᴬ_Z X, angka bawah adalah nomor atom (13) dan angka atas adalah nomor massa (27)."
+    "explanation": "Pada notasi ᴬ_Z X, angka bawah adalah nomor atom (13) dan angka atas adalah nomor massa (27).",
+    "optionFeedback": [
+      "Urutannya terbalik: 27 adalah nomor massa (atas), sedangkan 13 adalah nomor atom (bawah).",
+      "14 adalah jumlah neutron (27 − 13), bukan nomor atom.",
+      "13 adalah nomor atom, tetapi 14 adalah jumlah neutron, bukan nomor massa.",
+      "27 adalah nomor massa dan 14 adalah jumlah neutron; pertanyaan meminta nomor atom lalu nomor massa.",
+      null
+    ]
   },
   {
     "id": "q5",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Identitas Unsur",
     "prompt": "Unsur dengan nomor atom 6 adalah ...",
     "options": [
       "Boron",
@@ -67,11 +110,21 @@
       "Berilium"
     ],
     "correctIndex": 1,
-    "explanation": "Z = 6 adalah Karbon."
+    "explanation": "Z = 6 adalah Karbon.",
+    "optionFeedback": [
+      "Boron bernomor atom 5.",
+      null,
+      "Nitrogen bernomor atom 7.",
+      "Oksigen bernomor atom 8.",
+      "Berilium bernomor atom 4."
+    ]
   },
   {
     "id": "q6",
     "trackId": "proton",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Letak Unsur Periodik",
     "prompt": "Atom Ca memiliki 20 proton. Letak Ca dalam tabel periodik adalah ...",
     "options": [
       "periode 3, golongan IIA",
@@ -81,11 +134,21 @@
       "periode 4, golongan VIA"
     ],
     "correctIndex": 2,
-    "explanation": "(1) Konfigurasi Ca (Z = 20): 2.8.8.2. (2) Jumlah kulit 4, jadi periode 4. (3) Elektron valensi 2, jadi golongan IIA."
+    "explanation": "(1) Konfigurasi Ca (Z = 20): 2.8.8.2. (2) Jumlah kulit 4, jadi periode 4. (3) Elektron valensi 2, jadi golongan IIA.",
+    "optionFeedback": [
+      "Konfigurasi 2.8.8.2 memiliki 4 kulit sehingga berada di periode 4, bukan periode 3.",
+      "Ca berada di blok-s (golongan utama IIA), bukan transisi golongan IIB.",
+      null,
+      "Elektron valensinya 2 (IIA), sedangkan VIIIA adalah gas mulia bervalensi 8.",
+      "Golongan VIA memiliki 6 elektron valensi, sedangkan Ca hanya 2."
+    ]
   },
   {
     "id": "q7",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Konsep Isotop",
     "prompt": "Dua atom memiliki jumlah proton sama, tetapi jumlah neutronnya berbeda. Kedua atom tersebut adalah ...",
     "options": [
       "dua unsur yang berbeda",
@@ -95,11 +158,21 @@
       "isomer"
     ],
     "correctIndex": 3,
-    "explanation": "Proton sama berarti unsur sama. Neutron berbeda berarti nomor massa berbeda, dan itu definisi isotop."
+    "explanation": "Proton sama berarti unsur sama. Neutron berbeda berarti nomor massa berbeda, dan itu definisi isotop.",
+    "optionFeedback": [
+      "Proton yang sama selalu berarti unsur kimia yang sama.",
+      "Isobar memiliki nomor massa (proton + neutron) yang sama dengan proton berbeda.",
+      "Isoton memiliki jumlah neutron yang sama, bukan proton yang sama.",
+      null,
+      "Isomer adalah istilah senyawa berumus molekul sama dengan struktur berbeda."
+    ]
   },
   {
     "id": "q8",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "menengah",
+    "competency": "Notasi Nuklida",
     "prompt": "Atom netral memiliki nomor massa 40 dan 22 neutron. Atom tersebut adalah (Z: Cl=17, Ar=18, K=19, Ca=20, Sc=21) ...",
     "options": [
       "Cl",
@@ -109,11 +182,21 @@
       "Sc"
     ],
     "correctIndex": 1,
-    "explanation": "p = A − n = 40 − 22 = 18. Z = 18 adalah Ar."
+    "explanation": "p = A − n = 40 − 22 = 18. Z = 18 adalah Ar.",
+    "optionFeedback": [
+      "Cl bernomor atom 17; jika A = 40 maka neutronnya 23.",
+      null,
+      "K bernomor atom 19; dengan A = 40 neutronnya 21, bukan 22.",
+      "Ca bernomor atom 20; A = 40 memberi 20 neutron.",
+      "Sc bernomor atom 21; A = 40 memberi 19 neutron."
+    ]
   },
   {
     "id": "q9",
     "trackId": "proton",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Sistem Periodik",
     "prompt": "Tabel periodik modern disusun berdasarkan kenaikan ...",
     "options": [
       "nomor atom",
@@ -123,11 +206,21 @@
       "keelektronegatifan"
     ],
     "correctIndex": 0,
-    "explanation": "Moseley menunjukkan bahwa nomor atom (jumlah proton) adalah dasar pengurutan yang tepat, bukan massa atom."
+    "explanation": "Moseley menunjukkan bahwa nomor atom (jumlah proton) adalah dasar pengurutan yang tepat, bukan massa atom.",
+    "optionFeedback": [
+      null,
+      "Mendeleev dulu memakai massa atom, tetapi menimbulkan anomali (seperti Te dan I); sistem modern memakai nomor atom.",
+      "Jumlah neutron berbeda antar-isotop sehingga tidak unik mengurutkan unsur.",
+      "Jari-jari atom adalah sifat periodik hasil struktur kulit, bukan dasar pengurutan tabel.",
+      "Keelektronegatifan juga merupakan sifat periodik, bukan nomor urut tabel."
+    ]
   },
   {
     "id": "q10",
     "trackId": "proton",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Ion & Identitas Unsur",
     "prompt": "Ion X³⁺ memiliki jumlah elektron yang sama dengan atom Ne (Z = 10). Jumlah proton atom X adalah ...",
     "options": [
       "3",
@@ -137,11 +230,21 @@
       "13"
     ],
     "correctIndex": 4,
-    "explanation": "X³⁺ memiliki 10 elektron, artinya melepas 3 elektron. Atom netralnya memiliki 10 + 3 = 13 elektron, sehingga proton = 13 (Al)."
+    "explanation": "X³⁺ memiliki 10 elektron, artinya melepas 3 elektron. Atom netralnya memiliki 10 + 3 = 13 elektron, sehingga proton = 13 (Al).",
+    "optionFeedback": [
+      "3 hanya angka muatan ion (+3), bukan jumlah proton atom X.",
+      "7 didapat jika salah mengurangkan 10 − 3; kation +3 terbentuk karena melepas 3 elektron dari atom netral.",
+      "10 adalah jumlah elektron ion X³⁺, bukan jumlah proton atom X.",
+      "11 menghasilkan ion +1 untuk menyamai 10 elektron, bukan +3.",
+      null
+    ]
   },
   {
     "id": "q11",
     "trackId": "proton",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Letak Unsur Periodik",
     "prompt": "Unsur P terletak pada periode 3 golongan VIIA. Unsur Q memiliki 3 proton lebih banyak daripada P. Unsur Q adalah (Z: Ar=18, K=19, Ca=20, Sc=21, Ti=22) ...",
     "options": [
       "Ar",
@@ -151,11 +254,21 @@
       "Ti"
     ],
     "correctIndex": 2,
-    "explanation": "(1) P di periode 3 golongan VIIA berkonfigurasi 2.8.7, jadi Z = 17 (Cl). (2) Q = 17 + 3 = 20, yaitu Ca."
+    "explanation": "(1) P di periode 3 golongan VIIA berkonfigurasi 2.8.7, jadi Z = 17 (Cl). (2) Q = 17 + 3 = 20, yaitu Ca.",
+    "optionFeedback": [
+      "Ar bernomor atom 18 (hanya +1 dari Cl = 17).",
+      "K bernomor atom 19 (hanya +2 dari Cl = 17).",
+      null,
+      "Sc bernomor atom 21 (+4 dari Cl = 17).",
+      "Ti bernomor atom 22 (+5 dari Cl = 17)."
+    ]
   },
   {
     "id": "q12",
     "trackId": "proton",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Ion & Letak Periodik",
     "prompt": "Ion X²⁻ memiliki 18 elektron. Pernyataan yang benar tentang atom X netral adalah ...",
     "options": [
       "16 proton, periode 3, golongan VIA",
@@ -165,11 +278,21 @@
       "18 proton, golongan VIIIA"
     ],
     "correctIndex": 0,
-    "explanation": "(1) X²⁻ berarti X menerima 2 elektron. (2) Elektron atom netral = 18 − 2 = 16, sehingga proton = 16. (3) Konfigurasi 2.8.6 berarti periode 3, golongan VIA (S)."
+    "explanation": "(1) X²⁻ berarti X menerima 2 elektron. (2) Elektron atom netral = 18 − 2 = 16, sehingga proton = 16. (3) Konfigurasi 2.8.6 berarti periode 3, golongan VIA (S).",
+    "optionFeedback": [
+      null,
+      "18 adalah elektron ion X²⁻; atom netral X punya 18 − 2 = 16 proton.",
+      "X²⁻ bermakna atom menangkap 2 elektron (bukan melepas), jadi protonnya 18 − 2 = 16, bukan 20.",
+      "Konfigurasi 2.8.6 memiliki 3 kulit sehingga terletak di periode 3, bukan periode 2.",
+      "18 adalah elektron ionik seperti Ar, sedangkan unsur netral X berproton 16."
+    ]
   },
   {
     "id": "q13",
     "trackId": "neutron",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Menghitung Neutron",
     "prompt": "Jumlah neutron dihitung dengan rumus (A = nomor massa, Z = nomor atom) ...",
     "options": [
       "A + Z",
@@ -179,11 +302,21 @@
       "A − Z"
     ],
     "correctIndex": 4,
-    "explanation": "Nomor massa adalah jumlah proton + neutron, sehingga neutron n = A − Z."
+    "explanation": "Nomor massa adalah jumlah proton + neutron, sehingga neutron n = A − Z.",
+    "optionFeedback": [
+      "A + Z menjumlahkan massa dengan proton, tidak memberi jumlah neutron.",
+      "Z − A akan menghasilkan angka negatif karena nomor massa A ≥ Z.",
+      "A × Z tidak memiliki arti fisis untuk partikel inti.",
+      "A ÷ Z bukan rumus jumlah neutron.",
+      null
+    ]
   },
   {
     "id": "q14",
     "trackId": "neutron",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Menghitung Neutron",
     "prompt": "Jumlah neutron pada ³⁵₁₇Cl adalah ...",
     "options": [
       "17",
@@ -193,11 +326,21 @@
       "52"
     ],
     "correctIndex": 1,
-    "explanation": "n = A − Z = 35 − 17 = 18."
+    "explanation": "n = A − Z = 35 − 17 = 18.",
+    "optionFeedback": [
+      "17 adalah nomor atom (jumlah proton), bukan jumlah neutron.",
+      null,
+      "19 bukan selisih 35 − 17.",
+      "35 adalah nomor massa (proton + neutron).",
+      "52 adalah hasil penjumlahan 35 + 17 (A + Z), bukan A − Z."
+    ]
   },
   {
     "id": "q15",
     "trackId": "neutron",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Konsep Isotop",
     "prompt": "Isotop adalah atom-atom yang memiliki ...",
     "options": [
       "nomor massa sama, nomor atom berbeda",
@@ -207,11 +350,21 @@
       "nomor atom dan nomor massa sama"
     ],
     "correctIndex": 3,
-    "explanation": "Isotop: Z sama, A berbeda. Opsi pertama adalah isobar, opsi kedua adalah isoton."
+    "explanation": "Isotop: Z sama, A berbeda. Opsi pertama adalah isobar, opsi kedua adalah isoton.",
+    "optionFeedback": [
+      "Nomor massa sama dengan nomor atom berbeda adalah isobar, bukan isotop.",
+      "Jumlah neutron sama dengan proton berbeda disebut isoton.",
+      "Perbedaan jumlah elektron saja membentuk ion, bukan syarat utama isotop.",
+      null,
+      "Jika nomor atom dan nomor massa sama, keduanya identik dan neutronnya pun sama."
+    ]
   },
   {
     "id": "q16",
     "trackId": "neutron",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Konsep Isotop",
     "prompt": "¹²₆C dan ¹⁴₆C berbeda dalam jumlah ...",
     "options": [
       "proton",
@@ -221,11 +374,21 @@
       "elektron valensi"
     ],
     "correctIndex": 2,
-    "explanation": "Proton keduanya 6, sedangkan neutronnya 6 dan 8."
+    "explanation": "Proton keduanya 6, sedangkan neutronnya 6 dan 8.",
+    "optionFeedback": [
+      "Keduanya sama-sama Karbon (Z = 6), sehingga jumlah protonnya sama.",
+      "Dalam keadaan atom netral, jumlah elektronnya sama-sama 6.",
+      null,
+      "Angka bawah keduanya sama-sama 6 (nomor atom sama).",
+      "Karena Z sama (6), konfigurasi elektron valensi atom netralnya pun sama (4 e⁻)."
+    ]
   },
   {
     "id": "q17",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Isotop, Isobar & Isoton",
     "prompt": "Pasangan atom yang merupakan isoton adalah ...",
     "options": [
       "³¹₁₅P dan ³²₁₆S",
@@ -235,11 +398,21 @@
       "¹₁H dan ²₁H"
     ],
     "correctIndex": 0,
-    "explanation": "Isoton berarti neutron sama. ³¹P: 31 − 15 = 16 dan ³²S: 32 − 16 = 16, jadi sama. Pasangan C-12/C-14, Cl-35/Cl-37, dan H-1/H-2 adalah isotop (Z sama), sedangkan C-14/N-14 adalah isobar (A sama)."
+    "explanation": "Isoton berarti neutron sama. ³¹P: 31 − 15 = 16 dan ³²S: 32 − 16 = 16, jadi sama. Pasangan C-12/C-14, Cl-35/Cl-37, dan H-1/H-2 adalah isotop (Z sama), sedangkan C-14/N-14 adalah isobar (A sama).",
+    "optionFeedback": [
+      null,
+      "¹⁴C dan ¹⁴N memiliki nomor massa sama (14), sehingga disebut isobar (neutron 8 vs 7).",
+      "¹²C dan ¹⁴C memiliki nomor atom sama (6), yaitu isotop (neutron 6 vs 8).",
+      "³⁵Cl dan ³⁷Cl sama-sama berklor Z = 17, yaitu isotop (neutron 18 vs 20).",
+      "¹H dan ²H sama-sama Hidrogen (Z = 1), yaitu isotop (neutron 0 vs 1)."
+    ]
   },
   {
     "id": "q18",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "dasar",
+    "competency": "Isotop, Isobar & Isoton",
     "prompt": "⁴⁰₁₉K dan ⁴⁰₂₀Ca merupakan pasangan ...",
     "options": [
       "isotop",
@@ -249,11 +422,21 @@
       "alotrop"
     ],
     "correctIndex": 3,
-    "explanation": "A sama (40) tetapi Z berbeda (19 dan 20), jadi isobar."
+    "explanation": "A sama (40) tetapi Z berbeda (19 dan 20), jadi isobar.",
+    "optionFeedback": [
+      "Isotop harus memiliki nomor atom Z sama; di sini 19 ≠ 20.",
+      "Isoton harus memiliki jumlah neutron sama; di sini ⁴⁰K (21n) ≠ ⁴⁰Ca (20n).",
+      "Isomer berlaku pada struktur senyawa/inti, bukan pasangan unsur berbeda A sama.",
+      null,
+      "Alotrop adalah bentuk struktur berbeda dari unsur yang sama (mis. grafit & intan)."
+    ]
   },
   {
     "id": "q19",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Massa Atom Relatif (Ar)",
     "prompt": "Klor di alam terdiri atas ³⁵Cl (75%) dan ³⁷Cl (25%). Massa atom relatif (Ar) Cl adalah ...",
     "options": [
       "35,0",
@@ -263,11 +446,21 @@
       "37,0"
     ],
     "correctIndex": 1,
-    "explanation": "Ar = (75 × 35 + 25 × 37) / 100 = (2625 + 925) / 100 = 35,5."
+    "explanation": "Ar = (75 × 35 + 25 × 37) / 100 = (2625 + 925) / 100 = 35,5.",
+    "optionFeedback": [
+      "35,0 hanya massa ³⁵Cl saja, mengabaikan 25% isotop ³⁷Cl.",
+      null,
+      "36,0 adalah rata-rata biasa (35 + 37)/2 tanpa bobot kelimpahan 75% vs 25%.",
+      "36,5 terjadi jika bobot kelimpahan tertukar (25% × 35 + 75% × 37).",
+      "37,0 hanya massa isotop ³⁷Cl saja."
+    ]
   },
   {
     "id": "q20",
     "trackId": "neutron",
+    "grade": "9",
+    "difficulty": "menengah",
+    "competency": "Menghitung Partikel Inti",
     "prompt": "Atom X memiliki neutron 3 lebih banyak daripada proton, dan nomor massanya 27. Unsur X adalah (Z: Ne=10, Na=11, Mg=12, Al=13, Si=14) ...",
     "options": [
       "Na",
@@ -277,11 +470,21 @@
       "Mg"
     ],
     "correctIndex": 4,
-    "explanation": "Misal p = x, maka n = x + 3. A = p + n = 2x + 3 = 27, sehingga x = 12 (Mg)."
+    "explanation": "Misal p = x, maka n = x + 3. A = p + n = 2x + 3 = 27, sehingga x = 12 (Mg).",
+    "optionFeedback": [
+      "Na (Z = 11) + 14n hanya memberi A = 25, dan selisihnya belum 3 dengan A=27.",
+      "Si (Z = 14) ber-A = 27 hanya punya 13 neutron (lebih sedikit dari proton).",
+      "Ne (Z = 10) ber-A = 27 akan memiliki 17 neutron (selisih 7).",
+      "Al (Z = 13) ber-A = 27 memiliki 14 neutron (hanya lebih 1 dari proton).",
+      null
+    ]
   },
   {
     "id": "q21",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Massa Atom Relatif (Ar)",
     "prompt": "Magnesium terdiri atas ²⁴Mg (79%), ²⁵Mg (10%), dan ²⁶Mg (11%). Ar Mg adalah ...",
     "options": [
       "24,0",
@@ -291,11 +494,21 @@
       "25,0"
     ],
     "correctIndex": 2,
-    "explanation": "Ar = (79×24 + 10×25 + 11×26) / 100 = (1896 + 250 + 286) / 100 = 24,32 ≈ 24,3."
+    "explanation": "Ar = (79×24 + 10×25 + 11×26) / 100 = (1896 + 250 + 286) / 100 = 24,32 ≈ 24,3.",
+    "optionFeedback": [
+      "24,0 mengabaikan keberadaan isotop ²⁵Mg (10%) dan ²⁶Mg (11%).",
+      "24,1 terlalu kecil karena kontribusi ²⁶Mg belum diperhitungkan penuh.",
+      null,
+      "24,5 terlalu tinggi karena memberi bobot berlebih pada isotop lebih berat.",
+      "25,0 adalah rata-rata sederhana (24 + 25 + 26)/3 tanpa bobot kelimpahan."
+    ]
   },
   {
     "id": "q22",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Massa Atom Relatif (Ar)",
     "prompt": "Boron memiliki dua isotop, ¹⁰B dan ¹¹B, dengan Ar = 10,8. Kelimpahan ¹¹B di alam adalah ...",
     "options": [
       "10%",
@@ -305,11 +518,21 @@
       "90%"
     ],
     "correctIndex": 3,
-    "explanation": "Misal ¹¹B = x%, maka ¹⁰B = (100 − x)%. (10(100 − x) + 11x) / 100 = 10,8, maka 1000 + x = 1080, sehingga x = 80."
+    "explanation": "Misal ¹¹B = x%, maka ¹⁰B = (100 − x)%. (10(100 − x) + 11x) / 100 = 10,8, maka 1000 + x = 1080, sehingga x = 80.",
+    "optionFeedback": [
+      "Jika ¹¹B hanya 10%, Ar Boron akan mendekati 10,1, bukan 10,8.",
+      "20% adalah kelimpahan ¹⁰B, bukan ¹¹B.",
+      "Jika ¹¹B 40%, Ar Boron akan bernilai 10,4.",
+      null,
+      "Jika ¹¹B 90%, Ar Boron akan menjadi 10,9."
+    ]
   },
   {
     "id": "q23",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Massa Nuklida & Ion",
     "prompt": "Ion X³⁺ memiliki 10 elektron dan 14 neutron. Nomor massa X adalah ...",
     "options": [
       "27",
@@ -319,11 +542,21 @@
       "30"
     ],
     "correctIndex": 0,
-    "explanation": "(1) X³⁺ memiliki 10 elektron, jadi atom netral memiliki 13 elektron dan p = 13. (2) A = p + n = 13 + 14 = 27."
+    "explanation": "(1) X³⁺ memiliki 10 elektron, jadi atom netral memiliki 13 elektron dan p = 13. (2) A = p + n = 13 + 14 = 27.",
+    "optionFeedback": [
+      null,
+      "23 didapat jika salah memakai 10 elektron + 13? atau salah menghitung proton netral.",
+      "24 berasal dari 10 elektron + 14 neutron (lupa mengembalikan 3 elektron yang dilepas).",
+      "28 tidak sesuai hasil p + n (13 + 14).",
+      "30 hasil penjumlahan keliru 13 + 14 + 3."
+    ]
   },
   {
     "id": "q24",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Isotop dalam Molekul",
     "prompt": "Klor memiliki dua isotop, ³⁵Cl dan ³⁷Cl. Jumlah jenis molekul Cl₂ dengan massa berbeda yang mungkin terbentuk adalah ...",
     "options": [
       "2",
@@ -333,11 +566,21 @@
       "6"
     ],
     "correctIndex": 1,
-    "explanation": "Kombinasi yang mungkin: ³⁵Cl–³⁵Cl (massa 70), ³⁵Cl–³⁷Cl (72), dan ³⁷Cl–³⁷Cl (74). Pasangan ³⁵Cl–³⁷Cl dan ³⁷Cl–³⁵Cl adalah molekul yang sama. Totalnya 3 jenis."
+    "explanation": "Kombinasi yang mungkin: ³⁵Cl–³⁵Cl (massa 70), ³⁵Cl–³⁷Cl (72), dan ³⁷Cl–³⁷Cl (74). Pasangan ³⁵Cl–³⁷Cl dan ³⁷Cl–³⁵Cl adalah molekul yang sama. Totalnya 3 jenis.",
+    "optionFeedback": [
+      "Ada 3 kombinasi massa (70, 72, 74), bukan cuma 2.",
+      null,
+      "Pasangan ³⁵Cl–³⁷Cl dan ³⁷Cl–³⁵Cl bermassa sama (72) dan simetris, jadi hanya dihitung 1 jenis molekul.",
+      "5 terlalu banyak untuk 2 isotop pada molekul diatomik.",
+      "6 adalah hasil permutasi berlebih tanpa melihat kesamaan massa."
+    ]
   },
   {
     "id": "q25",
     "trackId": "neutron",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Massa Atom Relatif (Ar)",
     "prompt": "Neon terdiri atas ²⁰Ne dan ²²Ne dengan perbandingan kelimpahan 9 : 1. Ar Ne adalah ...",
     "options": [
       "20,0",
@@ -347,11 +590,21 @@
       "20,2"
     ],
     "correctIndex": 4,
-    "explanation": "Ar = (9 × 20 + 1 × 22) / (9 + 1) = (180 + 22) / 10 = 20,2. Opsi 21,8 muncul jika bobotnya terbalik, dan 21,0 jika hanya merata-ratakan 20 dan 22."
+    "explanation": "Ar = (9 × 20 + 1 × 22) / (9 + 1) = (180 + 22) / 10 = 20,2. Opsi 21,8 muncul jika bobotnya terbalik, dan 21,0 jika hanya merata-ratakan 20 dan 22.",
+    "optionFeedback": [
+      "20,0 mengabaikan 10% isotop ²²Ne.",
+      "20,5 memberi bobot lebih besar dari perbandingan 9:1.",
+      "21,0 adalah rata-rata 50:50 (20 + 22)/2, bukan rasio 9:1.",
+      "21,8 muncul jika rasio 9:1 tertukar ke ²²Ne.",
+      null
+    ]
   },
   {
     "id": "q26",
     "trackId": "valence",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Konsep Elektron Valensi",
     "prompt": "Elektron valensi adalah elektron yang berada pada ...",
     "options": [
       "kulit terdalam",
@@ -361,11 +614,21 @@
       "subkulit s saja"
     ],
     "correctIndex": 2,
-    "explanation": "Elektron valensi menempati kulit terluar dan menentukan sifat kimia serta ikatan."
+    "explanation": "Elektron valensi menempati kulit terluar dan menentukan sifat kimia serta ikatan.",
+    "optionFeedback": [
+      "Elektron kulit terdalam terikat kuat ke inti dan tidak ikut dalam reaksi kimia.",
+      "Hanya elektron di kulit paling luar (untuk golongan utama) yang berperan langsung membentuk ikatan.",
+      null,
+      "Inti atom berisi proton dan neutron, tidak berisi elektron.",
+      "Pada periode 2 ke atas, elektron valensi golongan p juga melibatkan subkulit p, bukan s saja."
+    ]
   },
   {
     "id": "q27",
     "trackId": "valence",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Konfigurasi & Valensi Dasar",
     "prompt": "Jumlah elektron valensi atom ₁₁Na adalah ...",
     "options": [
       "1",
@@ -375,11 +638,21 @@
       "11"
     ],
     "correctIndex": 0,
-    "explanation": "Na: 2.8.1, jadi elektron valensinya 1."
+    "explanation": "Na: 2.8.1, jadi elektron valensinya 1.",
+    "optionFeedback": [
+      null,
+      "2 adalah jumlah elektron di kulit terdalam (kulit K), bukan kulit terluar Na.",
+      "3 adalah jumlah kulit atom Na (K, L, M), bukan elektron valensinya.",
+      "8 adalah jumlah elektron pada kulit L (lapisan tengah), bukan kulit M terluar.",
+      "11 adalah jumlah total semua elektron atom Na netral."
+    ]
   },
   {
     "id": "q28",
     "trackId": "valence",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Ikatan Ionik & Kovalen",
     "prompt": "Ikatan yang terbentuk antara Na dan Cl adalah ikatan ...",
     "options": [
       "kovalen nonpolar",
@@ -389,11 +662,21 @@
       "logam"
     ],
     "correctIndex": 3,
-    "explanation": "Na (logam) melepas 1 elektron dan Cl (nonlogam) menerimanya. Serah terima elektron menghasilkan ikatan ionik."
+    "explanation": "Na (logam) melepas 1 elektron dan Cl (nonlogam) menerimanya. Serah terima elektron menghasilkan ikatan ionik.",
+    "optionFeedback": [
+      "Ikatan kovalen nonpolar terbentuk antarnonlogam yang sejenis/berbagi elektron simetris.",
+      "Ikatan kovalen polar terbentuk dari pemakaian bersama elektron antara sesama nonlogam.",
+      "Ikatan hidrogen adalah gaya antarmolekul (mis. H dengan F, O, atau N), bukan ikatan dalam NaCl.",
+      null,
+      "Ikatan logam terjadi antara sesama atom logam, sedangkan Cl adalah nonlogam."
+    ]
   },
   {
     "id": "q29",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "dasar",
+    "competency": "Orbital & Bilangan Kuantum",
     "prompt": "Bentuk awan elektron (orbital) subkulit s adalah ...",
     "options": [
       "halter",
@@ -403,11 +686,21 @@
       "cincin ganda"
     ],
     "correctIndex": 1,
-    "explanation": "Orbital s berbentuk bola, orbital p berbentuk balon/halter."
+    "explanation": "Orbital s berbentuk bola, orbital p berbentuk balon/halter.",
+    "optionFeedback": [
+      "Halter (balon terpilin) adalah bentuk orbital p, bukan s.",
+      null,
+      "Orbital atom tidak berbentuk kubus.",
+      "Tidak ada orbital s berbentuk segitiga.",
+      "Cincin ganda menyerupai orbital dz² (bagian subkulit d), bukan s."
+    ]
   },
   {
     "id": "q30",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Konfigurasi Subkulit (Aufbau)",
     "prompt": "Konfigurasi elektron atom ₁₆S pada keadaan dasar yang benar adalah ...",
     "options": [
       "1s² 2s² 2p⁶ 3s² 3p⁶",
@@ -417,11 +710,21 @@
       "1s² 2s² 2p⁶ 3s² 3p⁴"
     ],
     "correctIndex": 4,
-    "explanation": "Isi mengikuti urutan 1s, 2s, 2p, 3s, 3p. Totalnya 2 + 2 + 6 + 2 + 4 = 16 elektron. Dua pengecoh juga berjumlah 16 elektron tetapi bukan keadaan dasar: 1s² 2s² 2p⁴ 3s² 3p⁶ salah urutan (2p belum penuh sudah mengisi 3p), dan 1s² 2s² 2p⁶ 3s¹ 3p⁵ adalah keadaan tereksitasi (satu elektron 3s naik ke 3p)."
+    "explanation": "Isi mengikuti urutan 1s, 2s, 2p, 3s, 3p. Totalnya 2 + 2 + 6 + 2 + 4 = 16 elektron. Dua pengecoh juga berjumlah 16 elektron tetapi bukan keadaan dasar: 1s² 2s² 2p⁴ 3s² 3p⁶ salah urutan (2p belum penuh sudah mengisi 3p), dan 1s² 2s² 2p⁶ 3s¹ 3p⁵ adalah keadaan tereksitasi (satu elektron 3s naik ke 3p).",
+    "optionFeedback": [
+      "Total elektron pada 1s² 2s² 2p⁶ 3s² 3p⁶ adalah 18 (milik Ar / ion S²⁻), bukan 16.",
+      "1s² 2s² 2p⁶ 3s¹ 3p⁵ melanggar aturan Aufbau karena subkulit 3s harus penuh (3s²) dulu pada keadaan dasar.",
+      "Total elektron hanya 15 (milik P), kurang 1 dari 16.",
+      "Subkulit 2p belum penuh (baru 2p⁴) sudah melompat ke 3s dan 3p.",
+      null
+    ]
   },
   {
     "id": "q31",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "dasar",
+    "competency": "Orbital & Bilangan Kuantum",
     "prompt": "Jumlah orbital pada subkulit p adalah ...",
     "options": [
       "1",
@@ -431,11 +734,21 @@
       "6"
     ],
     "correctIndex": 2,
-    "explanation": "Subkulit p memiliki l = 1, sehingga m = −1, 0, +1. Jadi ada 3 orbital."
+    "explanation": "Subkulit p memiliki l = 1, sehingga m = −1, 0, +1. Jadi ada 3 orbital.",
+    "optionFeedback": [
+      "1 orbital dimiliki oleh subkulit s (l = 0).",
+      "2 bukan jumlah orbital subkulit manapun (jumlah orbital selalu ganjil: 1, 3, 5, 7).",
+      null,
+      "5 orbital dimiliki oleh subkulit d (l = 2).",
+      "6 adalah kapasitas maksimum elektron subkulit p (3 orbital × 2), bukan jumlah orbitalnya."
+    ]
   },
   {
     "id": "q32",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Struktur Lewis & Geometri",
     "prompt": "Pada molekul H₂O (₈O dan ₁H), atom O memiliki ...",
     "options": [
       "2 PEI dan 2 PEB",
@@ -445,11 +758,21 @@
       "2 PEI dan 4 PEB"
     ],
     "correctIndex": 0,
-    "explanation": "O memiliki 6 elektron valensi. Dua elektron dipakai berikatan dengan 2 H (2 PEI), sisa 4 elektron menjadi 2 PEB."
+    "explanation": "O memiliki 6 elektron valensi. Dua elektron dipakai berikatan dengan 2 H (2 PEI), sisa 4 elektron menjadi 2 PEB.",
+    "optionFeedback": [
+      null,
+      "Jika hanya 1 PEI, atom O hanya mengikat 1 H, bukan H₂O.",
+      "Atom O tidak membentuk 3 ikatan dengan H pada molekul air netral.",
+      "4 PEI terjadi pada atom dengan 4 elektron valensi seperti CH₄, sedangkan O punya 2 PEB.",
+      "O hanya memiliki 6 elektron valensi: 2 dipakai untuk 2 PEI, sisa 4 elektron = 2 PEB (bukan 4 PEB)."
+    ]
   },
   {
     "id": "q33",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Rumus Senyawa & Ikatan",
     "prompt": "Unsur X (Z = 12) bersenyawa dengan unsur Y (Z = 17). Rumus dan jenis ikatannya adalah ...",
     "options": [
       "XY, ionik",
@@ -459,11 +782,21 @@
       "X₂Y₃, ionik"
     ],
     "correctIndex": 3,
-    "explanation": "(1) X (2.8.2) melepas 2 elektron menjadi X²⁺. (2) Y (2.8.7) menerima 1 elektron menjadi Y⁻. (3) Penyetaraan muatan menghasilkan XY₂ (ionik, logam + nonlogam)."
+    "explanation": "(1) X (2.8.2) melepas 2 elektron menjadi X²⁺. (2) Y (2.8.7) menerima 1 elektron menjadi Y⁻. (3) Penyetaraan muatan menghasilkan XY₂ (ionik, logam + nonlogam).",
+    "optionFeedback": [
+      "X bermuatan +2 sedangkan Y hanya −1, sehingga rasio 1:1 belum netral (+1 sisa).",
+      "Rumus X₂Y tidak menyeimbangkan muatan +2 dan −1.",
+      "X (logam 2.8.2) dan Y (nonlogam 2.8.7) membentuk ikatan ionik, bukan kovalen.",
+      null,
+      "X₂Y₃ cocok untuk muatan +3 dan −2, bukan +2 dan −1."
+    ]
   },
   {
     "id": "q34",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Bilangan Kuantum",
     "prompt": "Set bilangan kuantum yang TIDAK MUNGKIN adalah ...",
     "options": [
       "n = 1, l = 0, m = 0",
@@ -473,11 +806,21 @@
       "n = 4, l = 3, m = −3"
     ],
     "correctIndex": 1,
-    "explanation": "Aturan: l = 0 sampai n − 1, dan m = −l sampai +l. Untuk n = 2, l maksimum 1, jadi l = 2 tidak mungkin. Opsi lainnya memenuhi aturan."
+    "explanation": "Aturan: l = 0 sampai n − 1, dan m = −l sampai +l. Untuk n = 2, l maksimum 1, jadi l = 2 tidak mungkin. Opsi lainnya memenuhi aturan.",
+    "optionFeedback": [
+      "n = 1, l = 0, m = 0 sah (orbital 1s).",
+      null,
+      "n = 2, l = 1, m = −1 sah (orbital 2p).",
+      "n = 3, l = 2, m = +2 sah (orbital 3d).",
+      "n = 4, l = 3, m = −3 sah (orbital 4f)."
+    ]
   },
   {
     "id": "q35",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Bilangan Kuantum",
     "prompt": "Gunakan konvensi berikut: orbital 3d diisi dari m terkecil (−2) ke terbesar (+2), dan elektron pertama pada tiap orbital berspin +½ (↑). Bilangan kuantum (n, l, m, s) elektron terakhir (menurut urutan pengisian subkulit/Aufbau) atom ₂₆Fe adalah ...",
     "options": [
       "3, 2, +2, −½",
@@ -487,11 +830,21 @@
       "3, 2, −2, −½"
     ],
     "correctIndex": 4,
-    "explanation": "(1) Fe: [Ar] 4s² 3d⁶. (2) Elektron terakhir berada di 3d, jadi n = 3 dan l = 2. (3) Sesuai konvensi soal, lima elektron pertama mengisi m = −2, −1, 0, +1, +2 dengan spin ↑ (+½). (4) Elektron keenam berpasangan di m = −2 dengan spin ↓ (−½). Jadi (3, 2, −2, −½)."
+    "explanation": "(1) Fe: [Ar] 4s² 3d⁶. (2) Elektron terakhir berada di 3d, jadi n = 3 dan l = 2. (3) Sesuai konvensi soal, lima elektron pertama mengisi m = −2, −1, 0, +1, +2 dengan spin ↑ (+½). (4) Elektron keenam berpasangan di m = −2 dengan spin ↓ (−½). Jadi (3, 2, −2, −½).",
+    "optionFeedback": [
+      "Spin −½ memang berpasangan, namun elektron ke-6 mengisi m = −2 lebih dulu, bukan +2.",
+      "(3, 2, −2, +½) adalah elektron pertama di subkulit 3d (elektron ke-1 dari d), bukan yang ke-6.",
+      "m = 0 hanya terisi elektron ke-3 pada konvensi Hund dari −2 ke +2.",
+      "4s² sudah terisi penuh sebelum subkulit 3d diisi menurut Aufbau.",
+      null
+    ]
   },
   {
     "id": "q36",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Pengecualian Konfigurasi Transisi",
     "prompt": "Jumlah elektron tidak berpasangan pada atom ₂₄Cr adalah ...",
     "options": [
       "4",
@@ -501,11 +854,21 @@
       "8"
     ],
     "correctIndex": 2,
-    "explanation": "Cr adalah pengecualian: [Ar] 4s¹ 3d⁵, bukan 4s² 3d⁴. Keenam orbital (satu 4s dan lima 3d) masing-masing berisi 1 elektron, jadi ada 6 elektron tidak berpasangan."
+    "explanation": "Cr adalah pengecualian: [Ar] 4s¹ 3d⁵, bukan 4s² 3d⁴. Keenam orbital (satu 4s dan lima 3d) masing-masing berisi 1 elektron, jadi ada 6 elektron tidak berpasangan.",
+    "optionFeedback": [
+      "4 elektron tidak berpasangan dimiliki jika konfigurasi keliru ditulis [Ar] 4s² 3d⁴.",
+      "5 adalah jumlah elektron di 3d⁵ saja; masih ada 1 elektron tunggal di 4s¹.",
+      null,
+      "Kromium hanya punya total 6 elektron valensi (4s¹ 3d⁵), sehingga tidak mungkin 7 tak berpasangan.",
+      "Total elektron tak berpasangan tidak mungkin melebihi elektron 4s + 3d."
+    ]
   },
   {
     "id": "q37",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Ikatan Kovalen Koordinasi",
     "prompt": "Pada pembentukan ion NH₄⁺ dari NH₃ dan H⁺, pasangan elektron ikatan baru berasal dari ...",
     "options": [
       "atom N pada NH₃",
@@ -515,11 +878,21 @@
       "inti atom N"
     ],
     "correctIndex": 0,
-    "explanation": "H⁺ tidak punya elektron. Pasangan elektron bebas pada N dalam NH₃ dipakai bersama dengan H⁺. Ini ikatan kovalen koordinasi, dan kedua elektron ikatannya berasal dari N."
+    "explanation": "H⁺ tidak punya elektron. Pasangan elektron bebas pada N dalam NH₃ dipakai bersama dengan H⁺. Ini ikatan kovalen koordinasi, dan kedua elektron ikatannya berasal dari N.",
+    "optionFeedback": [
+      null,
+      "Atom H pada NH₃ sudah memakai seluruh elektron tunggalnya berikatan dengan N.",
+      "Ion H⁺ sama sekali tidak memiliki elektron (0 e⁻).",
+      "H⁺ tidak menyumbang elektron apa pun dalam pembentukan ikatan baru.",
+      "Inti atom hanya berisi proton & neutron dan tidak dipakai membentuk ikatan kimia."
+    ]
   },
   {
     "id": "q38",
     "trackId": "valence",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "PEB & Struktur Molekul",
     "prompt": "Unsur X (konfigurasi 2.8.5) dan Y (2.8.7) membentuk senyawa XY₃. Jumlah pasangan elektron bebas pada atom pusat X adalah ...",
     "options": [
       "4",
@@ -529,11 +902,21 @@
       "0"
     ],
     "correctIndex": 3,
-    "explanation": "(1) X (2.8.5) memiliki 5 elektron valensi dan Y memiliki 7. (2) X berikatan dengan 3 Y, menggunakan 3 elektronnya (3 PEI). (3) Sisa elektron X = 5 − 3 = 2, yaitu 1 PEB. Bentuk molekulnya piramida trigonal, seperti PCl₃."
+    "explanation": "(1) X (2.8.5) memiliki 5 elektron valensi dan Y memiliki 7. (2) X berikatan dengan 3 Y, menggunakan 3 elektronnya (3 PEI). (3) Sisa elektron X = 5 − 3 = 2, yaitu 1 PEB. Bentuk molekulnya piramida trigonal, seperti PCl₃.",
+    "optionFeedback": [
+      "Jika punya 4 PEB, berarti ada 8 elektron bebas + 3 elektron ikatan = 11 valensi (tidak mungkin bagi X).",
+      "X hanya memiliki 5 elektron valensi; setelah 3 dipakai ikatan, sisa 2 e⁻ (1 PEB), bukan 3 PEB.",
+      "2 PEB (= 4 e⁻ sisa) + 3 PEI akan membutuhkan 7 elektron valensi, sedangkan X hanya punya 5.",
+      null,
+      "0 PEB artinya semua 5 elektron terpakai berikatan (seperti XY₅), padahal rumusnya XY₃."
+    ]
   },
   {
     "id": "q39",
     "trackId": "charge",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Muatan Atom Netral",
     "prompt": "Atom netral memiliki jumlah proton yang sama dengan jumlah ...",
     "options": [
       "neutron",
@@ -543,11 +926,21 @@
       "kulit"
     ],
     "correctIndex": 1,
-    "explanation": "Atom netral memiliki muatan total nol, jadi proton (+) sama dengan elektron (−)."
+    "explanation": "Atom netral memiliki muatan total nol, jadi proton (+) sama dengan elektron (−).",
+    "optionFeedback": [
+      "Jumlah neutron bisa sama atau berbeda dengan proton (mis. C-13), tidak menentukan netralitas muatan.",
+      null,
+      "Nukleon adalah jumlah proton + neutron, hampir selalu lebih besar daripada proton saja.",
+      "Isotop adalah jenis variasi atom, bukan partikel bermuatan.",
+      "Kulit adalah lintasan elektron, bukan jumlah muatan."
+    ]
   },
   {
     "id": "q40",
     "trackId": "charge",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Pembentukan Ion",
     "prompt": "Ion positif (kation) terbentuk ketika atom ...",
     "options": [
       "menangkap elektron",
@@ -557,11 +950,21 @@
       "melepas elektron"
     ],
     "correctIndex": 4,
-    "explanation": "Melepas elektron membuat proton lebih banyak daripada elektron, sehingga muatannya positif."
+    "explanation": "Melepas elektron membuat proton lebih banyak daripada elektron, sehingga muatannya positif.",
+    "optionFeedback": [
+      "Menangkap elektron membuat muatan total menjadi negatif (anion).",
+      "Dalam reaksi kimia biasa, proton di inti tidak dilepas—mengubah proton berarti mengubah unsur.",
+      "Neutron bermuatan 0 sehingga tidak mengubah muatan listrik atom.",
+      "Melepas neutron mengubah nomor massa/isotop, bukan membuat atom bermuatan positif.",
+      null
+    ]
   },
   {
     "id": "q41",
     "trackId": "charge",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Muatan Partikel Subatom",
     "prompt": "Muatan proton, elektron, dan neutron berturut-turut adalah ...",
     "options": [
       "+1, −1, 0",
@@ -571,11 +974,21 @@
       "+1, +1, 0"
     ],
     "correctIndex": 0,
-    "explanation": "Proton +1, elektron −1, neutron 0."
+    "explanation": "Proton +1, elektron −1, neutron 0.",
+    "optionFeedback": [
+      null,
+      "Terbalik antara proton (+) dan elektron (−).",
+      "Neutron bernilai 0, bukan proton.",
+      "Neutron bermuatan 0 sedangkan elektron bermuatan −1.",
+      "Elektron bermuatan negatif (−1), bukan +1."
+    ]
   },
   {
     "id": "q42",
     "trackId": "charge",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Menghitung Elektron Ion",
     "prompt": "Jumlah elektron pada ion Na⁺ (Z = 11) adalah ...",
     "options": [
       "1",
@@ -585,11 +998,21 @@
       "12"
     ],
     "correctIndex": 2,
-    "explanation": "Na memiliki 11 elektron. Na⁺ melepas 1, sehingga sisa 10."
+    "explanation": "Na memiliki 11 elektron. Na⁺ melepas 1, sehingga sisa 10.",
+    "optionFeedback": [
+      "1 adalah elektron valensi Na netral, bukan jumlah seluruh elektronnya.",
+      "9 adalah elektron untuk ion Na²⁺ (melepas 2 elektron).",
+      null,
+      "11 adalah jumlah elektron atom Na netral sebelum melepas 1 elektron.",
+      "12 adalah jumlah neutron referensi Na, atau elektron jika justru bertambah 1 (anion)."
+    ]
   },
   {
     "id": "q43",
     "trackId": "charge",
+    "grade": "9",
+    "difficulty": "menengah",
+    "competency": "Partikel pada Ion",
     "prompt": "Jumlah proton, neutron, dan elektron pada ³²₁₆S²⁻ berturut-turut adalah ...",
     "options": [
       "16, 16, 16",
@@ -599,11 +1022,21 @@
       "18, 16, 16"
     ],
     "correctIndex": 3,
-    "explanation": "Proton = Z = 16. Neutron = 32 − 16 = 16. Elektron = 16 + 2 = 18, karena S²⁻ menerima 2 elektron."
+    "explanation": "Proton = Z = 16. Neutron = 32 − 16 = 16. Elektron = 16 + 2 = 18, karena S²⁻ menerima 2 elektron.",
+    "optionFeedback": [
+      "16 elektron dimiliki atom S netral, belum menambah 2 elektron dari muatan 2⁻.",
+      "14 elektron terjadi jika malah mengurangi 2 (seolah muatannya +2), padahal muatan 2⁻ berarti +2 elektron.",
+      "Proton selalu sama dengan Z = 16, bukan 14.",
+      null,
+      "Nomor atom (proton) = 16 tidak berubah meski atom bermuatan 2⁻."
+    ]
   },
   {
     "id": "q44",
     "trackId": "charge",
+    "grade": "9",
+    "difficulty": "menengah",
+    "competency": "Konfigurasi Ion",
     "prompt": "Konfigurasi elektron ion Mg²⁺ (Z = 12) adalah ...",
     "options": [
       "2.8.2",
@@ -613,11 +1046,21 @@
       "2.6"
     ],
     "correctIndex": 1,
-    "explanation": "Mg: 2.8.2. Mg²⁺ melepas 2 elektron dari kulit terluar, sehingga menjadi 2.8 (1s² 2s² 2p⁶)."
+    "explanation": "Mg: 2.8.2. Mg²⁺ melepas 2 elektron dari kulit terluar, sehingga menjadi 2.8 (1s² 2s² 2p⁶).",
+    "optionFeedback": [
+      "2.8.2 adalah konfigurasi atom Mg netral (12 e⁻), sebelum melepas 2 elektron.",
+      null,
+      "2.8.4 berarti Mg justru menangkap 2 elektron (menjadi 14 e⁻), padahal Mg²⁺ melepas 2 elektron.",
+      "2.8.1 adalah konfigurasi untuk ion Mg⁺ (baru melepas 1 elektron).",
+      "2.6 hanya memiliki 8 elektron (milik Oksigen netral), bukan Mg²⁺ (10 e⁻)."
+    ]
   },
   {
     "id": "q45",
     "trackId": "charge",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Isoelektron",
     "prompt": "Ion yang isoelektron dengan atom Ar (Z = 18) adalah ...",
     "options": [
       "Na⁺ (Z = 11)",
@@ -627,11 +1070,21 @@
       "Cl⁻ (Z = 17)"
     ],
     "correctIndex": 4,
-    "explanation": "Ar memiliki 18 elektron. Jumlah elektron tiap ion: Na⁺ 10, F⁻ 10, Mg²⁺ 10, Al³⁺ 10, Cl⁻ 18 (17 + 1). Hanya Cl⁻ yang sama."
+    "explanation": "Ar memiliki 18 elektron. Jumlah elektron tiap ion: Na⁺ 10, F⁻ 10, Mg²⁺ 10, Al³⁺ 10, Cl⁻ 18 (17 + 1). Hanya Cl⁻ yang sama.",
+    "optionFeedback": [
+      "Na⁺ memiliki 11 − 1 = 10 elektron (seperti Ne), bukan 18.",
+      "F⁻ memiliki 9 + 1 = 10 elektron (seperti Ne).",
+      "Mg²⁺ memiliki 12 − 2 = 10 elektron.",
+      "Al³⁺ memiliki 13 − 3 = 10 elektron.",
+      null
+    ]
   },
   {
     "id": "q46",
     "trackId": "charge",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Identifikasi Atom dari Ion",
     "prompt": "Ion X⁻ memiliki konfigurasi elektron 2.8.8. Nomor atom X adalah ...",
     "options": [
       "17",
@@ -641,11 +1094,21 @@
       "20"
     ],
     "correctIndex": 0,
-    "explanation": "X⁻ memiliki 2 + 8 + 8 = 18 elektron. Atom netral X memiliki 17 elektron, jadi Z = 17."
+    "explanation": "X⁻ memiliki 2 + 8 + 8 = 18 elektron. Atom netral X memiliki 17 elektron, jadi Z = 17.",
+    "optionFeedback": [
+      null,
+      "Jika Z = 16, ion bermuatan −1 hanya punya 17 elektron (2.8.7), untuk menjadi 2.8.8 butuh muatan 2⁻.",
+      "Jika Z = 18, atom netral sudah punya 18 elektron (Ar) tanpa perlu bermuatan −1.",
+      "Jika Z = 19, konfigurasi 2.8.8 dimiliki oleh kation +1 (K⁺), bukan anion X⁻.",
+      "Jika Z = 20, konfigurasi 2.8.8 dimiliki oleh kation Ca²⁺."
+    ]
   },
   {
     "id": "q47",
     "trackId": "charge",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Notasi Nuklida & Ion",
     "prompt": "Ion X³⁻ memiliki 18 elektron dan 16 neutron. Notasi atom X yang benar adalah ...",
     "options": [
       "³⁴₁₈X",
@@ -655,11 +1118,21 @@
       "³³₁₅X"
     ],
     "correctIndex": 2,
-    "explanation": "(1) X³⁻ memiliki 18 elektron, jadi atom netral memiliki 15 elektron dan p = 15 (P). (2) A = 15 + 16 = 31. Notasinya ³¹₁₅X."
+    "explanation": "(1) X³⁻ memiliki 18 elektron, jadi atom netral memiliki 15 elektron dan p = 15 (P). (2) A = 15 + 16 = 31. Notasinya ³¹₁₅X.",
+    "optionFeedback": [
+      "Proton = 15 (bukan 18), dan A = 15 + 16 = 31 (bukan 34).",
+      "A = 15 + 16 = 31, sedangkan protonnya 15 (18 − 3 = 15), bukan 16.",
+      null,
+      "18 adalah jumlah elektron ion X³⁻, bukan nomor atom Z.",
+      "Massa 33 hanya muncul jika proton 17 dan neutron 16."
+    ]
   },
   {
     "id": "q48",
     "trackId": "charge",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Ion Poliatomik",
     "prompt": "Jumlah elektron pada ion SO₄²⁻ (Z: S = 16, O = 8) adalah ...",
     "options": [
       "46",
@@ -669,11 +1142,21 @@
       "64"
     ],
     "correctIndex": 3,
-    "explanation": "Proton total = 16 + (4 × 8) = 48. Muatan 2⁻ berarti ada 2 elektron ekstra, sehingga elektron = 48 + 2 = 50. Opsi 48 adalah jebakan karena lupa menambah muatan."
+    "explanation": "Proton total = 16 + (4 × 8) = 48. Muatan 2⁻ berarti ada 2 elektron ekstra, sehingga elektron = 48 + 2 = 50. Opsi 48 adalah jebakan karena lupa menambah muatan.",
+    "optionFeedback": [
+      "46 didapat jika keliru mengurangi 2 elektron (seolah SO₄²⁺).",
+      "48 adalah total elektron jika SO₄ netral; lupa menambahkan 2 elektron dari muatan 2⁻.",
+      "49 hanya menambah 1 elektron (muatan 1⁻), padahal muatannya 2⁻.",
+      null,
+      "64 bukanlah hasil penjumlahan elektron S dan 4 O."
+    ]
   },
   {
     "id": "q49",
     "trackId": "charge",
+    "grade": "10",
+    "difficulty": "menengah",
+    "competency": "Rumus Senyawa Ionik",
     "prompt": "Unsur X (Z = 13) dan Y (Z = 8) membentuk senyawa ionik. Rumus senyawanya adalah ...",
     "options": [
       "XY",
@@ -683,11 +1166,21 @@
       "X₂Y"
     ],
     "correctIndex": 1,
-    "explanation": "(1) X (Z = 13, 2.8.3) melepas 3 elektron menjadi X³⁺. (2) Y (Z = 8, 2.6) menerima 2 elektron menjadi Y²⁻. (3) Silang muatan: X₂Y₃ (2 × 3 = 3 × 2 = 6)."
+    "explanation": "(1) X (Z = 13, 2.8.3) melepas 3 elektron menjadi X³⁺. (2) Y (Z = 8, 2.6) menerima 2 elektron menjadi Y²⁻. (3) Silang muatan: X₂Y₃ (2 × 3 = 3 × 2 = 6).",
+    "optionFeedback": [
+      "Jika 1:1, total muatan (+3) + (−2) = +1, belum netral.",
+      null,
+      "Muatan 3(+3) + 2(−2) = +5, indeksnya terbalik saat menyilang muatan.",
+      "Muatan 1(+3) + 2(−2) = −1, belum netral.",
+      "Muatan 2(+3) + 1(−2) = +4, belum netral."
+    ]
   },
   {
     "id": "q50",
     "trackId": "charge",
+    "grade": "10",
+    "difficulty": "lanjut",
+    "competency": "Jari-jari Ion Isoelektron",
     "prompt": "Urutan jari-jari ion dari yang terbesar untuk O²⁻ (Z = 8), F⁻ (Z = 9), Na⁺ (Z = 11), Mg²⁺ (Z = 12) adalah ...",
     "options": [
       "Mg²⁺ > Na⁺ > F⁻ > O²⁻",
@@ -697,6 +1190,61 @@
       "O²⁻ > F⁻ > Na⁺ > Mg²⁺"
     ],
     "correctIndex": 4,
-    "explanation": "Keempat ion memiliki 10 elektron (isoelektron). Semakin besar jumlah proton, semakin kuat tarikan inti terhadap elektron, sehingga jari-jari makin kecil: O²⁻ (8p) > F⁻ (9p) > Na⁺ (11p) > Mg²⁺ (12p)."
+    "explanation": "Keempat ion memiliki 10 elektron (isoelektron). Semakin besar jumlah proton, semakin kuat tarikan inti terhadap elektron, sehingga jari-jari makin kecil: O²⁻ (8p) > F⁻ (9p) > Na⁺ (11p) > Mg²⁺ (12p).",
+    "optionFeedback": [
+      "Urutan ini justru dari jari-jari terkecil ke terbesar!",
+      "Muatan inti O (8p) lebih kecil dari F (9p), sehingga tarikan O lebih lemah dan jari-jari O²⁻ lebih besar dari F⁻.",
+      "Kation bermuatan positif menarik kulit elektron lebih kuat ke dalam sehingga ukurannya selalu lebih kecil dari anion isoelektronnya.",
+      "Meskipun jumlah elektronnya sama (10 e⁻), jumlah proton di inti berbeda sehingga tarikannya tidak sama.",
+      null
+    ]
+  },
+  {
+    "id": "q51",
+    "trackId": "valence",
+    "grade": "9",
+    "difficulty": "dasar",
+    "competency": "Kulit Elektron Dasar",
+    "prompt": "Kapasitas maksimum elektron pada kulit pertama (kulit K) atom adalah ...",
+    "options": [
+      "1 elektron",
+      "2 elektron",
+      "4 elektron",
+      "8 elektron",
+      "18 elektron"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sesuai rumus 2n² (n = 1), kulit K paling banyak menampung 2 elektron (seperti pada atom Helium).",
+    "optionFeedback": [
+      "Hidrogen memang punya 1 elektron, tetapi kulit K masih bisa diisi 1 elektron lagi hingga penuh 2.",
+      null,
+      "Kulit pertama belum bisa diisi 4 elektron karena kapasitas maksimumnya hanya 2.",
+      "8 adalah kapasitas maksimum kulit kedua (kulit L, n = 2), bukan kulit K.",
+      "18 adalah kapasitas maksimum kulit ketiga (kulit M, n = 3)."
+    ]
+  },
+  {
+    "id": "q52",
+    "trackId": "valence",
+    "grade": "9",
+    "difficulty": "menengah",
+    "competency": "Ikatan Kovalen Dasar",
+    "prompt": "Ikatan kovalen pada molekul air (H₂O) terbentuk melalui ...",
+    "options": [
+      "serah terima proton antarinti atom",
+      "pemakaian bersama pasangan elektron oleh H dan O",
+      "pelepasan seluruh elektron atom oksigen",
+      "penggabungan neutron dari dua atom hidrogen",
+      "gaya tarik magnetik antaratom netral"
+    ],
+    "correctIndex": 1,
+    "explanation": "Karena Hidrogen dan Oksigen sama-sama nonlogam, keduanya berikatan kovalen dengan berbagi pasangan elektron.",
+    "optionFeedback": [
+      "Inti atom tidak saling menyerahkan proton dalam ikatan kimia biasa.",
+      null,
+      "Jika seluruh elektron dilepas justru bukan ikatan kovalen; oksigen hanya menggunakan 2 elektron valensinya untuk berikatan dengan 2 H.",
+      "Neutron di inti tidak berperan dalam pembentukan ikatan kimia.",
+      "Ikatan kimia terbentuk dari interaksi elektron terluar (elektrostatik/berbagi elektron), bukan magnet antaratom netral."
+    ]
   }
 ]

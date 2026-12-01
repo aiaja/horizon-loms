@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
+import { useLearningState } from '../context/useLearningState';
 import { AudioControls } from '../components/AudioControls';
 import { TactileAmberButton } from '../components/TactileButton';
 import { MascotHead, MiniTableIcon } from '../components/MascotHead';
@@ -9,12 +10,19 @@ const QUIPS = [
   'Semua benda di dunia terbuat dari 118 jenis atom!',
   'Garam dapur berasal dari logam reaktif + gas beracun!',
   'Klik kartu mana saja untuk langsung bereksperimen.',
-  'Coba rakit air (H2O) dan garam (NaCl) di Combine Challenge!',
+  'Coba rakit air (H₂O) dan garam (NaCl) di Combine Challenge!',
+];
+
+const HOME_GRADES = [
+  { id: 'all', label: 'Semua' },
+  { id: '9', label: 'Kelas IX' },
+  { id: '10', label: 'Kelas X' },
 ];
 
 export function HomeHubPage({ onNavigate }) {
   const [hoverSide, setHoverSide] = useState('idle');
   const [quipIdx, setQuipIdx] = useState(0);
+  const ls = useLearningState();
 
   const handleGo = (page) => {
     SFX.click();
@@ -115,6 +123,27 @@ export function HomeHubPage({ onNavigate }) {
         </div>
 
         <AudioControls className="ua-home-audio" />
+
+        {ls && (
+          <div className="ua-home-study-row">
+            <div className="ua-grade-seg" role="group" aria-label="Pilih jenjang SMP Kelas IX atau SMA Kelas X">
+              {HOME_GRADES.map((g) => {
+                const active = ls.gradeMode === g.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => { SFX.click(); ls.setGradeMode(g.id); }}
+                    className={`ua-grade-seg-btn ${active ? 'is-active' : ''}`}
+                    aria-pressed={active}
+                  >
+                    {g.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       <section

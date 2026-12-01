@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
-import { getElectronShells } from '../utils/chemistry';
+import {
+  assessIsotope,
+  formatIonBadge,
+  getReferenceIsotopeInfo,
+  getValenceInfo,
+} from '../utils/chemistry';
 import { TactileAmberButton } from './TactileButton';
 import { BohrAtom } from './BohrAtom';
 import { SFX } from '../utils/sfx';
@@ -10,9 +15,12 @@ function getAtomPhysicsStatus(element, protons, neutrons, electrons) {
     return {
       isUnstable: false,
       ionBadge: `${protons}p`,
+      valenceInfo: getValenceInfo(protons, electrons, null),
+      isotopeInfo: assessIsotope(protons, neutrons, null),
       observation: `Pengamatan: Konfigurasi ${protons} Proton, ${neutrons} Neutron, dan ${electrons} Elektron.`,
     };
   }
+
   const charge = protons - electrons;
   const chargeTxt =
     charge === 0
@@ -20,29 +28,62 @@ function getAtomPhysicsStatus(element, protons, neutrons, electrons) {
       : charge > 0
       ? `bermuatan ion positif (+${charge})`
       : `bermuatan ion negatif (${charge})`;
-  const diffN = Math.abs(neutrons - element.neutrons);
-  const isUnstable = diffN >= 4 || (protons > 1 && neutrons === 0);
-  const isotopeTxt =
-    diffN === 0
-      ? `dengan isotop umum (${element.sym}-${protons + neutrons})`
-      : isUnstable
-      ? `dengan isotop ${element.sym}-${protons + neutrons} yang tidak stabil (bergetar)!`
-      : `dengan variasi isotop ${element.sym}-${protons + neutrons}`;
 
-  const signStr = charge === 0 ? '' : charge > 0 ? (charge === 1 ? '⁺' : `${charge}⁺`) : charge === -1 ? '⁻' : `${Math.abs(charge)}⁻`;
+  const isotopeInfo = assessIsotope(protons, neutrons, element);
+  const valenceInfo = getValenceInfo(protons, electrons, element);
+  const refIso = getReferenceIsotopeInfo(element);
+
+  let isotopeTxt = `dengan ${isotopeInfo.reason.charAt(0).toLowerCase()}${isotopeInfo.reason.slice(1)}`;
+  if (isotopeInfo.status === 'reference' && refIso) {
+    isotopeTxt = isotopeInfo.naturallyRadioactive
+      ? `pada isotop referensi ${refIso.labelId} (radioaktif alami/sintetis)`
+      : `pada isotop referensi ${refIso.labelId} (${isotopeInfo.shortCode}, stabil)`;
+  }
+
   const label = element.nameId !== element.latinName ? `${element.latinName} (${element.nameId})` : element.latinName;
   return {
-    isUnstable,
-    ionBadge: `${element.sym}${signStr}`,
-    observation: `Pengamatan: Atom ${label} ${chargeTxt} ${isotopeTxt}`,
+    isUnstable: isotopeInfo.isUnstable,
+    ionBadge: formatIonBadge(element.sym, charge),
+    valenceInfo,
+    isotopeInfo,
+    observation: `Pengamatan: Atom ${label} ${chargeTxt} — ${isotopeTxt}.`,
   };
 }
 
-export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset, onPluckElectron }) {
+export function AtomCanvasCard({
+  element,
+  protons,
+  neutrons,
+  electrons,
+  onReset,
+  onPluckElectron,
+  baselineAtom = null,
+}) {
   const [orbitPlaying, setOrbitPlaying] = useState(true);
+  const atomKey = `${protons}-${neutrons}-${electrons}`;
+  const [confirmForKey, setConfirmForKey] = useState(null);
+  const confirmResetOpen = confirmForKey === atomKey;
+
   const physics = getAtomPhysicsStatus(element, protons, neutrons, electrons);
-  const shells = getElectronShells(electrons, protons);
-  const valence = shells[shells.length - 1] || 0;
+  const isDirty = baselineAtom
+    ? protons !== baselineAtom.protons || neutrons !== baselineAtom.neutrons || electrons !== baselineAtom.electrons
+    : false;
+
+  const handleResetClick = () => {
+    SFX.click();
+    if (!baselineAtom || !isDirty) {
+      setConfirmForKey(null);
+      onReset();
+      return;
+    }
+    setConfirmForKey((cur) => (cur === atomKey ? null : atomKey));
+  };
+
+  const confirmAndReset = () => {
+    SFX.click();
+    setConfirmForKey(null);
+    onReset();
+  };
 
   return (
     <div className="ua-canvas-card">
@@ -61,17 +102,18 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
             Simbol: {physics.ionBadge}
           </span>
           <span
+            title={physics.valenceInfo.note}
             style={{
-              background: '#fff7e6',
-              border: '1.5px solid #fec233',
+              background: physics.valenceInfo.isTransitionOrF ? '#eefaf6' : '#fff7e6',
+              border: `1.5px solid ${physics.valenceInfo.isTransitionOrF ? '#00936d' : '#fec233'}`,
               borderRadius: 20,
               padding: '4px 11px',
               fontSize: 12,
               fontWeight: 700,
-              color: '#6b4b00',
+              color: physics.valenceInfo.isTransitionOrF ? '#065f46' : '#6b4b00',
             }}
           >
-            Valensi: {valence} e⁻
+            {physics.valenceInfo.pillText}
           </span>
         </div>
 
@@ -85,7 +127,7 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
             {orbitPlaying ? 'Jeda Orbit' : 'Putar Orbit'}
           </button>
           <TactileAmberButton
-            onClick={() => { SFX.click(); onReset(); }}
+            onClick={handleResetClick}
             withArrow={false}
             leftIcon={FIGMA_ASSETS.resetIcon}
           >
@@ -93,6 +135,31 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
           </TactileAmberButton>
         </div>
       </div>
+
+      {confirmResetOpen && baselineAtom && (
+        <div className="ua-reset-confirm" role="region" aria-label="Konfirmasi reset atom">
+          <div style={{ fontSize: 12.5, lineHeight: '18px', color: '#1b1a18', fontWeight: 600 }}>
+            Kembalikan atom ke kondisi awal eksperimen ({baselineAtom.label || 'awal'}:{' '}
+            <strong>{baselineAtom.protons}p, {baselineAtom.neutrons}n, {baselineAtom.electrons}e⁻</strong>)?
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={confirmAndReset}
+              className="ua-reset-yes-btn"
+            >
+              Ya, Reset
+            </button>
+            <button
+              type="button"
+              onClick={() => { SFX.click(); setConfirmForKey(null); }}
+              className="ua-reset-cancel-btn"
+            >
+              Batal
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="ua-canvas-bohr-stage" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 280 }}>
         <BohrAtom
@@ -111,11 +178,24 @@ export function AtomCanvasCard({ element, protons, neutrons, electrons, onReset,
         )}
       </div>
 
-      <div
-        className="ua-obs-banner"
-        style={{ background: physics.isUnstable ? '#f5c1c1' : '#ffe7b0' }}
-      >
-        {physics.observation}
+      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div
+          className="ua-obs-banner"
+          style={{
+            background: physics.isotopeInfo.status === 'implausible'
+              ? '#fde8e8'
+              : physics.isUnstable
+              ? '#f5c1c1'
+              : '#ffe7b0',
+          }}
+        >
+          {physics.observation}
+        </div>
+        {physics.valenceInfo.isTransitionOrF && (
+          <div className="ua-valence-note-banner">
+            <strong>Catatan Valensi Blok-{physics.valenceInfo.block.toUpperCase()}:</strong> {physics.valenceInfo.note}
+          </div>
+        )}
       </div>
     </div>
   );

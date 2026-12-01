@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORY_THEMES } from '../data/categories';
 import { ELEMENTS_BY_Z } from '../data/elements';
 import { COMBINE_CHALLENGES } from '../data/combineChallenges';
@@ -14,6 +14,7 @@ import { EverydayVisual } from '../components/EverydayVisual';
 import { MascotHead } from '../components/MascotHead';
 import { ParticleBurst } from '../components/ParticleBurst';
 import { TactileAmberButton } from '../components/TactileButton';
+import { formatIonBadge } from '../utils/chemistry';
 import { SFX } from '../utils/sfx';
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -31,22 +32,37 @@ function shuffleArray(items) {
   return arr;
 }
 
-function dealMysteryDeck(solvedMap = {}, previousDeck = null) {
-  const unsolved = [];
+function dealMysteryDeck(solvedMap = {}, previousDeck = null, gradeMode = 'all') {
+  const unsolvedPreferred = [];
+  const unsolvedOther = [];
   const solved = [];
+
   COMBINE_CHALLENGES.forEach((ch, idx) => {
-    if (solvedMap[ch.id]) solved.push(idx);
-    else unsolved.push(idx);
+    if (solvedMap[ch.id]) {
+      solved.push(idx);
+    } else if (gradeMode !== 'all' && ch.grade === gradeMode) {
+      unsolvedPreferred.push(idx);
+    } else {
+      unsolvedOther.push(idx);
+    }
   });
 
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const picked = [...shuffleArray(unsolved), ...shuffleArray(solved)].slice(0, 4);
+    const picked = [
+      ...shuffleArray(unsolvedPreferred),
+      ...shuffleArray(unsolvedOther),
+      ...shuffleArray(solved),
+    ].slice(0, 4);
     const sameOrder = previousDeck && picked.every((val, i) => val === previousDeck[i]);
     if (!sameOrder || COMBINE_CHALLENGES.length <= 1) {
       return picked;
     }
   }
-  return [...shuffleArray(unsolved), ...shuffleArray(solved)].slice(0, 4);
+  return [
+    ...shuffleArray(unsolvedPreferred),
+    ...shuffleArray(unsolvedOther),
+    ...shuffleArray(solved),
+  ].slice(0, 4);
 }
 
 function makeInitialSlots(challengeIdx) {
@@ -59,18 +75,14 @@ function makeInitialSlots(challengeIdx) {
       protons,
       neutrons: el.neutrons,
       electrons: protons,
+      count: 1,
     };
   });
 }
 
 function MysteryQuestionBadge() {
   return (
-    <svg
-      className="ua-mystery-q"
-      viewBox="0 0 64 84"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg className="ua-mystery-q" viewBox="0 0 64 84" fill="none" aria-hidden="true">
       <text
         x="32"
         y="66"
@@ -112,10 +124,36 @@ function MysteryCard({ index, isShuffling, onSelect }) {
   );
 }
 
-function MysteryRevealModal({ challenge, onStart, onClose }) {
-  const el0 = ELEMENTS_BY_Z[challenge.slots[0].targetZ];
-  const el1 = ELEMENTS_BY_Z[challenge.slots[1].targetZ];
+function ElementSpeciesRow({ challenge, arrowAfter = false }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
+      {challenge.slots.map((slot, idx) => {
+        const el = ELEMENTS_BY_Z[slot.targetZ];
+        const th = CATEGORY_THEMES[el.cat];
+        return (
+          <div key={`${slot.sym}-${idx}`} style={{ display: 'contents' }}>
+            <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              {slot.count > 1 && (
+                <span className="ua-stoich-chip" aria-label={`${slot.count} atom ${el.latinName}`}>
+                  {slot.count}×
+                </span>
+              )}
+              <div className="ua-element-square" style={{ width: 80, height: 80, background: th.bg, padding: '8px 10px' }}>
+                <span style={{ fontSize: 9 }}>{el.z}</span>
+                <span style={{ fontSize: 28, fontWeight: 800, lineHeight: 1.05 }}>{el.sym}</span>
+                <span style={{ fontSize: 8.5 }}>{el.latinName}</span>
+              </div>
+            </div>
+            {idx === 0 && <img src={FIGMA_ASSETS.plusBigIcon} alt="+" width={28} height={28} />}
+          </div>
+        );
+      })}
+      {arrowAfter && <span style={{ fontSize: 28, fontWeight: 800 }}>=</span>}
+    </div>
+  );
+}
 
+function MysteryRevealModal({ challenge, onStart, onClose }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -123,6 +161,8 @@ function MysteryRevealModal({ challenge, onStart, onClose }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
+
+  const isIonic = challenge.reactionType === 'ionic';
 
   return (
     <div
@@ -142,25 +182,19 @@ function MysteryRevealModal({ challenge, onStart, onClose }) {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 20,
+            gap: 16,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-            {[el0, el1].map((el, idx) => {
-              const th = CATEGORY_THEMES[el.cat];
-              return (
-                <div key={el.sym} style={{ display: 'contents' }}>
-                  <div className="ua-element-square" style={{ width: 84, height: 84, background: th.bg, padding: '8px 10px' }}>
-                    <span style={{ fontSize: 9 }}>{el.z}</span>
-                    <span style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05 }}>{el.sym}</span>
-                    <span style={{ fontSize: 8.5 }}>{el.latinName}</span>
-                  </div>
-                  {idx === 0 && <img src={FIGMA_ASSETS.plusBigIcon} alt="+" width={30} height={30} />}
-                </div>
-              );
-            })}
-            <span style={{ fontSize: 30, fontWeight: 800 }}>=</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
+            <span className="ua-grade-pill">
+              {challenge.grade === '9' ? 'Rekomendasi Kelas IX' : 'Rekomendasi Kelas X'}
+            </span>
+            <span className="ua-grade-pill is-bond">
+              {isIonic ? 'Ikatan Ionik · Transfer e⁻' : 'Ikatan Kovalen · Berbagi e⁻'}
+            </span>
           </div>
+
+          <ElementSpeciesRow challenge={challenge} arrowAfter />
 
           <div style={{ transform: 'rotate(2.2deg)', width: '100%', maxWidth: 315 }}>
             <div
@@ -192,7 +226,7 @@ function MysteryRevealModal({ challenge, onStart, onClose }) {
                     flexShrink: 0,
                   }}
                 >
-                  {challenge.formula}
+                  {challenge.displayFormula}
                 </div>
                 <div style={{ fontSize: 20, fontWeight: 700, lineHeight: '25px', color: '#141414' }}>
                   {challenge.compoundName}
@@ -231,12 +265,17 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
   const [replayNonce, setReplayNonce] = useState(0);
   const [burstKey, setBurstKey] = useState(0);
 
-  const el0 = ELEMENTS_BY_Z[challenge.slots[0].targetZ];
-  const el1 = ELEMENTS_BY_Z[challenge.slots[1].targetZ];
+  const slot0 = challenge.slots[0];
+  const slot1 = challenge.slots[1];
+  const el0 = ELEMENTS_BY_Z[slot0.targetZ];
+  const el1 = ELEMENTS_BY_Z[slot1.targetZ];
   const t0 = CATEGORY_THEMES[el0.cat];
   const t1 = CATEGORY_THEMES[el1.cat];
   const isCovalent = challenge.reactionType === 'covalent';
   const isLinearCovalent = isCovalent && challenge.covalentKind === 'linear';
+  const transferCount = challenge.electronTransfer || Math.abs(slot0.chargeRequired || 1) || 1;
+  const ion0Label = formatIonBadge(el0.sym, slot0.chargeRequired || 1);
+  const ion1Label = formatIonBadge(el1.sym, slot1.chargeRequired || -1);
 
   useEffect(() => {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,17 +308,19 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
   const showResultCard = phaseP >= 0.72;
   const resultOpacity = clamp01((phaseP - 0.72) / 0.25);
 
-  // gerak parabola elektron pas lompat dari atom kiri ke kanan pas reaksi ionik
   const flyT = easeInOutCubic(clamp01(phaseP / 0.38));
   const [ex, ey] = [
     lerp(118, 242, flyT),
     lerp(95, 95, flyT) - Math.sin(flyT * Math.PI) * 52,
   ];
+  const [ex2, ey2] = [
+    lerp(118, 242, clamp01(flyT * 1.05 - 0.05)),
+    lerp(103, 103, clamp01(flyT * 1.05 - 0.05)) + Math.sin(clamp01(flyT * 1.05 - 0.05) * Math.PI) * 40,
+  ];
   const snapT = easeOutCubic(clamp01((phaseP - 0.40) / 0.30));
   const leftX = lerp(82, 148, snapT);
   const rightX = lerp(278, 212, snapT);
 
-  //animasi ikatan H2O dibuat bengkok sekitar 104 derajat bukan lurus soalnya emang bentuknya V, kalo CO2 baru lurus
   const covApproach = easeOutCubic(clamp01(phaseP / 0.65));
   const hLeftX = lerp(62, 134, covApproach);
   const hRightX = lerp(298, 226, covApproach);
@@ -290,11 +331,13 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
 
   const statusText = !isCovalent
     ? phaseP < 0.40
-      ? `Elektron valensi ${el0.sym} melompat ke ${el1.sym}...`
-      : `Ion ${el0.sym}⁺ & ${el1.sym}⁻ saling tarik elektrostatik!`
-    : isLinearCovalent
-      ? `Ikatan kovalen linier 180° antara ${el0.sym} & ${el1.sym}...`
-      : `Berbagi elektron kovalen membentuk sudut 104.5°...`;
+      ? `${transferCount} elektron valensi ${el0.sym} berpindah ke ${el1.sym}...`
+      : `Ion ${ion0Label} & ${ion1Label} saling tarik elektrostatik!`
+    : challenge.id === 'sio2'
+      ? `Rasio unit kristal 1 ${el0.sym} : 2 ${el1.sym} membentuk jaringan SiO₂...`
+      : isLinearCovalent
+        ? `1 atom ${el0.sym} & 2 atom ${el1.sym} berbagi elektron linier 180°...`
+        : `2 atom ${el0.sym} & 1 atom ${el1.sym} berbagi elektron bersudut 104,5°...`;
 
   return (
     <div className="ua-modal-backdrop" role="dialog" aria-modal="true" aria-label={`Senyawa ${challenge.compoundName} berhasil dibuat`}>
@@ -313,22 +356,7 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
             gap: 16,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-            {[el0, el1].map((el, idx) => {
-              const th = CATEGORY_THEMES[el.cat];
-              return (
-                <div key={el.sym} style={{ display: 'contents' }}>
-                  <div className="ua-element-square" style={{ width: 84, height: 84, background: th.bg, padding: '8px 10px' }}>
-                    <span style={{ fontSize: 9 }}>{el.z}</span>
-                    <span style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05 }}>{el.sym}</span>
-                    <span style={{ fontSize: 8.5 }}>{el.latinName}</span>
-                  </div>
-                  {idx === 0 && <img src={FIGMA_ASSETS.plusBigIcon} alt="+" width={30} height={30} />}
-                </div>
-              );
-            })}
-            <span style={{ fontSize: 30, fontWeight: 800 }}>=</span>
-          </div>
+          <ElementSpeciesRow challenge={challenge} arrowAfter />
 
           {!showResultCard ? (
             <div
@@ -356,19 +384,39 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
                       strokeDasharray="6 4"
                       opacity={phaseP < 0.42 ? 0.95 : 0}
                     />
+                    {transferCount >= 2 && (
+                      <path
+                        d="M 118 103 Q 180 143 242 103"
+                        fill="none"
+                        stroke="#fec233"
+                        strokeWidth="2.5"
+                        strokeDasharray="6 4"
+                        opacity={phaseP < 0.42 ? 0.95 : 0}
+                      />
+                    )}
                     <g transform={`translate(${leftX}, 95)`}>
                       <circle cx={0} cy={0} r={lerp(36, 28, flyT)} fill="none" stroke={t0.bg} strokeWidth="2" opacity={lerp(1, 0.35, flyT)} />
-                      <ShadedOrb r={20} fill={t0.bg} label={phaseP > 0.36 ? `${el0.sym}⁺` : el0.sym} labelSize={13} />
+                      <ShadedOrb r={20} fill={t0.bg} label={phaseP > 0.36 ? ion0Label : el0.sym} labelSize={12.5} />
                     </g>
                     <g transform={`translate(${rightX}, 95)`}>
                       <circle cx={0} cy={0} r={lerp(36, 40, flyT)} fill="none" stroke={t1.bg} strokeWidth="2.5" />
-                      <ShadedOrb r={22} fill={t1.bg} label={phaseP > 0.38 ? `${el1.sym}⁻` : el1.sym} labelSize={13} />
+                      <ShadedOrb r={22} fill={t1.bg} label={phaseP > 0.38 ? ion1Label : el1.sym} labelSize={12.5} />
                       {phaseP >= 0.38 && (
-                        <ShadedOrb cx={-38} cy={0} r={6.5} fill="#feb300" shadow="#d99600" stroke="#fff" strokeWidth={1.5} />
+                        <>
+                          <ShadedOrb cx={-38} cy={-4} r={6} fill="#feb300" shadow="#d99600" stroke="#fff" strokeWidth={1.5} />
+                          {transferCount >= 2 && (
+                            <ShadedOrb cx={-36} cy={10} r={6} fill="#feb300" shadow="#d99600" stroke="#fff" strokeWidth={1.5} />
+                          )}
+                        </>
                       )}
                     </g>
                     {phaseP < 0.38 && (
-                      <ShadedOrb cx={ex} cy={ey} r={7.5} fill="#feb300" shadow="#d99600" stroke="#fff" strokeWidth={2} />
+                      <>
+                        <ShadedOrb cx={ex} cy={ey} r={7.5} fill="#feb300" shadow="#d99600" stroke="#fff" strokeWidth={2} />
+                        {transferCount >= 2 && (
+                          <ShadedOrb cx={ex2} cy={ey2} r={7.5} fill="#feb300" shadow="#d99600" stroke="#fff" strokeWidth={2} />
+                        )}
+                      </>
                     )}
                     {phaseP > 0.48 && (
                       <circle
@@ -434,7 +482,7 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
                       flexShrink: 0,
                     }}
                   >
-                    {challenge.formula}
+                    {challenge.displayFormula}
                   </div>
                   <div style={{ fontSize: 20, fontWeight: 700, lineHeight: '25px', color: '#141414' }}>
                     {challenge.compoundName}
@@ -494,17 +542,29 @@ function ReactionCinemaModal({ challenge, onNext, onClose }) {
   );
 }
 
-export function CombineChallengePage() {
+export function CombineChallengePage({
+  gradeMode = 'all',
+  solvedIds = null,
+  onMarkSolved = null,
+}) {
   const [showTutorial, setShowTutorial] = useState(true);
-  const [deckIndices, setDeckIndices] = useState(() => dealMysteryDeck({}));
+  const [localSolvedMap, setLocalSolvedMap] = useState({});
+  const solvedMap = useMemo(() => {
+    if (!Array.isArray(solvedIds)) return localSolvedMap;
+    const base = Object.fromEntries(solvedIds.map((id) => [id, true]));
+    return { ...base, ...localSolvedMap };
+  }, [solvedIds, localSolvedMap]);
+
+  const [deckIndices, setDeckIndices] = useState(() => dealMysteryDeck(solvedMap, null, gradeMode));
   const [revealChallengeIdx, setRevealChallengeIdx] = useState(null);
   const [challengeIdx, setChallengeIdx] = useState(null);
   const [activeSlot, setActiveSlot] = useState(0);
   const [slots, setSlots] = useState(() => makeInitialSlots(0));
+  const [ionicPhase, setIonicPhase] = useState('neutral'); // 'neutral' | 'ion'
   const [clueOpen, setClueOpen] = useState(false);
   const [feedbackMsg, setFeedbackMsg] = useState('');
+  const [phaseBanner, setPhaseBanner] = useState('');
   const [showSolvedModal, setShowSolvedModal] = useState(false);
-  const [solvedMap, setSolvedMap] = useState({});
   const [isShuffling, setIsShuffling] = useState(false);
   const [diceRollKey, setDiceRollKey] = useState(0);
   const shuffleSwapRef = useRef(null);
@@ -523,8 +583,10 @@ export function CombineChallengePage() {
     setChallengeIdx(idx);
     setActiveSlot(0);
     setSlots(makeInitialSlots(idx));
+    setIonicPhase('neutral');
     setClueOpen(false);
     setFeedbackMsg('');
+    setPhaseBanner('');
     setShowSolvedModal(false);
   };
 
@@ -540,13 +602,12 @@ export function CombineChallengePage() {
     if (shuffleSwapRef.current) clearTimeout(shuffleSwapRef.current);
     if (shuffleDoneRef.current) clearTimeout(shuffleDoneRef.current);
     if (reduced) {
-      setDeckIndices((prev) => dealMysteryDeck(solvedMap, prev));
+      setDeckIndices((prev) => dealMysteryDeck(solvedMap, prev, gradeMode));
       return;
     }
     setIsShuffling(true);
-    //ganti isi kartunya ditunggu pas lagi numpuk di tengah aja sekitar 420ms biar pas nyebar lagi usernya langsung dapet kombinasi baru
     shuffleSwapRef.current = setTimeout(() => {
-      setDeckIndices((prev) => dealMysteryDeck(solvedMap, prev));
+      setDeckIndices((prev) => dealMysteryDeck(solvedMap, prev, gradeMode));
       SFX.pop(8);
     }, 420);
     shuffleDoneRef.current = setTimeout(() => {
@@ -555,17 +616,24 @@ export function CombineChallengePage() {
     }, 960);
   };
 
+  const solvedCount = Object.values(solvedMap).filter(Boolean).length;
+
   if (challengeIdx === null) {
     return (
       <>
         <div className="ua-view-enter ua-mystery-stage">
           <div className="ua-mystery-header ua-card">
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <h2 style={{ margin: '0 0 6px', fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
-                Pilih Mystery Card Kombinasi
-              </h2>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
+                  Pilih Mystery Card Kombinasi
+                </h2>
+                <span className="ua-grade-pill">
+                  {solvedCount}/{COMBINE_CHALLENGES.length} Senyawa
+                </span>
+              </div>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: '20px', color: '#474643' }}>
-                Kocok dek untuk mengacak kombinasi dua unsur, lalu pilih salah satu Mystery Card untuk membuka tantangan senyawanya!
+                Kocok dek untuk mengacak kombinasi unsur, atur jumlah atom sesuai rumus, dan selesaikan ikatan kovalen maupun pembentukan ion!
               </p>
             </div>
 
@@ -619,6 +687,7 @@ export function CombineChallengePage() {
   }
 
   const challenge = COMBINE_CHALLENGES[challengeIdx];
+  const isIonic = challenge.reactionType === 'ionic';
   const curAtom = slots[activeSlot];
   const curElement = ELEMENTS_BY_Z[curAtom.protons] || null;
 
@@ -629,25 +698,33 @@ export function CombineChallengePage() {
     const validNeutrons = Array.isArray(target.allowNeutrons) && target.allowNeutrons.length > 0
       ? target.allowNeutrons
       : [targetEl.neutrons];
-    const expectedElectrons = target.targetZ - (target.chargeRequired || 0);
+    const expectedCharge = isIonic && ionicPhase === 'neutral' ? 0 : (target.chargeRequired || 0);
+    const expectedElectrons = target.targetZ - expectedCharge;
+    const targetCount = target.count || 1;
+    const builtCount = built.count || 1;
 
     const protonOk = built.protons === target.targetZ;
     const neutronOk = validNeutrons.includes(built.neutrons);
     const electronOk = built.electrons === expectedElectrons;
+    const countOk = builtCount === targetCount;
+
     return {
-      solved: protonOk && neutronOk && electronOk,
+      solved: protonOk && neutronOk && electronOk && countOk,
       protonOk,
       neutronOk,
       electronOk,
+      countOk,
       built,
+      builtCount,
+      targetCount,
       target,
       validNeutrons,
+      expectedCharge,
       expectedElectrons,
     };
   };
 
   const isSlotSolved = (slotIdx) => getSlotStatus(slotIdx).solved;
-
   const bothSolved = isSlotSolved(0) && isSlotSolved(1);
 
   const handleAdjust = (key, delta) => {
@@ -667,32 +744,90 @@ export function CombineChallengePage() {
     );
   };
 
+  const handleAdjustCount = (slotIdx, delta) => {
+    SFX.pop(slotIdx === 0 ? 6 : 8);
+    setFeedbackMsg('');
+    setActiveSlot(slotIdx);
+    setSlots((prev) =>
+      prev.map((item, idx) =>
+        idx === slotIdx
+          ? { ...item, count: clamp((item.count || 1) + delta, 1, 4) }
+          : item
+      )
+    );
+  };
+
   const handleResetSlot = () => {
     const fresh = makeInitialSlots(challengeIdx);
     setFeedbackMsg('');
-    setSlots((prev) => prev.map((it, idx) => (idx === activeSlot ? fresh[idx] : it)));
+    setSlots((prev) =>
+      prev.map((it, idx) =>
+        idx === activeSlot
+          ? {
+              ...fresh[idx],
+              ...(isIonic && ionicPhase === 'ion'
+                ? {
+                    protons: challenge.slots[idx].targetZ,
+                    neutrons: ELEMENTS_BY_Z[challenge.slots[idx].targetZ].neutrons,
+                    electrons: challenge.slots[idx].targetZ,
+                    count: challenge.slots[idx].count || 1,
+                  }
+                : {}),
+            }
+          : it
+      )
+    );
   };
 
   const handleCheckOrNext = () => {
     if (bothSolved) {
-      setSolvedMap((m) => ({ ...m, [challenge.id]: true }));
+      if (isIonic && ionicPhase === 'neutral') {
+        SFX.success();
+        setIonicPhase('ion');
+        setActiveSlot(0);
+        setFeedbackMsg('');
+        const t0 = challenge.slots[0];
+        const t1 = challenge.slots[1];
+        setPhaseBanner(
+          `Tahap 2/2: Atom netral siap! Sekarang atur elektron untuk membentuk ${formatIonBadge(t0.sym, t0.chargeRequired)} dan ${formatIonBadge(t1.sym, t1.chargeRequired)}.`
+        );
+        return;
+      }
+
+      setLocalSolvedMap((m) => ({ ...m, [challenge.id]: true }));
+      if (onMarkSolved) onMarkSolved(challenge.id);
       setShowSolvedModal(true);
       setFeedbackMsg('');
       return;
     }
+
     SFX.wrong();
     const s0 = getSlotStatus(0);
     const s1 = getSlotStatus(1);
     const formatMissing = (st) => {
       if (st.solved) return null;
       const parts = [];
+      if (!st.countOk) {
+        parts.push(`Jumlah atom (sesuai rumus perlu ${st.targetCount} × ${st.target.sym})`);
+      }
       if (!st.protonOk) parts.push(`Proton (${st.built.protons < st.target.targetZ ? 'kurang' : 'berlebih'})`);
       if (!st.neutronOk) {
         const minN = Math.min(...st.validNeutrons);
         const maxN = Math.max(...st.validNeutrons);
         parts.push(`Neutron (${st.built.neutrons < minN ? 'kurang' : st.built.neutrons > maxN ? 'berlebih' : 'belum pas'})`);
       }
-      if (!st.electronOk) parts.push(`Elektron (${st.built.electrons < st.expectedElectrons ? 'kurang' : 'berlebih'})`);
+      if (!st.electronOk) {
+        if (isIonic && ionicPhase === 'neutral' && st.built.electrons === st.target.targetZ - (st.target.chargeRequired || 0)) {
+          parts.push(`Elektron (untuk Tahap 1 netral perlu ${st.expectedElectrons} e⁻ dulu sebelum menjadi ion)`);
+        } else {
+          const targetLabel = isIonic && ionicPhase === 'ion'
+            ? ` untuk ion ${formatIonBadge(st.target.sym, st.target.chargeRequired)}`
+            : '';
+          parts.push(
+            `Elektron (${st.built.electrons < st.expectedElectrons ? 'kurang' : 'berlebih'}${targetLabel})`
+          );
+        }
+      }
       return `${st.target.latinName} (${st.target.sym}): ${parts.join(', ')}`;
     };
     const missing = [formatMissing(s0), formatMissing(s1)].filter(Boolean).join(' · ');
@@ -704,10 +839,21 @@ export function CombineChallengePage() {
   const handleModalNext = () => {
     const nextSolved = { ...solvedMap, [challenge.id]: true };
     setShowSolvedModal(false);
-    setSolvedMap(nextSolved);
-    setDeckIndices((prev) => dealMysteryDeck(nextSolved, prev));
+    setLocalSolvedMap((m) => ({ ...m, [challenge.id]: true }));
+    if (onMarkSolved) onMarkSolved(challenge.id);
+    setDeckIndices((prev) => dealMysteryDeck(nextSolved, prev, gradeMode));
     setChallengeIdx(null);
   };
+
+  const slot0Target = challenge.slots[0];
+  const slot1Target = challenge.slots[1];
+  const ctaLabel = bothSolved
+    ? isIonic && ionicPhase === 'neutral'
+      ? 'Lanjut ke Transfer Ion →'
+      : 'Gabungkan!'
+    : isIonic && ionicPhase === 'neutral'
+      ? 'Cek Tahap Netral'
+      : 'Cek & Lanjut';
 
   return (
     <>
@@ -720,7 +866,26 @@ export function CombineChallengePage() {
           >
             ← Pilih Mystery Card
           </button>
+
           <AudioControls className="ua-combine-mob-audio" />
+        </div>
+
+        <div className={`ua-phase-strip ${isIonic ? (ionicPhase === 'ion' ? 'is-stage2' : 'is-stage1') : 'is-covalent'}`}>
+          {isIonic ? (
+            <>
+              <span className={`ua-phase-step ${ionicPhase === 'neutral' ? 'is-current' : 'is-done'}`}>
+                1. Atom Netral ({slot0Target.sym} &amp; {slot1Target.sym})
+              </span>
+              <span aria-hidden="true">→</span>
+              <span className={`ua-phase-step ${ionicPhase === 'ion' ? 'is-current' : ''}`}>
+                2. Bentuk Ion ({formatIonBadge(slot0Target.sym, slot0Target.chargeRequired)} + {formatIonBadge(slot1Target.sym, slot1Target.chargeRequired)})
+              </span>
+            </>
+          ) : (
+            <span className="ua-phase-step is-current">
+              Ikatan Kovalen · Sesuaikan jumlah atom ({slot0Target.count}× {slot0Target.sym} + {slot1Target.count}× {slot1Target.sym}) untuk membentuk {challenge.displayFormula}
+            </span>
+          )}
         </div>
 
         <div className="ua-combine-eq">
@@ -728,37 +893,76 @@ export function CombineChallengePage() {
             const slotTarget = challenge.slots[idx];
             const targetEl = ELEMENTS_BY_Z[slotTarget.targetZ];
             const targetTheme = CATEGORY_THEMES[targetEl.cat] || CATEGORY_THEMES.unknown;
-            const solved = isSlotSolved(idx);
+            const st = getSlotStatus(idx);
+            const solved = st.solved;
             const isEditing = activeSlot === idx;
+            const qty = st.builtCount;
 
             return (
-              <div key={slotTarget.sym} style={{ display: 'contents' }}>
-                <button
-                  type="button"
-                  onClick={() => { SFX.click(); setActiveSlot(idx); }}
-                  className={`ua-slot-card ${isEditing ? 'is-active' : ''} ${solved ? 'is-solved' : ''}`}
-                  aria-label={`Edit Atom ${idx + 1}: target ${slotTarget.latinName}`}
-                >
-                  <div
-                    className="ua-element-square ua-slot-sq"
-                    style={{
-                      width: 92,
-                      height: 92,
-                      padding: '8px 10px',
-                      background: targetTheme.bg,
-                    }}
+              <div key={`${slotTarget.sym}-${idx}`} style={{ display: 'contents' }}>
+                <div className={`ua-slot-card ${isEditing ? 'is-active' : ''} ${solved ? 'is-solved' : ''}`}>
+                  <button
+                    type="button"
+                    onClick={() => { SFX.click(); setActiveSlot(idx); }}
+                    className="ua-slot-main-btn"
+                    aria-label={`Edit Atom ${idx + 1}: target ${slotTarget.latinName}`}
+                    aria-pressed={isEditing}
                   >
-                    <span className="ua-slot-sq-num" style={{ fontSize: 9, fontWeight: 600 }}>{slotTarget.targetZ}</span>
-                    <span className="ua-slot-sq-sym" style={{ fontSize: 32, fontWeight: 800, lineHeight: '36px' }}>
-                      {slotTarget.sym}
-                    </span>
-                    <span className="ua-slot-sq-name" style={{ fontSize: 9, fontWeight: 600 }}>{slotTarget.latinName}</span>
-                  </div>
+                    <div
+                      className="ua-element-square ua-slot-sq"
+                      style={{
+                        width: 84,
+                        height: 84,
+                        padding: '7px 9px',
+                        background: targetTheme.bg,
+                      }}
+                    >
+                      <span className="ua-slot-sq-num" style={{ fontSize: 9, fontWeight: 600 }}>{slotTarget.targetZ}</span>
+                      <span className="ua-slot-sq-sym" style={{ fontSize: 30, fontWeight: 800, lineHeight: '34px' }}>
+                        {slotTarget.sym}
+                      </span>
+                      <span className="ua-slot-sq-name" style={{ fontSize: 9, fontWeight: 600 }}>{slotTarget.latinName}</span>
+                    </div>
 
-                  <div className="ua-slot-title" style={{ fontSize: 20, fontWeight: 700, color: '#000', lineHeight: '26px' }}>
-                    {slotTarget.latinName} ({slotTarget.sym})
+                    <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      <div className="ua-slot-title" style={{ fontSize: 19, fontWeight: 700, color: '#000', lineHeight: '24px' }}>
+                        {slotTarget.latinName} ({slotTarget.sym})
+                      </div>
+                      <div className="ua-slot-meta-tag">
+                        {isIonic ? (
+                          ionicPhase === 'neutral'
+                            ? 'Tahap 1: Netral'
+                            : `Target Ion: ${formatIonBadge(slotTarget.sym, slotTarget.chargeRequired)}`
+                        ) : (
+                          `Jumlah: ${qty} atom`
+                        )}
+                        {solved ? ' ✓' : ''}
+                      </div>
+                    </div>
+                  </button>
+
+                  <div className="ua-slot-qty" aria-label={`Jumlah atom ${slotTarget.latinName}`}>
+                    <button
+                      type="button"
+                      className="ua-slot-qty-btn"
+                      onClick={() => handleAdjustCount(idx, -1)}
+                      disabled={qty <= 1}
+                      aria-label={`Kurangi jumlah atom ${slotTarget.latinName}`}
+                    >
+                      −
+                    </button>
+                    <span className="ua-slot-qty-val">{qty}×</span>
+                    <button
+                      type="button"
+                      className="ua-slot-qty-btn"
+                      onClick={() => handleAdjustCount(idx, 1)}
+                      disabled={qty >= 4}
+                      aria-label={`Tambah jumlah atom ${slotTarget.latinName}`}
+                    >
+                      +
+                    </button>
                   </div>
-                </button>
+                </div>
 
                 {idx === 0 && (
                   <div className="ua-eq-plus" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -787,7 +991,9 @@ export function CombineChallengePage() {
               }}
             >
               <EverydayVisual iconKey={challenge.iconKey} size={40} />
-              <span className="ua-target-formula" style={{ fontSize: 20, fontWeight: 800, color: '#141414' }}>{challenge.formula}</span>
+              <span className="ua-target-formula" style={{ fontSize: 20, fontWeight: 800, color: '#141414' }}>
+                {challenge.displayFormula}
+              </span>
             </div>
             <div className="ua-target-title" style={{ fontSize: 22, fontWeight: 800, lineHeight: '28px', color: '#1b1a18' }}>
               {challenge.compoundName}
@@ -797,7 +1003,7 @@ export function CombineChallengePage() {
 
         <div className="ua-lab-grid is-combine">
           <AtomControlPanel
-            title={`Combine: Atom ${activeSlot + 1}`}
+            title={`Combine: Atom ${activeSlot + 1} (${slots[activeSlot].count}×)`}
             protons={curAtom.protons}
             neutrons={curAtom.neutrons}
             electrons={curAtom.electrons}
@@ -813,7 +1019,7 @@ export function CombineChallengePage() {
           />
 
           <div className="ua-combine-right-col" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <ElementFlashcard key={curElement ? curElement.z : 'none'} element={curElement} />
 
               <div className="ua-clue-box">
@@ -839,6 +1045,12 @@ export function CombineChallengePage() {
                 )}
               </div>
 
+              {phaseBanner && !feedbackMsg && (
+                <div style={{ background: '#eefaf6', border: '2px solid #00936d', borderRadius: 12, padding: '10px 14px', fontSize: 13, fontWeight: 600, color: '#065f46' }}>
+                  {phaseBanner}
+                </div>
+              )}
+
               {feedbackMsg && (
                 <div style={{ background: '#fde8e8', border: '2px solid #de3838', borderRadius: 12, padding: '10px 14px', fontSize: 13, fontWeight: 600, color: '#9e2828' }}>
                   {feedbackMsg}
@@ -851,7 +1063,7 @@ export function CombineChallengePage() {
               fullWidth
               leftIcon={FIGMA_ASSETS.saveSolidIcon}
             >
-              {bothSolved ? 'Gabungkan!' : 'Cek & Lanjut'}
+              {ctaLabel}
             </TactileAmberButton>
           </div>
         </div>
