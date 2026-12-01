@@ -616,7 +616,7 @@ export function CombineChallengePage({
     }, 960);
   };
 
-  const solvedCount = Object.values(solvedMap).filter(Boolean).length;
+  // const solvedCount = Object.values(solvedMap).filter(Boolean).length;
 
   if (challengeIdx === null) {
     return (
@@ -628,9 +628,9 @@ export function CombineChallengePage({
                 <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
                   Pilih Mystery Card Kombinasi
                 </h2>
-                <span className="ua-grade-pill">
+                {/* <span className="ua-grade-pill">
                   {solvedCount}/{COMBINE_CHALLENGES.length} Senyawa
-                </span>
+                </span> */}
               </div>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: '20px', color: '#474643' }}>
                 Kocok dek untuk mengacak kombinasi unsur, atur jumlah atom sesuai rumus, dan selesaikan ikatan kovalen maupun pembentukan ion!
