@@ -616,22 +616,15 @@ export function CombineChallengePage({
     }, 960);
   };
 
-  // const solvedCount = Object.values(solvedMap).filter(Boolean).length;
-
   if (challengeIdx === null) {
     return (
       <>
         <div className="ua-view-enter ua-mystery-stage">
           <div className="ua-mystery-header ua-card">
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
-                  Pilih Mystery Card Kombinasi
-                </h2>
-                {/* <span className="ua-grade-pill">
-                  {solvedCount}/{COMBINE_CHALLENGES.length} Senyawa
-                </span> */}
-              </div>
+              <h2 style={{ margin: '0 0 6px', fontSize: 22, fontWeight: 800, color: '#1b1a18' }}>
+                Pilih Mystery Card Kombinasi
+              </h2>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: '20px', color: '#474643' }}>
                 Kocok dek untuk mengacak kombinasi unsur, atur jumlah atom sesuai rumus, dan selesaikan ikatan kovalen maupun pembentukan ion!
               </p>
