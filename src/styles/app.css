@@ -648,6 +648,11 @@ button:focus-visible,
   gap: 14px;
 }
 
+.ua-flashcard-front.is-flippable {
+  padding: 14px 16px 10px;
+  gap: 10px;
+}
+
 .ua-flashcard-badge {
   width: 72px;
   height: 72px;
@@ -663,6 +668,7 @@ button:focus-visible,
 .ua-flashcard-art {
   width: 100%;
   flex: 1;
+  min-height: 0;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -672,41 +678,13 @@ button:focus-visible,
   padding: 10px 12px;
 }
 
-.ua-flashcard-shells {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.88);
-  border-radius: 8px;
-  padding: 4px 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  margin-top: 2px;
-}
-
-.ua-flashcard-shells-lbl {
-  font-size: 9.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--ink-muted);
-}
-
-.ua-flashcard-shells-vals {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-strong);
-  text-align: center;
-}
-
 .ua-flashcard-flip-cue {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  font-size: 9.5px;
+  width: 100%;
+  text-align: right;
+  font-size: 10.5px;
   font-weight: 700;
-  opacity: 0.85;
+  line-height: 1.2;
+  opacity: 0.9;
   pointer-events: none;
 }
 
@@ -3123,9 +3101,6 @@ button:focus-visible,
   .ua-lab-grid.is-atomlab .ua-flashcard-wrap {
     flex-shrink: 0;
   }
-  .ua-lab-grid .ua-flashcard-shells {
-    display: none;
-  }
   .ua-lab-grid.is-atomlab .ua-atomlab-shell-card {
     display: flex;
     flex: 1;
@@ -3217,6 +3192,10 @@ button:focus-visible,
     gap: 8px;
     border-radius: 14px;
   }
+  .ua-lab-grid .ua-flashcard-front.is-flippable {
+    padding: 9px 10px 7px;
+    gap: 5px;
+  }
   .ua-lab-grid .ua-flashcard-front > div:first-child {
     gap: 8px !important;
   }
@@ -3241,23 +3220,22 @@ button:focus-visible,
     font-size: 10px !important;
   }
   .ua-lab-grid .ua-flashcard-art {
-    padding: 6px;
-    gap: 4px;
+    padding: 5px 6px;
+    gap: 3px;
     border-radius: 8px;
   }
   .ua-lab-grid .ua-flashcard-art svg,
   .ua-lab-grid .ua-flashcard-art img {
-    max-width: 40px !important;
-    max-height: 40px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
   }
   .ua-lab-grid .ua-flashcard-art > div {
     font-size: 10px !important;
-    line-height: 13px !important;
+    line-height: 12.5px !important;
   }
   .ua-lab-grid .ua-flashcard-flip-cue {
-    top: 4px;
-    right: 6px;
-    font-size: 8px;
+    font-size: 8.8px;
+    line-height: 1.1;
   }
   .ua-lab-grid .ua-flashcard-flip-back {
     gap: 5px;

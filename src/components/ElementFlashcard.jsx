@@ -16,8 +16,6 @@ function isDarkSurface(hex) {
   return lum < 0.36;
 }
 
-const SHELL_NAMES = ['K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R'];
-
 export function ElementFlashcard({ element, shells = null, flippable = false }) {
   const [flipped, setFlipped] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -80,33 +78,23 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
         </div>
       </div>
 
-      <div className="ua-flashcard-art" style={{ background: theme.softBox, position: 'relative' }}>
-        <EverydayVisual z={element.z} iconKey={element.iconKey} size={shells ? 50 : 70} />
+      <div className="ua-flashcard-art" style={{ background: theme.softBox }}>
+        <EverydayVisual z={element.z} iconKey={element.iconKey} size={flippable ? 64 : 70} />
         <div className="ua-flashcard-everyday" style={{ fontSize: 12.5, fontWeight: 600, color: '#1b1a18', textAlign: 'center' }}>
           {element.everydayItem}
         </div>
-        {Array.isArray(shells) && (
-          <div className="ua-flashcard-shells" aria-label="Susunan kulit elektron">
-            <span className="ua-flashcard-shells-lbl">Kulit</span>
-            <span className="ua-flashcard-shells-vals">
-              {shells.length > 0
-                ? shells.map((count, idx) => `${SHELL_NAMES[idx] || idx + 1}:${count}`).join(' · ')
-                : '0 e⁻'}
-            </span>
-          </div>
-        )}
-        {flippable && (
-          <span className="ua-flashcard-flip-cue" style={{ color: theme.boxText }}>
-            Klik detail ↻
-          </span>
-        )}
       </div>
+      {flippable && (
+        <div className="ua-flashcard-flip-cue" style={{ color: headerInk }}>
+          Info kulit →
+        </div>
+      )}
     </>
   ) : (
     <div className="ua-flashcard-flip-back">
       <div className="ua-flashcard-back-hdr">
         <span className="ua-flashcard-back-sym" style={{ color: headerInk }}>
-          {element.sym} · #{element.z}
+          {element.sym}
         </span>
         <span className="ua-flashcard-back-cat" style={{ background: theme.softBox, color: theme.boxText }}>
           {theme.label}
@@ -158,7 +146,7 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
           onClick={handleFlip}
           aria-pressed={flipped}
           aria-label={`Kartu unsur ${element.latinName}, klik untuk ${flipped ? 'kembali ke visual' : 'melihat detail'}`}
-          className={`ua-flashcard-front ${flipped ? 'is-flipped' : ''}`}
+          className={`ua-flashcard-front ${!flipped ? 'is-flippable' : 'is-flipped'}`}
           style={frontStyle}
         >
           {cardInner}
