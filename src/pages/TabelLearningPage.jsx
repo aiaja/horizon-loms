@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORY_THEMES, LEGEND_ORDER } from '../data/categories';
-import { ELEMENTS_BY_Z, PERIODIC_TILES } from '../data/elements';
+import { ELEMENTS, ELEMENTS_BY_Z, PERIODIC_TILES } from '../data/elements';
 import {
   getElectronShells,
   getPeriodicPositionSummary,
@@ -9,14 +9,158 @@ import {
 } from '../utils/chemistry';
 import { BohrAtom } from '../components/BohrAtom';
 import { ElementFlashcard } from '../components/ElementFlashcard';
+import { EverydayVisual } from '../components/EverydayVisual';
+import { MascotHead } from '../components/MascotHead';
 import { TactileAmberButton } from '../components/TactileButton';
 import { SFX } from '../utils/sfx';
 
-const COMPARE_PRESETS = [
-  { label: 'Na vs K (Segolongan)', zs: [11, 19] },
-  { label: 'Na vs Cl (Seperiode)', zs: [11, 17] },
-  { label: 'C vs Si (Golongan 14)', zs: [6, 14] },
+const SHELL_NAMES = ['K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R'];
+
+const GROUP_HEADERS = [
+  { group: 1, col: 1, row: 1 },
+  { group: 2, col: 2, row: 2 },
+  ...Array.from({ length: 10 }, (_, i) => ({ group: i + 3, col: i + 3, row: 4 })),
+  ...Array.from({ length: 5 }, (_, i) => ({ group: i + 13, col: i + 13, row: 2 })),
+  { group: 18, col: 18, row: 1 },
 ];
+
+/**
+ * Custom searchable element picker for the Compare modal so each option displays
+ * its category badge, symbol, atomic number, and Indonesian name without native select chrome.
+ */
+function CompareElementDropdown({ valueZ, onChange, ariaLabel }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const wrapRef = useRef(null);
+  const searchRef = useRef(null);
+
+  const selected = ELEMENTS_BY_Z[valueZ] || ELEMENTS_BY_Z[11];
+  const selTheme = CATEGORY_THEMES[selected.cat] || CATEGORY_THEMES.unknown;
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    const t = setTimeout(() => searchRef.current?.focus(), 20);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  const q = query.trim().toLowerCase();
+  const filtered = q
+    ? ELEMENTS.filter(
+        (item) =>
+          String(item.z) === q ||
+          item.sym.toLowerCase().includes(q) ||
+          (item.nameId || '').toLowerCase().includes(q) ||
+          (item.latinName || '').toLowerCase().includes(q)
+      )
+    : ELEMENTS;
+
+  return (
+    <div ref={wrapRef} className="ua-compare-picker">
+      <button
+        type="button"
+        className={`ua-compare-picker-btn${open ? ' is-open' : ''}`}
+        aria-label={ariaLabel}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        style={{ borderColor: open ? selTheme.bg : undefined }}
+        onClick={() => {
+          SFX.click();
+          setQuery('');
+          setOpen((prev) => !prev);
+        }}
+      >
+        <span className="ua-compare-picker-badge" style={{ background: selTheme.bg }}>
+          <span>{selected.sym}</span>
+        </span>
+        <span className="ua-compare-picker-name">{selected.nameId || selected.latinName}</span>
+        <svg
+          className={`ua-compare-picker-chevron${open ? ' is-open' : ''}`}
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+
+      {open && (
+        <div className="ua-compare-picker-menu" role="listbox" aria-label={ariaLabel}>
+          <div className="ua-compare-picker-search-wrap">
+            <input
+              ref={searchRef}
+              type="text"
+              className="ua-compare-picker-search"
+              placeholder="Cari nama, simbol, atau nomor..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <div className="ua-compare-picker-list">
+            {filtered.length === 0 ? (
+              <div className="ua-compare-picker-empty">Unsur tidak ditemukan.</div>
+            ) : (
+              filtered.map((item) => {
+                const th = CATEGORY_THEMES[item.cat] || CATEGORY_THEMES.unknown;
+                const isSelected = item.z === selected.z;
+                return (
+                  <button
+                    key={item.z}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`ua-compare-picker-option${isSelected ? ' is-selected' : ''}`}
+                    onClick={() => {
+                      SFX.click();
+                      onChange(item.z);
+                      setOpen(false);
+                      setQuery('');
+                    }}
+                  >
+                    <span className="ua-compare-picker-opt-sym" style={{ background: th.bg }}>
+                      {item.sym}
+                    </span>
+                    <span className="ua-compare-picker-opt-text">
+                      <strong>{item.nameId || item.latinName}</strong>
+                      <span>{item.z}</span>
+                    </span>
+                    {isSelected && (
+                      <span className="ua-compare-picker-check" style={{ color: th.bg }} aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function TabelLearningPage({
   onOpenInLab,
@@ -26,9 +170,7 @@ export function TabelLearningPage({
   const [selectedZ, setSelectedZ] = useState(14);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeCat, setActiveCat] = useState(null);
-  const [hoveredCat, setHoveredCat] = useState(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileLegendOpen, setMobileLegendOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [compareZs, setCompareZs] = useState([11, 19]);
   const [compareOpen, setCompareOpen] = useState(false);
@@ -72,19 +214,15 @@ export function TabelLearningPage({
       const t = e.target;
       if (
         t.closest('.ua-ptile:not(:disabled)') ||
-        t.closest('.ua-legend-pill') ||
         t.closest('.ua-cat-dropdown') ||
         t.closest('.ua-search-input-wrap') ||
         t.closest('.ua-compare-open-btn') ||
-        t.closest('.ua-mobile-legend-panel') ||
-        t.closest('.ua-mobile-legend-toggle') ||
         t.closest('.ua-topnav') ||
         t.closest('.ua-sfx-pill')
       ) {
         return;
       }
       setActiveCat(null);
-      setHoveredCat(null);
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
@@ -125,7 +263,7 @@ export function TabelLearningPage({
 
   const theme = CATEGORY_THEMES[element.cat] || CATEGORY_THEMES.unknown;
   const q = searchQuery.trim().toLowerCase();
-  const effectiveCat = hoveredCat || activeCat;
+  const effectiveCat = activeCat;
 
   const mainTiles = PERIODIC_TILES.filter((t) => t.row !== null);
   const lanthanides = PERIODIC_TILES.filter((t) => !t.isRange && t.fRow === 1);
@@ -153,15 +291,14 @@ export function TabelLearningPage({
     if (onExploreElement) onExploreElement(targetZ);
   };
 
-  const handleToggleCompareZ = (z) => {
+  const handleCompareFromDrawer = (z) => {
     SFX.click();
     setCompareZs((prev) => {
-      if (prev.includes(z)) {
-        return prev.length > 1 ? prev.filter((item) => item !== z) : prev;
-      }
-      if (prev.length < 2) return [...prev, z];
+      if (prev.includes(z)) return prev;
       return [prev[1], z];
     });
+    setDrawerOpen(false);
+    setCompareOpen(true);
   };
 
   const renderElementTiles = (tiles, isFBlock = false) =>
@@ -176,8 +313,8 @@ export function TabelLearningPage({
           onClick={() => handleTileClick(tile)}
           className={`ua-ptile ${tile.isRange ? 'is-range' : ''} ${isSelected ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
           style={{
-            gridColumn: isFBlock ? tile.fCol : tile.col,
-            gridRow: isFBlock ? tile.fRow : tile.row,
+            gridColumn: (isFBlock ? tile.fCol : tile.col) + 1,
+            gridRow: isFBlock ? tile.fRow : tile.row + 1,
             background: tile.bg,
           }}
           aria-label={tile.isRange ? `Rentang ${tile.label}` : `${tile.latinName}, nomor atom ${tile.z}`}
@@ -218,110 +355,113 @@ export function TabelLearningPage({
       <div className="ua-view-enter">
         <section className="ua-card" aria-label="Tabel Periodik Interaktif">
           <div className="ua-table-toolbar">
-            <div className="ua-legend-wrap" role="group" aria-label="Filter kategori unsur">
-              {LEGEND_ORDER.map((catId) => {
-                const cat = CATEGORY_THEMES[catId];
-                const isSelected = activeCat === catId;
-                const isDimmed = effectiveCat && effectiveCat !== catId;
-                return (
-                  <button
-                    key={catId}
-                    type="button"
-                    onMouseEnter={() => setHoveredCat(catId)}
-                    onMouseLeave={() => setHoveredCat(null)}
-                    onFocus={() => setHoveredCat(catId)}
-                    onBlur={() => setHoveredCat(null)}
-                    onClick={() => { SFX.click(); setActiveCat(isSelected ? null : catId); }}
-                    className={`ua-legend-pill ${isSelected ? 'is-selected' : ''} ${hoveredCat === catId ? 'is-hovered' : ''} ${isDimmed ? 'is-dimmed' : ''}`}
-                    style={{ background: cat.pillBg }}
-                    aria-pressed={isSelected}
+            <div className="ua-table-tools-left">
+              <div className="ua-cat-dropdown" ref={dropdownRef}>
+                <button
+                  type="button"
+                  className="ua-cat-dropdown-btn"
+                  style={{ background: activeCat ? CATEGORY_THEMES[activeCat].pillBg : '#f3f2f2' }}
+                  onClick={() => { SFX.click(); setDropdownOpen((o) => !o); }}
+                  aria-haspopup="listbox"
+                  aria-expanded={dropdownOpen}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                    <span
+                      className="ua-legend-dot"
+                      style={{ background: activeCat ? CATEGORY_THEMES[activeCat].dot : '#707070' }}
+                    />
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {activeCat ? CATEGORY_THEMES[activeCat].label : 'Semua Kategori Unsur'}
+                    </span>
+                  </span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{
+                      flexShrink: 0,
+                      transform: dropdownOpen ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.16s ease',
+                    }}
+                    aria-hidden="true"
                   >
-                    <span className="ua-legend-dot" style={{ background: cat.dot }} />
-                    <span>{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
 
-            <div className="ua-cat-dropdown" ref={dropdownRef}>
+                {dropdownOpen && (
+                  <div className="ua-cat-dropdown-menu" role="listbox" aria-label="Pilih kategori unsur">
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={!activeCat}
+                      className={`ua-cat-dropdown-item ${!activeCat ? 'is-active' : ''}`}
+                      onClick={() => {
+                        SFX.click();
+                        setActiveCat(null);
+                        setDropdownOpen(false);
+                      }}
+                    >
+                      <span className="ua-legend-dot" style={{ background: '#707070' }} />
+                      <span style={{ flex: 1, textAlign: 'left' }}>Semua Kategori Unsur</span>
+                      {!activeCat && <span aria-hidden="true">✓</span>}
+                    </button>
+                    {LEGEND_ORDER.map((catId) => {
+                      const cat = CATEGORY_THEMES[catId];
+                      const isSelected = activeCat === catId;
+                      return (
+                        <button
+                          key={catId}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          className={`ua-cat-dropdown-item ${isSelected ? 'is-active' : ''}`}
+                          onClick={() => {
+                            SFX.click();
+                            setActiveCat(isSelected ? null : catId);
+                            setDropdownOpen(false);
+                          }}
+                        >
+                          <span className="ua-legend-dot" style={{ background: cat.dot }} />
+                          <span style={{ flex: 1, textAlign: 'left' }}>{cat.label}</span>
+                          {isSelected && <span aria-hidden="true">✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
               <button
                 type="button"
-                className="ua-cat-dropdown-btn"
-                style={{ background: activeCat ? CATEGORY_THEMES[activeCat].pillBg : '#f3f2f2' }}
-                onClick={() => { SFX.click(); setDropdownOpen((o) => !o); }}
-                aria-haspopup="listbox"
-                aria-expanded={dropdownOpen}
+                onClick={() => { SFX.click(); setCompareOpen(true); }}
+                className="ua-sfx-pill ua-compare-open-btn"
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                  <span
-                    className="ua-legend-dot"
-                    style={{ background: activeCat ? CATEGORY_THEMES[activeCat].dot : '#707070' }}
-                  />
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {activeCat ? CATEGORY_THEMES[activeCat].label : 'Semua Kategori Unsur'}
-                  </span>
-                </span>
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.4"
+                  strokeWidth="2.1"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  style={{
-                    flexShrink: 0,
-                    transform: dropdownOpen ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.16s ease',
-                  }}
                   aria-hidden="true"
                 >
-                  <polyline points="6 9 12 15 18 9" />
+                  <circle cx="6" cy="6" r="2.2" />
+                  <circle cx="18" cy="18" r="2.2" />
+                  <path d="M6 8.5V16a2 2 0 0 0 2 2h5.5" />
+                  <polyline points="11.5 15.5 14 18 11.5 20.5" />
+                  <path d="M18 15.5V8a2 2 0 0 0-2-2h-5.5" />
+                  <polyline points="12.5 3.5 10 6 12.5 8.5" />
                 </svg>
+                <span>Bandingkan</span>
               </button>
-
-              {dropdownOpen && (
-                <div className="ua-cat-dropdown-menu" role="listbox" aria-label="Pilih kategori unsur">
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={!activeCat}
-                    className={`ua-cat-dropdown-item ${!activeCat ? 'is-active' : ''}`}
-                    onClick={() => {
-                      SFX.click();
-                      setActiveCat(null);
-                      setDropdownOpen(false);
-                    }}
-                  >
-                    <span className="ua-legend-dot" style={{ background: '#707070' }} />
-                    <span style={{ flex: 1, textAlign: 'left' }}>Semua Kategori Unsur</span>
-                    {!activeCat && <span aria-hidden="true">✓</span>}
-                  </button>
-                  {LEGEND_ORDER.map((catId) => {
-                    const cat = CATEGORY_THEMES[catId];
-                    const isSelected = activeCat === catId;
-                    return (
-                      <button
-                        key={catId}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        className={`ua-cat-dropdown-item ${isSelected ? 'is-active' : ''}`}
-                        onClick={() => {
-                          SFX.click();
-                          setActiveCat(isSelected ? null : catId);
-                          setDropdownOpen(false);
-                        }}
-                      >
-                        <span className="ua-legend-dot" style={{ background: cat.dot }} />
-                        <span style={{ flex: 1, textAlign: 'left' }}>{cat.label}</span>
-                        {isSelected && <span aria-hidden="true">✓</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
             </div>
 
             <div className="ua-table-tools-right">
@@ -350,46 +490,8 @@ export function TabelLearningPage({
                   aria-label="Cari unsur di tabel periodik"
                 />
               </div>
-
-              <button
-                type="button"
-                onClick={() => { SFX.click(); setCompareOpen(true); }}
-                className="ua-sfx-pill ua-compare-open-btn"
-              >
-                Bandingkan ({cmpA.sym} vs {cmpB.sym})
-              </button>
-
-              <button
-                type="button"
-                onClick={() => { SFX.click(); setMobileLegendOpen((o) => !o); }}
-                className="ua-sfx-pill ua-mobile-legend-toggle"
-                aria-expanded={mobileLegendOpen}
-              >
-                Legenda
-              </button>
             </div>
           </div>
-
-          {mobileLegendOpen && (
-            <div className="ua-mobile-legend-panel" role="group" aria-label="Legenda warna kategori unsur">
-              {LEGEND_ORDER.map((catId) => {
-                const cat = CATEGORY_THEMES[catId];
-                const isSelected = activeCat === catId;
-                return (
-                  <button
-                    key={catId}
-                    type="button"
-                    onClick={() => { SFX.click(); setActiveCat(isSelected ? null : catId); }}
-                    className={`ua-legend-pill ${isSelected ? 'is-selected' : ''}`}
-                    style={{ background: cat.pillBg }}
-                  >
-                    <span className="ua-legend-dot" style={{ background: cat.dot }} />
-                    <span>{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
 
           <div className="ua-ptable-scroll-hint" aria-hidden="true">
             <span>← Geser ke samping untuk ke-18 golongan · Klik unsur untuk lihat detail →</span>
@@ -397,8 +499,42 @@ export function TabelLearningPage({
 
           <div className="ua-ptable-scroll-wrap">
             <div className="ua-ptable-scroll">
-              <div className="ua-ptable-grid">{renderElementTiles(mainTiles, false)}</div>
-              <div className="ua-fblock-grid">{renderElementTiles([...lanthanides, ...actinides], true)}</div>
+              <div className="ua-ptable-grid">
+                {GROUP_HEADERS.map(({ group, col, row }) => (
+                  <div
+                    key={`g-${group}`}
+                    className="ua-ptable-axis is-group"
+                    style={{ gridColumn: col + 1, gridRow: row }}
+                    aria-hidden="true"
+                  >
+                    {group}
+                  </div>
+                ))}
+                {[1, 2, 3, 4, 5, 6, 7].map((period) => (
+                  <div
+                    key={`p-${period}`}
+                    className="ua-ptable-axis is-period"
+                    style={{ gridColumn: 1, gridRow: period + 1 }}
+                    aria-hidden="true"
+                  >
+                    {period}
+                  </div>
+                ))}
+                {renderElementTiles(mainTiles, false)}
+              </div>
+              <div className="ua-fblock-grid">
+                {[6, 7].map((period, i) => (
+                  <div
+                    key={`fp-${period}`}
+                    className="ua-ptable-axis is-period"
+                    style={{ gridColumn: 4, gridRow: i + 1 }}
+                    aria-hidden="true"
+                  >
+                    {period}
+                  </div>
+                ))}
+                {renderElementTiles([...lanthanides, ...actinides], true)}
+              </div>
             </div>
           </div>
         </section>
@@ -519,11 +655,12 @@ export function TabelLearningPage({
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, paddingBottom: 8 }}>
                 <button
                   type="button"
-                  onClick={() => handleToggleCompareZ(element.z)}
-                  className="ua-sfx-pill"
+                  onClick={() => handleCompareFromDrawer(element.z)}
+                  className="ua-sfx-pill ua-compare-open-btn"
                   style={{ minHeight: 44 }}
                 >
-                  {compareZs.includes(element.z) ? `Dipilih Bandingkan (${element.sym}) ✓` : `+ Bandingkan ${element.sym}`}
+                  <span aria-hidden="true">⇄</span>
+                  <span>Bandingkan {element.sym}</span>
                 </button>
                 <TactileAmberButton onClick={() => { SFX.click(); setDrawerOpen(false); onOpenInLab(element); }}>
                   Menuju Atom Lab
@@ -563,56 +700,93 @@ export function TabelLearningPage({
             </div>
 
             <div className="ua-compare-body">
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {COMPARE_PRESETS.map((preset) => {
-                  const active = compareZs[0] === preset.zs[0] && compareZs[1] === preset.zs[1];
-                  return (
-                    <button
-                      key={preset.label}
-                      type="button"
-                      className={`ua-sfx-pill ${active ? 'is-on' : ''}`}
-                      onClick={() => { SFX.click(); setCompareZs(preset.zs); }}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
-              </div>
-
               <div className="ua-compare-grid">
                 {[
-                  { el: cmpA, shells: shellsA, val: valA, ref: refA },
-                  { el: cmpB, shells: shellsB, val: valB, ref: refB },
-                ].map(({ el, shells, val, ref }) => {
+                  { el: cmpA, shells: shellsA, val: valA, ref: refA, slotIdx: 0 },
+                  { el: cmpB, shells: shellsB, val: valB, ref: refB, slotIdx: 1 },
+                ].map(({ el, shells, val, ref, slotIdx }) => {
                   const th = CATEGORY_THEMES[el.cat] || CATEGORY_THEMES.unknown;
                   return (
-                    <div key={el.z} className="ua-compare-col">
-                      <div className="ua-compare-col-head">
-                        <div className="ua-element-square" style={{ width: 64, height: 64, background: th.bg, padding: 6 }}>
-                          <span style={{ fontSize: 8 }}>{el.z}</span>
-                          <span style={{ fontSize: 22, fontWeight: 800 }}>{el.sym}</span>
+                    <div
+                      key={`${slotIdx}-${el.z}`}
+                      className="ua-compare-col"
+                      style={{
+                        background: th.lightCardBg,
+                        borderColor: th.bg,
+                      }}
+                    >
+                      <CompareElementDropdown
+                        valueZ={el.z}
+                        ariaLabel={`Pilih Unsur ${slotIdx + 1} untuk dibandingkan`}
+                        onChange={(nextZ) => {
+                          setCompareZs((prev) => (slotIdx === 0 ? [nextZ, prev[1]] : [prev[0], nextZ]));
+                        }}
+                      />
+
+                      <div className="ua-compare-hero">
+                        <div className="ua-element-square" style={{ width: 64, height: 64, background: th.bg, padding: 6, flexShrink: 0 }}>
+                          <span style={{ fontSize: 8.5, fontWeight: 700 }}>{el.z}</span>
+                          <span style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.05 }}>{el.sym}</span>
                           <span style={{ fontSize: 7.5 }}>{el.latinName}</span>
                         </div>
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: 16, fontWeight: 800, color: '#1b1a18' }}>
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div style={{ fontSize: 17, fontWeight: 800, color: '#1b1a18', lineHeight: 1.2 }}>
                             {el.nameId || el.latinName}
                           </div>
-                          <div style={{ fontSize: 12, color: '#474643' }}>{th.label}</div>
+                          <span className="ua-compare-cat-chip" style={{ background: th.pillBg, color: '#1b1a18' }}>
+                            <span className="ua-legend-dot" style={{ background: th.dot, width: 8, height: 8 }} />
+                            {th.label}
+                          </span>
+                        </div>
+                        <div className="ua-compare-bohr-mini" aria-hidden="true">
+                          <BohrAtom protons={el.z} neutrons={el.neutrons} electrons={el.z} size={96} animateOrbit={false} />
                         </div>
                       </div>
-                      <ul className="ua-compare-facts">
-                        <li><strong>Posisi:</strong> Periode {el.period}, Gol. {el.group} (blok-{val.block})</li>
-                        <li><strong>Kulit ({shells.length}):</strong> ({shells.join(', ')})</li>
-                        <li><strong>Valensi:</strong> {val.detailValue}</li>
-                        <li><strong>Isotop Ref.:</strong> {ref.labelId} ({el.z}p, {el.neutrons}n, {el.z}e⁻)</li>
-                      </ul>
+
+                      <div className="ua-compare-shells-row">
+                        <span className="ua-compare-stat-lbl">{shells.length} Kulit:</span>
+                        <div className="ua-compare-shell-chips">
+                          {shells.map((cnt, sIdx) => (
+                            <span key={sIdx} className="ua-compare-shell-chip">
+                              {SHELL_NAMES[sIdx] || sIdx + 1}:{cnt}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="ua-compare-stats-grid">
+                        <div className="ua-compare-stat-box">
+                          <span className="ua-compare-stat-lbl">Posisi Periodik</span>
+                          <span className="ua-compare-stat-val">Periode {el.period} · Gol. {el.group} (blok-{val.block})</span>
+                        </div>
+                        <div className="ua-compare-stat-box">
+                          <span className="ua-compare-stat-lbl">Elektron Valensi</span>
+                          <span className="ua-compare-stat-val">{val.detailValue}</span>
+                        </div>
+                        <div className="ua-compare-stat-box">
+                          <span className="ua-compare-stat-lbl">Isotop Referensi</span>
+                          <span className="ua-compare-stat-val">{ref.labelId} ({el.z}p · {el.neutrons}n · {el.z}e⁻)</span>
+                        </div>
+                        <div className="ua-compare-stat-box is-everyday">
+                          <EverydayVisual z={el.z} iconKey={el.iconKey} size={22} />
+                          <span className="ua-compare-stat-val" style={{ fontSize: 11.5 }}>{el.everydayItem}</span>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="ua-isotope-ref-note" style={{ margin: 0 }}>
-                <strong>Pola Periodik:</strong> {compareConclusion}
+              <div className="ua-compare-insight">
+                <MascotHead size={40} mood="happy" />
+                <div>
+                  <strong style={{ fontSize: 12.5, color: '#0f766e', display: 'block', marginBottom: 2 }}>
+                    Kesimpulan Pola Periodik
+                  </strong>
+                  <span style={{ fontSize: 12.5, lineHeight: '18px', color: '#1b1a18' }}>
+                    {compareConclusion}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

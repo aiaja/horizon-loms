@@ -9,13 +9,6 @@ import { SFX } from '../utils/sfx';
 const ROUND_SIZE = 6;
 const SEEN_STORAGE_KEY = 'ua_battle_seen_ids_v1';
 
-const DIFF_LABELS = {
-  all: 'Semua Level',
-  dasar: 'Dasar',
-  menengah: 'Menengah',
-  lanjut: 'Lanjut',
-};
-
 function randomInt(maxExclusive) {
   if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
     const buf = new Uint32Array(1);
@@ -339,29 +332,6 @@ export function AtomBattlePage({
                 </div>
               </div>
 
-              <div className="ua-battle-filter-row" role="group" aria-label="Filter tingkat kesulitan soal">
-                <div className="ua-battle-filter-group" role="group" aria-label="Tingkat kesulitan">
-                  {['all', 'dasar', 'menengah', 'lanjut'].map((d) => {
-                    const unavailable = d !== 'all' && !QUIZ_QUESTIONS.some(
-                      (item) => (gradeMode === 'all' || item.grade === gradeMode) && item.difficulty === d
-                    );
-                    return (
-                      <button
-                        key={d}
-                        type="button"
-                        disabled={unavailable}
-                        title={unavailable ? 'Level Lanjut hanya tersedia pada Kelas X atau Semua Jenjang' : undefined}
-                        onClick={() => startFreshRound(d)}
-                        className={`ua-battle-filter-chip is-diff ${diffFilter === d ? 'is-active' : ''}`}
-                        aria-pressed={diffFilter === d}
-                      >
-                        {DIFF_LABELS[d]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               <div style={{ width: '100%', height: 8, background: '#f3f2f2', borderRadius: 10, overflow: 'hidden' }}>
                 <div
                   style={{
@@ -372,12 +342,6 @@ export function AtomBattlePage({
                     transition: 'width 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                 />
-              </div>
-
-              <div className="ua-battle-q-meta">
-                <span className="ua-grade-pill">Kelas {q.grade === '9' ? 'IX' : 'X'}</span>
-                <span className="ua-grade-pill is-bond">{DIFF_LABELS[q.difficulty] || 'Menengah'}</span>
-                {q.competency && <span className="ua-grade-pill is-comp">{q.competency}</span>}
               </div>
 
               <p key={q.id} className="ua-view-enter" style={{ margin: 0, fontSize: 18, fontWeight: 600, lineHeight: '27px', color: '#000' }}>
@@ -551,7 +515,7 @@ export function AtomBattlePage({
                 onClick={() => { SFX.click(); onGoHome(); }}
                 className="ua-modal-ghost-btn is-auto"
               >
-                <span className="ua-modal-ghost-inner">Kembali ke Beranda</span>
+                <span className="ua-modal-ghost-inner">Beranda</span>
               </button>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ELEMENTS_BY_Z, PERIODIC_TILES } from '../data/elements';
 import { LAB_MISSIONS, POPULAR_LAB_ZS } from '../data/labMissions';
 import { FIGMA_ASSETS } from '../assets/figmaAssets';
-import { assessIsotope, formatIonBadge, getValenceInfo } from '../utils/chemistry';
+import { assessIsotope, formatIonBadge, getReferenceIsotopeInfo, getValenceInfo } from '../utils/chemistry';
 import { AtomControlPanel } from '../components/AtomControlPanel';
 import { AtomCanvasCard } from '../components/AtomCanvasCard';
 import { DiceIcon } from '../components/DiceIcon';
@@ -13,7 +13,14 @@ import { TactileAmberButton } from '../components/TactileButton';
 import { SFX } from '../utils/sfx';
 
 const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
-const SHELL_LETTERS = ['K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R'];
+
+const MINI_GROUP_HEADERS = [
+  { group: 1, col: 1, row: 1 },
+  { group: 2, col: 2, row: 2 },
+  ...Array.from({ length: 10 }, (_, i) => ({ group: i + 3, col: i + 3, row: 4 })),
+  ...Array.from({ length: 5 }, (_, i) => ({ group: i + 13, col: i + 13, row: 2 })),
+  { group: 18, col: 18, row: 1 },
+];
 
 function isValidIsotopeForMission(protons, neutrons) {
   const el = ELEMENTS_BY_Z[protons];
@@ -60,6 +67,7 @@ export function AtomLabPage({
   const curElement = ELEMENTS_BY_Z[atom.protons] || null;
   const valenceInfo = getValenceInfo(atom.protons, atom.electrons, curElement);
   const shells = valenceInfo.shells;
+  const refIso = curElement ? getReferenceIsotopeInfo(curElement) : null;
   const mainMiniTiles = PERIODIC_TILES.filter((t) => t.row !== null && !t.isRange);
 
   const evaluateAtomMissions = (next, prevAtom, actionSource = 'adjust') => {
@@ -238,27 +246,29 @@ export function AtomLabPage({
               flippable
             />
 
-            {/* di hp info kulit ditaruh bawah flashcard supaya sejajar tingginya sama panel Atom Lab */}
+            {/* di hp info detail kulit (pengganti flip card) ditaruh bawah flashcard supaya sejajar tingginya sama panel Atom Lab */}
             <div className="ua-atomlab-shell-card" aria-label="Informasi konfigurasi kulit elektron">
               <div className="ua-atomlab-shell-hdr">
                 <span className="ua-atomlab-shell-title">Info Kulit</span>
                 <span className="ua-atomlab-shell-badge">{shells.length} Kulit</span>
               </div>
-              {shells.length > 0 ? (
-                <div className="ua-atomlab-shell-grid">
-                  {shells.map((count, idx) => (
-                    <div key={SHELL_LETTERS[idx] || idx} className="ua-atomlab-shell-item">
-                      <span className="ua-atomlab-shell-name">{SHELL_LETTERS[idx] || idx + 1}</span>
-                      <span className="ua-atomlab-shell-cnt">{count} e⁻</span>
-                    </div>
-                  ))}
+              <div className="ua-atomlab-shell-detail">
+                <div>
+                  <strong>Konfigurasi Kulit:</strong> {shells.length > 0 ? `(${shells.join(', ')})` : '0 e⁻'}
                 </div>
-              ) : (
-                <div className="ua-atomlab-shell-empty">Belum ada elektron</div>
-              )}
-              <div className="ua-atomlab-shell-foot">
-                Valensi: <strong>{valenceInfo.outerElectrons} e⁻</strong>
-                {valenceInfo.isTransitionOrF ? ` (blok-${valenceInfo.block})` : ''}
+                <div>
+                  <strong>Elektron Valensi:</strong> {valenceInfo.detailValue}
+                </div>
+                {refIso && (
+                  <div>
+                    <strong>Massa Atom:</strong> ≈ {refIso.massNumber} u ({refIso.labelId})
+                  </div>
+                )}
+                {curElement && (
+                  <div>
+                    <strong>Posisi:</strong> Periode {curElement.period}, Gol. {curElement.group} (blok-{valenceInfo.block})
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -282,6 +292,26 @@ export function AtomLabPage({
                 className="ua-mini-ptable-grid"
                 aria-label="Peta mini tabel periodik"
               >
+                {MINI_GROUP_HEADERS.map(({ group, col, row }) => (
+                  <div
+                    key={`mg-${group}`}
+                    className="ua-mini-ptable-axis is-group"
+                    style={{ gridColumn: col + 1, gridRow: row }}
+                    aria-hidden="true"
+                  >
+                    {group}
+                  </div>
+                ))}
+                {[1, 2, 3, 4, 5, 6, 7].map((period) => (
+                  <div
+                    key={`mp-${period}`}
+                    className="ua-mini-ptable-axis is-period"
+                    style={{ gridColumn: 1, gridRow: period + 1 }}
+                    aria-hidden="true"
+                  >
+                    {period}
+                  </div>
+                ))}
                 {mainMiniTiles.map((tile) => {
                   const isMatch = tile.z === atom.protons;
                   return (
@@ -292,8 +322,8 @@ export function AtomLabPage({
                       title={`${tile.latinName} (${tile.sym})`}
                       className={`ua-mini-ptile ${isMatch ? 'is-match' : ''}`}
                       style={{
-                        gridColumn: tile.col,
-                        gridRow: tile.row,
+                        gridColumn: tile.col + 1,
+                        gridRow: tile.row + 1,
                         background: tile.bg,
                       }}
                     >

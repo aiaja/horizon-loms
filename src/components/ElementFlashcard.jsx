@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CATEGORY_THEMES } from '../data/categories';
 import { getReferenceIsotopeInfo, getValenceInfo } from '../utils/chemistry';
 import { EverydayVisual } from './EverydayVisual';
@@ -19,6 +19,23 @@ function isDarkSurface(hex) {
 export function ElementFlashcard({ element, shells = null, flippable = false }) {
   const [flipped, setFlipped] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [isMobile, setIsMobile] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 767px)').matches : false
+  ));
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => {
+      setIsMobile(e.matches);
+      if (e.matches) setFlipped(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const canFlip = flippable && !isMobile;
+  const isShowingBack = canFlip && flipped;
 
   if (!element) {
     return (
@@ -54,12 +71,12 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
   };
 
   const handleFlip = () => {
-    if (!flippable) return;
+    if (!canFlip) return;
     SFX.click();
     setFlipped((f) => !f);
   };
 
-  const cardInner = !flipped ? (
+  const cardInner = !isShowingBack ? (
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%' }}>
         <div className="ua-flashcard-badge" style={{ background: theme.softBox, color: theme.boxText }}>
@@ -83,12 +100,12 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
       </div>
 
       <div className="ua-flashcard-art" style={{ background: theme.softBox }}>
-        <EverydayVisual z={element.z} iconKey={element.iconKey} size={flippable ? 64 : 70} />
+        <EverydayVisual z={element.z} iconKey={element.iconKey} size={canFlip ? 64 : 70} />
         <div className="ua-flashcard-everyday" style={{ fontSize: 12.5, fontWeight: 600, color: '#1b1a18', textAlign: 'center' }}>
           {element.everydayItem}
         </div>
       </div>
-      {flippable && (
+      {canFlip && (
         <div className="ua-flashcard-flip-cue" style={{ color: headerInk }}>
           Info kulit →
         </div>
@@ -132,7 +149,7 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
     textAlign: 'left',
     transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
     transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-    cursor: flippable ? 'pointer' : undefined,
+    cursor: canFlip ? 'pointer' : undefined,
   };
 
   return (
@@ -150,13 +167,13 @@ export function ElementFlashcard({ element, shells = null, flippable = false }) 
           transform: `rotate(3.4deg) rotateX(${tilt.rx * 0.5}deg) rotateY(${tilt.ry * 0.5}deg)`,
         }}
       />
-      {flippable ? (
+      {canFlip ? (
         <button
           type="button"
           onClick={handleFlip}
-          aria-pressed={flipped}
-          aria-label={`Kartu unsur ${element.latinName}, klik untuk ${flipped ? 'kembali ke visual' : 'melihat detail'}`}
-          className={`ua-flashcard-front ${!flipped ? 'is-flippable' : 'is-flipped'}`}
+          aria-pressed={isShowingBack}
+          aria-label={`Kartu unsur ${element.latinName}, klik untuk ${isShowingBack ? 'kembali ke visual' : 'melihat detail'}`}
+          className={`ua-flashcard-front ${!isShowingBack ? 'is-flippable' : 'is-flipped'}`}
           style={frontStyle}
         >
           {cardInner}
